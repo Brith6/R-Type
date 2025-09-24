@@ -16,4 +16,6 @@
 #include <unordered_map>
 #include <functional>
 #include <SFML/Graphics.hpp>
+
+#include "../GameEngine/Registry/Registry.hpp"
 #endif /* !R_TYPE_HPP_ */
