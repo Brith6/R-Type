@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "*.json": "json",
+        "deque": "cpp",
+        "string": "cpp",
+        "vector": "cpp"
+    }
+}
