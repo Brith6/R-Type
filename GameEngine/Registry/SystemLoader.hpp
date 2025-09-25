@@ -13,7 +13,7 @@ class SystemLoader {
     public:
         SystemLoader() = default;
         ~SystemLoader();
-        void loadPlugin(const std::string &path, registry &r);
+        void loadPlugin(const std::string symbol, const std::string &path, registry &r);
     private:
         std::vector<void *> _handles;
 };
