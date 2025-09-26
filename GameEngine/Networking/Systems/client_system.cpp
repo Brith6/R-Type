@@ -7,8 +7,13 @@
 
 #include "client_system.hpp"
 
-UDPClient::UDPClient()
+UDPClient::UDPClient(boost::asio::io_context &io, const std::string &host, short port) :
+    _io(io),
+    _socket(io, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
+    _server_hub_endpoint(boost::asio::ip::address::from_string(host), port)
 {
+    _server_hub_port = port;
+    _server_game_port = 0;
     return;
 }
 
@@ -20,12 +25,21 @@ UDPClient::~UDPClient()
 namespace systems {
     void client_system(registry &r)
     {
+        boost::asio::io_context io;
+        UDPClient c(io, "127.0.0.1", 3000);
         return;
     }
 }
 
-extern "C" void register_system(registry &r)
+// extern "C" void register_system(registry &r)
+// {
+//     r.add_system(systems::client_system);
+//     return;
+// }
+
+int main()
 {
-    r.add_system(systems::client_system);
-    return;
+    boost::asio::io_context io;
+    UDPClient c(io, "127.0.0.1", 3000);
+    return 0;
 }

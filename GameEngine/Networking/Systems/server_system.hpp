@@ -7,7 +7,7 @@
 
 #ifndef RECEIVE_SYSTEM_HPP_
 #define RECEIVE_SYSTEM_HPP_
-#include "../../Include/R-Type.hpp"
+#include "../../../Include/R-Type.hpp"
 
 class UDPServer : public std::enable_shared_from_this<UDPServer> {
     public:
@@ -18,7 +18,7 @@ class UDPServer : public std::enable_shared_from_this<UDPServer> {
         boost::asio::thread_pool _pool;
         boost::asio::ip::udp::socket _socket;
         boost::asio::ip::udp::endpoint _remote_endpoint;
-        boost::asio::strand<boost::asio::io_context::execution_context> _strand;
+        boost::asio::strand<boost::asio::io_context::executor_type> _strand;
 };
 
 

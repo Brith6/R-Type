@@ -7,7 +7,9 @@
 
 #ifndef SYSTEMLOADER_HPP_
 #define SYSTEMLOADER_HPP_
-#include "../../Include/R-Type.hpp"
+#include "SparseArray.hpp"
+#include "SystemLoader.hpp"
+#include "Registry.hpp"
 
 class SystemLoader {
     public:

@@ -24,5 +24,7 @@
 #include <memory>
 #include <queue>
 
+#include "../GameEngine/Registry/SparseArray.hpp"
+#include "../GameEngine/Registry/SystemLoader.hpp"
 #include "../GameEngine/Registry/Registry.hpp"
 #endif /* !R_TYPE_HPP_ */

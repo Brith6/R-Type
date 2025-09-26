@@ -7,7 +7,10 @@
 
 #include "server_system.hpp"
 
-UDPServer::UDPServer(boost::asio::io_context &io, short port, std::size_t worker_threads) : _io(io), _pool(worker_threads), _socket(io, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)), _strand(boost::asio::make_strand(io))
+UDPServer::UDPServer(boost::asio::io_context &io, short port, std::size_t worker_threads) :
+    _io(io), _pool(worker_threads),
+    _socket(io, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)),
+    _strand(boost::asio::make_strand(io))
 {
     return;
 }
@@ -20,12 +23,21 @@ UDPServer::~UDPServer()
 namespace systems {
     void server_system(registry &r)
     {
+        boost::asio::io_context io;
+        UDPServer s(io, 3000, 4);
         return;
     }
 }
 
-extern "C" void register_system(registry &r)
+// extern "C" void register_system(registry &r)
+// {
+//     r.add_system(systems::server_system);
+//     return;
+// }
+
+int main()
 {
-    r.add_system(systems::server_system);
-    return;
+    boost::asio::io_context io;
+    UDPServer s(io, 3000, 4);
+    return 0;
 }
