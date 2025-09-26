@@ -7,12 +7,14 @@
 
 #ifndef SEND_SYSTEM_HPP_
 #define SEND_SYSTEM_HPP_
-#include "../../../Include/R-Type.hpp"
+#include "../../Registry/Registry.hpp"
 
 class UDPClient {
     public:
         UDPClient(boost::asio::io_context &io, const std::string &host, short port);
         ~UDPClient();
+        void TX();
+        void RX();
     private:
         boost::asio::io_context &_io;
         boost::asio::ip::udp::socket _socket;

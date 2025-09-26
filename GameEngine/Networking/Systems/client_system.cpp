@@ -22,11 +22,19 @@ UDPClient::~UDPClient()
     return;
 }
 
+void UDPClient::TX()
+{
+}
+
+void UDPClient::RX()
+{
+}
+
 namespace systems {
     void client_system(registry &r)
     {
-        boost::asio::io_context io;
-        UDPClient c(io, "127.0.0.1", 3000);
+        static boost::asio::io_context io;
+        static UDPClient c(io, "127.0.0.1", 3000);
         return;
     }
 }

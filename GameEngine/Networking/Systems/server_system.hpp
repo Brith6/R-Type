@@ -8,17 +8,28 @@
 #ifndef RECEIVE_SYSTEM_HPP_
 #define RECEIVE_SYSTEM_HPP_
 #include "../../../Include/R-Type.hpp"
+#include "../../Registry/Registry.hpp"
 
 class UDPServer : public std::enable_shared_from_this<UDPServer> {
     public:
-        UDPServer(boost::asio::io_context &io, short port, std::size_t worker_threads);
+        UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads);
         ~UDPServer();
+        void TX();
+        void RX();
     private:
         boost::asio::io_context &_io;
         boost::asio::thread_pool _pool;
         boost::asio::ip::udp::socket _socket;
         boost::asio::ip::udp::endpoint _remote_endpoint;
         boost::asio::strand<boost::asio::io_context::executor_type> _strand;
+        std::vector<u_int8_t> _buffer;
+        std::vector<u_int8_t> _save_buffer;
+        struct SendData {
+            boost::asio::ip::udp::endpoint endpoint;
+            std::vector<u_int8_t> entityData;
+        };
+        std::queue<SendData> _send_queue;
+        registry &_r;
 };
 
 

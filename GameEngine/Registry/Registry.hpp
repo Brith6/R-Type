@@ -8,12 +8,13 @@
 #ifndef REGISTRY_HPP_
 #define REGISTRY_HPP_
 #include "SparseArray.hpp"
-#include "SystemLoader.hpp"
 
 class registry {
     public:
         using entity_t = std::size_t;
         registry() = default;
+        registry(registry const &r) = default;
+        registry(registry &&r) = default;
         ~registry() = default;
         template <typename Component> sparse_array<Component> &register_components();
         template <typename Component> sparse_array<Component> &get_components();
