@@ -7,7 +7,25 @@
 
 #include "client_system.hpp"
 
-void client_system(registry &r)
+UDPClient::UDPClient()
 {
+    return;
+}
+
+UDPClient::~UDPClient()
+{
+    return;
+}
+
+namespace systems {
+    void client_system(registry &r)
+    {
+        return;
+    }
+}
+
+extern "C" void register_system(registry &r)
+{
+    r.add_system(systems::client_system);
     return;
 }
