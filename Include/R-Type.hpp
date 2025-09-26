@@ -17,6 +17,12 @@
 #include <functional>
 #include <SFML/Graphics.hpp>
 #include <dlfcn.h>
+#include <boost/asio.hpp>
+#include <boost/thread/thread_pool.hpp>
+#include <boost/lockfree/queue.hpp>
+#include <mutex>
+#include <memory>
+#include <queue>
 
 #include "../GameEngine/Registry/Registry.hpp"
 #endif /* !R_TYPE_HPP_ */

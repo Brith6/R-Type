@@ -60,6 +60,7 @@ int main()
     output = xor_crypt(output);
     input = decompress_lz4(output);
     for (auto o : input)
-        std::cout << o << std::endl;
+        std::cout << o;
+    std::cout << std::endl;
     return 0;
 }
