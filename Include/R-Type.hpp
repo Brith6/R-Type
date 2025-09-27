@@ -12,6 +12,7 @@
 #include <iostream>
 #include <vector>
 #include <optional>
+#include <deque>
 #include <memory>
 #include <unordered_map>
 #include <functional>

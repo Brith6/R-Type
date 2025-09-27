@@ -12,8 +12,10 @@
 
 class UDPServer : public std::enable_shared_from_this<UDPServer> {
     public:
-        UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads);
+        UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t client);
         ~UDPServer();
+        void getClient(boost::asio::ip::udp::endpoint client_ep);
+        bool gameIsRunning();
         void TX();
         void RX();
     private:
@@ -24,12 +26,15 @@ class UDPServer : public std::enable_shared_from_this<UDPServer> {
         boost::asio::strand<boost::asio::io_context::executor_type> _strand;
         std::vector<u_int8_t> _buffer;
         std::vector<u_int8_t> _save_buffer;
-        struct SendData {
+        struct clientPackets {
             boost::asio::ip::udp::endpoint endpoint;
-            std::vector<u_int8_t> entityData;
+            std::vector<std::vector<u_int8_t>> entitiesData;
         };
-        std::queue<SendData> _send_queue;
+        std::vector<clientPackets> _client_packets;
+        std::vector<boost::asio::ip::udp::endpoint> _list_client;
         registry &_r;
+        bool _isRunning;
+        std::size_t _clients;
 };
 
 
