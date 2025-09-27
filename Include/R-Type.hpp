@@ -24,6 +24,8 @@
 #include <mutex>
 #include <memory>
 #include <queue>
+#include <zlib.h>
+#include <lz4frame.h>
 
 // #include "../GameEngine/Registry/SparseArray.hpp"
 // #include "../GameEngine/Registry/Registry.hpp"
