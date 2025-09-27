@@ -38,30 +38,6 @@ bool UDPServer::gameIsRunning()
     return _isRunning;
 }
 
-void UDPServer::TX()
-{
-    //je dois maintenant preparer les packets qui seront serialiser et envoyer.
-    if (_client_packets.empty())
-        return;
-    for (clientPackets &data : _client_packets) {
-        for (auto entityData : data.entitiesData) {
-            _socket.async_send_to(
-                boost::asio::buffer(entityData),
-                data.endpoint,
-                boost::asio::bind_executor(
-                    _strand,
-                    [this](boost::system::error_code errc, std::size_t bytes_send) {
-                        if (errc) {
-                            std::cout << "[SERVER]: Error." << std::endl;
-                        }
-                    }
-                )
-            );
-        }
-        data.entitiesData.clear();
-    }
-}
-
 std::vector<u_int8_t> compress_lz4(const std::vector<u_int8_t> &input)
 {
     LZ4F_preferences_t prefs = LZ4F_preferences_t();
@@ -108,11 +84,35 @@ std::vector<u_int8_t> xor_crypt(const std::vector<u_int8_t> &input, u_int8_t see
 void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
 {
     std::vector<u_int8_t> load(data.begin(), data.end());
-    load = decompress_lz4(load);
     load = xor_crypt(load);
+    load = decompress_lz4(load);
     //gestion de la structure qui va me gerer les information sur le joueurs.
     //me servir de l'endpoint pour me reperer entre les differents joueurs.
     return;
+}
+
+void UDPServer::TX()
+{
+    //je dois maintenant preparer les packets qui seront serialiser et envoyer.
+    for (clientPackets &data : _client_packets) {
+        for (auto entityData : data.entitiesData) {
+            entityData = compress_lz4(entityData);
+            entityData = xor_crypt(entityData);
+            _socket.async_send_to(
+                boost::asio::buffer(entityData),
+                data.endpoint,
+                boost::asio::bind_executor(
+                    _strand,
+                    [this](boost::system::error_code errc, std::size_t bytes_send) {
+                        if (errc) {
+                            std::cout << "[SERVER]: Error." << std::endl;
+                        }
+                    }
+                )
+            );
+        }
+        data.entitiesData.clear();
+    }
 }
 
 void UDPServer::RX()
@@ -131,7 +131,7 @@ void UDPServer::RX()
                 boost::asio::post(_pool,
                     [this, self, _save_buffer = std::move(_save_buffer), ep]() mutable {
                         //code to handle packet.
-                        //process_packet(std::move(_save_buffer), ep)
+                        process_packet(std::move(_save_buffer), ep);
                     }
                 );
             }
