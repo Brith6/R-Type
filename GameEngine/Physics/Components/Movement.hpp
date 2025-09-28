@@ -5,10 +5,10 @@ struct PositionComponent {
     float y;
 };
 
-// struct VelocityComponent {
-//     float vx;
-//     float vy;
-// };
+struct VelocityComponent {
+    float vx;
+    float vy;
+};
 
 // struct AccelerationComponent {
 //     float ax;
