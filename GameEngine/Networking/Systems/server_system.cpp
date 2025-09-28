@@ -15,6 +15,7 @@ UDPServer::UDPServer(registry &r, boost::asio::io_context &io, short port, std::
 {
     _clients = clients;
     _isRunning = false;
+    _buffer.resize(1500); // 1500 bytes ~ taille max d’un paquet UDP standard
     return;
 }
 
@@ -23,7 +24,7 @@ UDPServer::~UDPServer()
     _pool.join();
 }
 
-void UDPServer::getClient(boost::asio::ip::udp::endpoint client_ep)
+void UDPServer::setClient(boost::asio::ip::udp::endpoint client_ep)
 {
     if (_list_client.size() == _clients)
         return;
@@ -97,14 +98,44 @@ void UDPServer::RX()
     );
 }
 
+void start_tx_loop(std::shared_ptr<UDPServer> server, boost::asio::io_context &io)
+{
+    auto timer = std::make_shared<boost::asio::steady_timer>(io, std::chrono::milliseconds(16));
+
+    timer->async_wait(
+        [server, &io, timer](const boost::system::error_code &errc)
+        {
+            if (errc) {
+                std::cout << "[SERVER]: Error: " << errc.message() << std::endl;
+                return;
+            }
+            server->TX();
+            timer->expires_after(std::chrono::microseconds(16));
+            start_tx_loop(server, io);
+        }
+    );
+    return;
+}
+
 namespace systems {
     void server_system(registry &r)
     {
-        static boost::asio::io_context io;
+        boost::asio::io_context io;
         auto server = std::make_shared<UDPServer>(r, io, 0, 4, 5);
+        //je vais stocker les endpoints des clients comme des entitees.
+        //les parcourrir pour renplir setclient
+        // server->setClient(/*endpoint*/);
+        std::thread io_thread(
+            [&io]()
+            {
+                io.run();
+                return;
+            }
+        );
+        io_thread.detach();
+        server->RX();
         if (server->gameIsRunning()) {
-            server->RX();
-            server->TX();
+            start_tx_loop(server, io);
         }
         return;
     }

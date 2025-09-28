@@ -14,7 +14,7 @@ class UDPServer : public std::enable_shared_from_this<UDPServer> {
     public:
         UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t client);
         ~UDPServer();
-        void getClient(boost::asio::ip::udp::endpoint client_ep);
+        void setClient(boost::asio::ip::udp::endpoint client_ep);
         bool gameIsRunning();
         void TX();
         void RX();
