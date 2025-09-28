@@ -10,7 +10,7 @@ struct VelocityComponent {
     float vy;
 };
 
-// struct AccelerationComponent {
-//     float ax;
-//     float ay;
-// };
+struct AccelerationComponent {
+    float ax;
+    float ay;
+};
