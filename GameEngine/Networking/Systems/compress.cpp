@@ -36,31 +36,3 @@ std::vector<u_int8_t> decompress_lz4(const std::vector<u_int8_t> &input)
     LZ4F_freeDecompressionContext(ctx);
     return output;
 }
-
-std::vector<u_int8_t> xor_crypt(const std::vector<u_int8_t> &input, u_int8_t seed = 0xAA)
-{
-    std::vector<u_int8_t> encrypted = input;
-
-    for (auto &byte : encrypted)
-        byte ^= seed;
-    return encrypted;
-}
-
-int main()
-{
-    std::vector<u_int8_t> input{'G', 'A', 'M', 'E', ' ', 'E', 'N', 'G', 'I', 'N', 'E'};
-    std::vector<u_int8_t> output = compress_lz4(input);
-    output = xor_crypt(output);
-
-    for (auto o : output)
-        std::cout << std::size_t(o) << std::endl;
-    input.clear();
-    std::cout << "-----------" << std::endl;
-
-    output = xor_crypt(output);
-    input = decompress_lz4(output);
-    for (auto o : input)
-        std::cout << o;
-    std::cout << std::endl;
-    return 0;
-}
