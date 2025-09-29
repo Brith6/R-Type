@@ -21,7 +21,16 @@ class PhysicsSystem {
         /**
          * @brief Applique la force de gravité aux entités concernées.
          */
-        void applyGravity(registry &r, float deltaTime);
+        void applyGravity(registry &r, float deltaTime) {
+            view <VelocityComponent, GravityComponent> gravityView(r);
+            for (auto entity : gravityView) {
+                auto& vel = r.get_components<VelocityComponent>()[entity];
+                const auto& grav = r.get_components<GravityComponent>()[entity];
+
+                vel.vx += grav.fx * deltaTime;
+                vel.vy += grav.fy * deltaTime;
+            }
+        }
         /**
          * @brief Met à jour la position de toutes les entités mobiles.
          */
