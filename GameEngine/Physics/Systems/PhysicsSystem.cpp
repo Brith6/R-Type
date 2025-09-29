@@ -72,5 +72,20 @@ class PhysicsSystem {
         /**
          * @brief Applique une règle de comportement de limite à une entité.
          */
-        void handleBoundary(PositionComponent &pos, VelocityComponent &vel, BoundaryComponent &bound);
+        void handleBoundary(PositionComponent &pos, VelocityComponent &vel, BoundaryComponent &bound) {
+            switch (bound.behavior) {
+                case BoundaryBehavior::STOP:
+                    pos.x = std::clamp(pos.x, bound.minX, bound.maxX);
+                    pos.y = std::clamp(pos.y, bound.minY, bound.maxY);
+                    break;
+                case BoundaryBehavior::DIE:
+                    break;
+                // case BoundaryBehavior::BOUNCE:
+                //     // Implémentation future
+                //     break;
+                // case BoundaryBehavior::WRAP:
+                //     // Implémentation future
+                //     break;
+            }
+        }
 };
