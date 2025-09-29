@@ -44,7 +44,7 @@ class TCPServerHub : public IServer {
         boost::asio::ip::tcp::acceptor _acceptor;
         short _port;
         std::vector<u_int8_t> _buffer;
-        std::map<communication::typePacket, std::function<void(TCPServerHub &, std::shared_ptr<boost::asio::ip::tcp::socket> &, std::vector<u_int8_t> &)>> _systems;                                                                                                                                                                                                                         
+        std::map<communication::typePacket, std::function<void(TCPServerHub &, std::shared_ptr<boost::asio::ip::tcp::socket> &)>> _systems;                                                                                                                                                                                                                         
 };
 
 #endif /* !ServerHub_HPP_ */

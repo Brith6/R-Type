@@ -13,8 +13,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
 {
     _buffer = std::vector<u_int8_t>(1500);
     _systems[communication::typePacket::authentification] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -31,8 +32,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::loginGame] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -49,8 +51,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::loginServerHub] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -67,8 +70,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::logoutGame] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -85,8 +89,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::logoutServerHub] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -103,8 +108,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::syncServerGame] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -121,8 +127,9 @@ TCPServerHub::TCPServerHub(boost::asio::io_context &io, short port) :
         return;
     };
     _systems[communication::typePacket::tokens] =
-    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &response)
+    [this](TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket)
     {
+        std::vector<u_int8_t> response;
         boost::asio::async_write(
             *socket,
             boost::asio::buffer(response),
@@ -204,7 +211,7 @@ void TCPServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> soc
 
     communication::FPacket FPacket;
     std::memcpy(&FPacket, &response, sizeof(response));
-    _systems[FPacket.type](*this, socket, response);
+    _systems[FPacket.type](*this, socket);
 }
 
 void TCPServerHub::handleAuthentification(TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &buffer)
