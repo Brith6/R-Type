@@ -7,7 +7,7 @@
 
 #include "server_system.hpp"
 
-UDPServer::UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t clients = 1) :
+UDPServerGame::UDPServerGame(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t clients = 1) :
     _r(r),
     _io(io), _pool(worker_threads),
     _socket(io, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)),
@@ -19,37 +19,41 @@ UDPServer::UDPServer(registry &r, boost::asio::io_context &io, short port, std::
     return;
 }
 
-UDPServer::~UDPServer()
+UDPServerGame::~UDPServerGame()
 {
     _pool.join();
 }
 
-void UDPServer::setClient(boost::asio::ip::udp::endpoint client_ep)
+void UDPServerGame::setClient(boost::asio::ip::udp::endpoint client_ep)
 {
     if (_list_client.size() == _clients)
         return;
-    _list_client.push_back(client_ep);
-    if (_list_client.size() == _clients)
-        _isRunning = true;
+    auto it = std::find(_list_client.begin(), _list_client.end(), client_ep);
+    if (it != _list_client.end()) {
+        _list_client.push_back(client_ep);
+        if (_list_client.size() == _clients)
+            _isRunning = true;
+    }
     return;
 }
 
-bool UDPServer::gameIsRunning()
+bool UDPServerGame::gameIsRunning()
 {
     return _isRunning;
 }
 
-void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
+void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep, registry &r)
 {
     std::vector<u_int8_t> load(data.begin(), data.end());
     load = xor_crypt(load);
     load = decompress_lz4(load);
     //gestion de la structure qui va me gerer les information sur le joueurs.
     //me servir de l'endpoint pour me reperer entre les differents joueurs.
+    // std::unordered_map<boost::asio::ip::udp::endpoint, > players;
     return;
 }
 
-void UDPServer::TX()
+void UDPServerGame::TX()
 {
     //je dois maintenant preparer les packets qui seront serialiser et envoyer.
     for (clientPackets &data : _client_packets) {
@@ -73,7 +77,7 @@ void UDPServer::TX()
     }
 }
 
-void UDPServer::RX()
+void UDPServerGame::RX()
 {
     auto self = shared_from_this();
 
@@ -86,10 +90,12 @@ void UDPServer::RX()
             } else {
                 _save_buffer = std::vector<u_int8_t>(_buffer.begin(), _buffer.begin() + bytes_recvd);
                 boost::asio::ip::udp::endpoint ep = _remote_endpoint;
-                boost::asio::post(_pool,
+                boost::asio::post(
+                    _pool,
                     [this, self, _save_buffer = std::move(_save_buffer), ep]() mutable
                     {
-                        process_packet(std::move(_save_buffer), ep);
+                        process_packet(std::move(_save_buffer), ep, this->_r);
+                        return;
                     }
                 );
             }
@@ -98,7 +104,7 @@ void UDPServer::RX()
     );
 }
 
-void start_tx_loop(std::shared_ptr<UDPServer> server, boost::asio::io_context &io)
+void start_tx_loop(std::shared_ptr<UDPServerGame> server, boost::asio::io_context &io)
 {
     auto timer = std::make_shared<boost::asio::steady_timer>(io, std::chrono::milliseconds(16));
 
@@ -121,7 +127,7 @@ namespace systems {
     void server_system(registry &r)
     {
         boost::asio::io_context io;
-        auto server = std::make_shared<UDPServer>(r, io, 0, 4, 5);
+        auto server = std::make_shared<UDPServerGame>(r, io, 0, 4, 5);
         //je vais stocker les endpoints des clients comme des entitees.
         //les parcourrir pour renplir setclient
         // server->setClient(/*endpoint*/);

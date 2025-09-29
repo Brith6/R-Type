@@ -10,10 +10,10 @@
 #include "../../../Include/R-Type.hpp"
 #include "../../Registry/Registry.hpp"
 
-class UDPServer : public std::enable_shared_from_this<UDPServer> {
+class UDPServerGame : public std::enable_shared_from_this<UDPServerGame> {
     public:
-        UDPServer(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t client);
-        ~UDPServer();
+        UDPServerGame(registry &r, boost::asio::io_context &io, short port, std::size_t worker_threads, std::size_t client);
+        ~UDPServerGame();
         void setClient(boost::asio::ip::udp::endpoint client_ep);
         bool gameIsRunning();
         void TX();

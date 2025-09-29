@@ -11,6 +11,7 @@
 #include <typeindex>
 #include <iostream>
 #include <vector>
+#include <algorithm>
 #include <optional>
 #include <deque>
 #include <memory>
@@ -26,6 +27,7 @@
 #include <queue>
 #include <zlib.h>
 #include <lz4frame.h>
+#include <unordered_map>
 
 // #include "../GameEngine/Registry/SparseArray.hpp"
 // #include "../GameEngine/Registry/Registry.hpp"
