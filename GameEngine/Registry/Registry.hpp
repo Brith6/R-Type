@@ -8,6 +8,7 @@
 #ifndef REGISTRY_HPP_
 #define REGISTRY_HPP_
 #include "../../Include/R-Type.hpp"
+#include "SparseArray.hpp"
 
 class registry {
     public:
