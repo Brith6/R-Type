@@ -93,3 +93,16 @@ class PhysicsSystem {
             }
         }
 };
+
+extern "C" {
+    SYSTEM_EXPORT void* create_system() {
+        return new PhysicsSystem();
+    }
+    SYSTEM_EXPORT void destroy_system(void* system) {
+        delete static_cast<PhysicsSystem*>(system);
+    }
+    SYSTEM_EXPORT void update_system(void* system, registry &registry, float deltaTime) {
+        if (system)
+            static_cast<PhysicsSystem*>(system)->update(registry, deltaTime);
+    }
+}
