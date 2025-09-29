@@ -15,17 +15,17 @@ struct GravityComponent {
 //     PhysicsType type;
 // };
 
-// enum class BoundaryBehavior {
-//     STOP,
-//     DIE,
-//     // BOUNCE,
-//     // WRAP
-// };
+enum class BoundaryBehavior {
+    STOP,
+    DIE,
+    // BOUNCE,
+    // WRAP
+};
 
-// struct BoundaryComponent {
-//     float minX;
-//     float maxX;
-//     float minY;
-//     float maxY;
-//     BoundaryBehavior behavior;
-// };
+struct BoundaryComponent {
+    float minX;
+    float maxX;
+    float minY;
+    float maxY;
+    BoundaryBehavior behavior;
+};
