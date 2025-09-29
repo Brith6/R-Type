@@ -10,27 +10,6 @@
 #include "ServerHub.hpp"
 #include "../Include/R-Type.hpp"
 
-enum state {
-    normal = 0,
-    banned = 1,
-    suspended = 2
-};
-struct AuthToken {
-    uint64_t user_id;
-    uint64_t timestamp;
-    uint32_t session_id;
-    char signature[32];
-};
-
-struct client {
-    std::string name;
-    std::string password;
-    bool have_tokens;
-    AuthToken tokens;
-    state s;
-
-};
-
 class IServer {
     public:
         virtual void start() = 0;
@@ -58,11 +37,14 @@ class TCPServerHub : public IServer {
         virtual void stop();
         void startAccept();
         void handleAccept(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
-        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::shared_ptr<std::vector<u_int8_t>> buffer, std::size_t bytes_transferred);
+        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<u_int8_t> buffer, std::size_t bytes_transferred);
+        void handleAuthentification(TCPServerHub &instance, std::shared_ptr<boost::asio::ip::tcp::socket> &socket, std::vector<u_int8_t> &buffer);
     protected:
         boost::asio::io_context &_io;
         boost::asio::ip::tcp::acceptor _acceptor;
-        short _port;                                                                                                                                                                                                                                                
+        short _port;
+        std::vector<u_int8_t> _buffer;
+        std::map<communication::typePacket, std::function<void(TCPServerHub &, std::shared_ptr<boost::asio::ip::tcp::socket> &, std::vector<u_int8_t> &)>> _systems;                                                                                                                                                                                                                         
 };
 
 #endif /* !ServerHub_HPP_ */
