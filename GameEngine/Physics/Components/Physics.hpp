@@ -5,15 +5,15 @@ struct GravityComponent {
     float fy;
 };
 
-// enum class PhysicsType {
-//     STATIC,
-//     DYNAMIC,
-//     KINEMATIC
-// };
+enum class PhysicsType {
+    STATIC,
+    DYNAMIC,
+    KINEMATIC
+};
 
-// struct RigidbodyComponent {
-//     PhysicsType type;
-// };
+struct RigidbodyComponent {
+    PhysicsType type;
+};
 
 enum class BoundaryBehavior {
     STOP,
