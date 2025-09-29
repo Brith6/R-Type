@@ -52,6 +52,10 @@ class PhysicsSystem {
                     vel.vy += acc.ay * deltaTime;
                 }
 
+                const float friction = 0.98f;
+                vel.vx *= friction;
+                vel.vy *= friction;
+
                 pos.x += vel.vx * deltaTime;
                 pos.y += vel.vy * deltaTime;
 
