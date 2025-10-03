@@ -89,17 +89,17 @@ template <typename Component> void registry::remove_component(entity_t const &fr
     return;
 }
 
-template<typename... Commponent, typename Function> void registry::add_system(Function &&f)
-{
-    _function_systems.push_back(std::forward<Function>(f));
-    return;
-}
+// template<typename... Component, typename Function> void registry::add_system(Function &&f)
+// {
+//     _function_systems.push_back(std::forward<Function>(f));
+//     return;
+// }
 
-template<typename... Commponent, typename Function> void registry::add_system(Function const &f)
-{
-    _function_systems.push_back(std::forward<Function>(f));
-    return;
-}
+// template<typename... Component, typename Function> void registry::add_system(Function const &f)
+// {
+//     _function_systems.push_back(std::forward<Function>(f));
+//     return;
+// }
 
 void registry::run_systems()
 {
