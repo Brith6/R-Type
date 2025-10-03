@@ -9,6 +9,10 @@
 #define REGISTRY_HPP_
 #include "../../Include/R-Type.hpp"
 
+// Forward declaration to break circular dependency
+template <typename Component> class sparse_array;
+class Isparse_array;
+
 class registry {
     public:
         using entity_t = std::size_t;
@@ -23,8 +27,14 @@ class registry {
         template <typename Component> typename sparse_array<Component>::reference_type emplace_component(entity_t const &to, Component &&c);
         template <typename Component, typename... Params> typename sparse_array<Component>::reference_type emplace_component(entity_t const &to, Params &&... p);
         template <typename Component> void remove_component(entity_t const &from);
-        template<typename... Component, typename Function> void add_system(Function &&f);
-        template <typename... Component, typename Function> void add_system(Function const &f);
+        template<typename... Component, typename Function>
+        void add_system(Function&& f) {
+            _function_systems.push_back(std::forward<Function>(f));
+        }
+        template<typename... Component, typename Function>
+        void add_system(Function const& f) {
+            _function_systems.push_back(f);
+        }
         void run_systems();
     private:
         std::size_t _next_entity_id = 0;
@@ -33,5 +43,5 @@ class registry {
         std::vector<std::function<void(registry &, entity_t const &)>> _erase_components;
         std::vector<std::function<void (registry &)>> _function_systems;
 };
-
+#include "SparseArray.hpp"
 #endif /* !REGISTRY_HPP_ */

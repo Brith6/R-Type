@@ -8,18 +8,30 @@
 #ifndef DRAWABLE_HPP_
 #define DRAWABLE_HPP_
 
-#include <SFML/Graphics.hpp>
 #include <string>
-#include <optional>
 
 namespace component {
+    struct Color {
+        unsigned char r;
+        unsigned char g;
+        unsigned char b;
+        unsigned char a;
+    };
+    
+    struct Rect {
+        int x;
+        int y;
+        int width;
+        int height;
+    };
+    
     struct Drawable {
         std::string texturePath;
-        std::optional<sf::Color> color;
+        Color tint;
         bool visible;
         int layer;
-
-        sf::Sprite createSprite() const;
+        bool hasTextureRect;
+        Rect textureRect;
     };
 }
 
