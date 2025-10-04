@@ -1,14 +1,35 @@
 #include "IGraphicsBackend.hpp"
+#include "../Systems/InputEnums.hpp"
+#include "IInputBackend.hpp"
 #include <SFML/Graphics.hpp>
+#include <SFML/Window.hpp>
 #include <unordered_map>
 #include <iostream>
 
 namespace graphics {
 
-class SFMLBackend : public IGraphicsBackend {
+class SFMLBackend : public IGraphicsBackend, public input::IInputBackend {
 private:
     sf::RenderWindow* m_window;
     std::unordered_map<void*, sf::Texture*> m_textures;
+    
+    sf::Keyboard::Key mapToSFMLKey(int engineKey) const {
+        // Mapping de input::Key vers sf::Keyboard::Key
+        switch(static_cast<input::Key>(engineKey)) {
+            case input::Key::A: return sf::Keyboard::A;
+            case input::Key::Z: return sf::Keyboard::Z;
+            case input::Key::S: return sf::Keyboard::S;
+            case input::Key::Q: return sf::Keyboard::Q;
+            case input::Key::D: return sf::Keyboard::D;
+            case input::Key::Space: return sf::Keyboard::Space;
+            case input::Key::Up: return sf::Keyboard::Up;
+            case input::Key::Down: return sf::Keyboard::Down;
+            case input::Key::Left: return sf::Keyboard::Left;
+            case input::Key::Right: return sf::Keyboard::Right;
+            // Ajoutez les autres touches...
+            default: return sf::Keyboard::Unknown;
+        }
+    }
     
 public:
     SFMLBackend() : m_window(nullptr) {}
@@ -17,6 +38,17 @@ public:
         shutdown();
     }
     
+    // IInputBackend implementation
+    bool isKeyPressed(int keyCode) const override {
+        sf::Keyboard::Key sfmlKey = mapToSFMLKey(keyCode);
+        return sf::Keyboard::isKeyPressed(sfmlKey);
+    }
+    
+    bool isMouseButtonPressed(int buttonCode) const override {
+        return sf::Mouse::isButtonPressed(static_cast<sf::Mouse::Button>(buttonCode));
+    }
+    
+    // ... reste du code graphique inchangé ...
     void init(unsigned int width, unsigned int height, const std::string& title) override {
         if (!m_window) {
             m_window = new sf::RenderWindow(sf::VideoMode(width, height), title);
@@ -119,5 +151,9 @@ extern "C" {
     
     void destroy_backend(graphics::IGraphicsBackend* backend) {
         delete backend;
+    }
+    
+    input::IInputBackend* get_input_backend(graphics::IGraphicsBackend* graphicsBackend) {
+        return dynamic_cast<input::IInputBackend*>(graphicsBackend);
     }
 }

@@ -12,9 +12,13 @@ REGISTRY_SRC = GameEngine/Registry/Registry.cpp \
 
 INSTANTIATIONS = GameEngine/Registry/ComponentInstantiations.cpp
 
+INPUT_MANAGER_SRC = GameEngine/Graphic/Systems/InputMapper.cpp \
+                    GameEngine/Graphic/Systems/InputManager.cpp
+
 COMPONENT_OBJ = $(COMPONENT_SRC:.cpp=.o)
 REGISTRY_OBJ = $(REGISTRY_SRC:.cpp=.o)
 INSTANTIATIONS_OBJ = $(INSTANTIATIONS:.cpp=.o)
+INPUT_MANAGER_OBJ = $(INPUT_MANAGER_SRC:.cpp=.o)
 
 RENDER_SO = LibEngine/Systems/render_system.so
 INPUT_SO = LibEngine/Systems/input_system.so
@@ -32,10 +36,10 @@ $(RENDER_SO): GameEngine/Graphic/Systems/Render_system.cpp $(INSTANTIATIONS)
 	@echo "Building render system..."
 	$(CXX) -shared $(CXXFLAGS) $^ -o $@
 
-$(INPUT_SO): GameEngine/Graphic/Systems/Input_system.cpp $(INSTANTIATIONS)
+$(INPUT_SO): GameEngine/Graphic/Systems/Input_system.cpp $(INSTANTIATIONS) $(INPUT_MANAGER_OBJ)
 	@mkdir -p LibEngine/Systems
 	@echo "Building input system..."
-	$(CXX) -shared $(CXXFLAGS) $^ -o $@ $(SFML_FLAGS)
+	$(CXX) -shared $(CXXFLAGS) $^ -o $@
 
 $(BACKEND_SO): GameEngine/Graphic/back_lib/SFMLBackend.cpp
 	@mkdir -p LibEngine/Backends
@@ -46,9 +50,9 @@ $(BACKEND_SO): GameEngine/Graphic/back_lib/SFMLBackend.cpp
 	@echo "Compiling $<..."
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-test_render: plugins tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ)
+test_render: plugins tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	@echo "Building test executable..."
-	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) -o $@ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ) -o $@ $(LDFLAGS)
 	@echo "✅ test_render built successfully"
 
 test_systems_load: plugins tests/test_systems_load.cpp
@@ -61,7 +65,7 @@ test_plugins: test_systems_load
 
 clean:
 	@echo "Cleaning object files..."
-	rm -f $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ)
+	rm -f $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	rm -f test_render test_systems_load
 
 fclean: clean
