@@ -68,15 +68,16 @@ class ComputerComponent {
 
 class Info {
     public:
+        Info(std::type_index index, std::size_t value, std::any data) : _index(index), _value(value), _data(data) {}
         std::type_index _index;
         std::size_t _value;
         std::any _data;    
 };
 
-class SpawnEnemy 
+class SpawnObject 
 {
     public:
-        SpawnEnemy(registry &r);
-        ~SpawnEnemy() = default;
+        SpawnObject(registry &r);
+        ~SpawnObject() = default;
         std::vector<Info> call_system(registry &r, float deltaTime);
 };
