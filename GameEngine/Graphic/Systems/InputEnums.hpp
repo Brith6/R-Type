@@ -48,6 +48,6 @@ namespace input {
         XButton2
     };
     
-} // namespace input
+}
 
 #endif /* !INPUT_ENUMS_HPP_ */

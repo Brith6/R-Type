@@ -3,9 +3,8 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -fPIC -I.
 LDFLAGS = -ldl
 SFML_FLAGS = -lsfml-graphics -lsfml-window -lsfml-system
 
-COMPONENT_SRC = GameEngine/Graphic/Components/cpp/Transform.cpp \
-                GameEngine/Graphic/Components/cpp/Drawable.cpp \
-                GameEngine/Graphic/Components/cpp/Controllable.cpp
+# Pas de fichiers cpp pour Transform/Drawable/Controllable (ce sont des structs POD)
+# Seulement si vous avez créé des .cpp pour eux
 
 REGISTRY_SRC = GameEngine/Registry/Registry.cpp \
                GameEngine/Registry/SystemLoader.cpp
@@ -15,7 +14,6 @@ INSTANTIATIONS = GameEngine/Registry/ComponentInstantiations.cpp
 INPUT_MANAGER_SRC = GameEngine/Graphic/Systems/InputMapper.cpp \
                     GameEngine/Graphic/Systems/InputManager.cpp
 
-COMPONENT_OBJ = $(COMPONENT_SRC:.cpp=.o)
 REGISTRY_OBJ = $(REGISTRY_SRC:.cpp=.o)
 INSTANTIATIONS_OBJ = $(INSTANTIATIONS:.cpp=.o)
 INPUT_MANAGER_OBJ = $(INPUT_MANAGER_SRC:.cpp=.o)
@@ -50,9 +48,9 @@ $(BACKEND_SO): GameEngine/Graphic/back_lib/SFMLBackend.cpp
 	@echo "Compiling $<..."
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-test_render: plugins tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
+test_render: plugins tests/test_render.cpp $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	@echo "Building test executable..."
-	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ) -o $@ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ) -o $@ $(LDFLAGS)
 	@echo "✅ test_render built successfully"
 
 test_systems_load: plugins tests/test_systems_load.cpp
@@ -65,7 +63,7 @@ test_plugins: test_systems_load
 
 clean:
 	@echo "Cleaning object files..."
-	rm -f $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
+	rm -f $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	rm -f test_render test_systems_load
 
 fclean: clean
