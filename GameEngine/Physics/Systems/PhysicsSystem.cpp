@@ -90,9 +90,9 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
 }
 
 namespace physics_sys {
-    void physics_system(registry &r) {
+    void physics_system(registry &r, float deltaTime) {
         PhysicsSystem ps;
-        const float deltaTime = 0.016f;
+        // const float deltaTime = 0.016f;
         ps.update(r, deltaTime);
     }
 }
