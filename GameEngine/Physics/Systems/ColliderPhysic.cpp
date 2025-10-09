@@ -20,7 +20,7 @@ void CollideSystem::collision_system(registry &r)
     for (auto entityA : entityView) {
         if (!damages.has(entityA)) continue;
         auto& posA = positions[entityA];
-        auto& colA = colliders[entityA];
+        auto&  colA = colliders[entityA];
         for (auto entityB : entityView) {
             if (entityA == entityB || !healths.has(entityB)) continue;
             auto& posB = positions[entityB];

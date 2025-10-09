@@ -4,6 +4,9 @@
 #include "Movement.hpp"
 #include <algorithm>
 
+#ifndef COLLIDER_HPP_
+    #define COLLIDER_HPP_
+
 struct ColliderComponent {
     float width;
     float height;
@@ -17,12 +20,6 @@ struct HealthComponent {
     int hp;
 };
 
-struct AccelerationComponent {
-    float ax;
-    float ay;
-};
-
-
 class CollideSystem {
     public:
         CollideSystem() = default;
@@ -31,4 +28,4 @@ class CollideSystem {
         void collision_system(registry& r);
 };
 
-
+#endif

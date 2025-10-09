@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef PHYSICS_HPP_
+    #define PHYSICS_HPP_
+
 struct GravityComponent {
     float fx;
     float fy;
@@ -29,3 +32,5 @@ struct BoundaryComponent {
     float maxY;
     BoundaryBehavior behavior;
 };
+
+#endif

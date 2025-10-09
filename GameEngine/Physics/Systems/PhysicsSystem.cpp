@@ -1,5 +1,3 @@
-#pragma once
-
 // #include "PhysicsSystem.h"
 #include "PhysicsSystem.hpp"
 #include "../../Registry/Registry.hpp"
@@ -74,6 +72,7 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
  * @brief Applique une règle de comportement de limite à une entité.
  */
 void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &vel, BoundaryComponent &bound) {
+    (void)vel;
     switch (bound.behavior) {
         case BoundaryBehavior::STOP:
             pos.x = std::clamp(pos.x, bound.minX, bound.maxX);
@@ -90,7 +89,7 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
     }
 }
 
-namespace system {
+namespace physics_sys {
     void physics_system(registry &r) {
         PhysicsSystem ps;
         const float deltaTime = 0.016f;
@@ -100,7 +99,7 @@ namespace system {
 
 extern "C" void register_system(registry &r)
 {
-    r.add_system(system::physics_system);
+    r.add_system(physics_sys::physics_system);
     return;
 }
 

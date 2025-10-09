@@ -1,6 +1,9 @@
 #pragma once
 
-struct PositionComponent {
+#ifndef MOVEMENT_HPP_
+    #define MOVEMENT_HPP_
+
+    struct PositionComponent {
     float x;
     float y;
 };
@@ -14,3 +17,5 @@ struct AccelerationComponent {
     float ax;
     float ay;
 };
+
+#endif

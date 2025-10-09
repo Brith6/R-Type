@@ -6,6 +6,9 @@
 #include <any>
 #include <typeindex>
 
+#ifndef ENEMY_HPP_
+    #define ENEMY_HPP_
+
 // class EnemyComponent {
 //     public:
 //         EnemyComponent(int hp, float speed) : health(hp), moveSpeed(speed) {}
@@ -58,7 +61,7 @@ class DestroyableComponent {
 
 class ShootComponent {
     public:
-        ShootComponent() {}
+        ShootComponent(){}
 };
 
 class ComputerComponent {
@@ -81,3 +84,5 @@ class SpawnObject
         ~SpawnObject() = default;
         std::vector<Info> call_system(registry &r, float deltaTime);
 };
+
+#endif /* !ENEMY_HPP_ */

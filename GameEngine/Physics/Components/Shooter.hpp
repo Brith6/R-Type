@@ -1,5 +1,8 @@
 #include "Enemy.hpp"
 
+#ifndef SHOOTER_HPP_
+    #define SHOOTER_HPP_
+
 class FireComponent {
     private:
         int _speed;
@@ -25,3 +28,5 @@ class ShootSystem {
     private:
         registry & _registry;
 };
+
+#endif /* !SHOOTER_HPP_ */
