@@ -8,6 +8,7 @@
 #ifndef REGISTRY_HPP_
 #define REGISTRY_HPP_
 #include "../../Include/R-Type.hpp"
+#include "SparseArray.hpp"
 
 // Forward declaration to break circular dependency
 template <typename Component> class sparse_array;
