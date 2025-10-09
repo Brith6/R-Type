@@ -3,18 +3,20 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -fPIC -I.
 LDFLAGS = -ldl
 SFML_FLAGS = -lsfml-graphics -lsfml-window -lsfml-system
 
-COMPONENT_SRC = GameEngine/Graphic/Components/cpp/Transform.cpp \
-                GameEngine/Graphic/Components/cpp/Drawable.cpp \
-                GameEngine/Graphic/Components/cpp/Controllable.cpp
+# Pas de fichiers cpp pour Transform/Drawable/Controllable (ce sont des structs POD)
+# Seulement si vous avez créé des .cpp pour eux
 
 REGISTRY_SRC = GameEngine/Registry/Registry.cpp \
                GameEngine/Registry/SystemLoader.cpp
 
 INSTANTIATIONS = GameEngine/Registry/ComponentInstantiations.cpp
 
-COMPONENT_OBJ = $(COMPONENT_SRC:.cpp=.o)
+INPUT_MANAGER_SRC = GameEngine/Graphic/Systems/InputMapper.cpp \
+                    GameEngine/Graphic/Systems/InputManager.cpp
+
 REGISTRY_OBJ = $(REGISTRY_SRC:.cpp=.o)
 INSTANTIATIONS_OBJ = $(INSTANTIATIONS:.cpp=.o)
+INPUT_MANAGER_OBJ = $(INPUT_MANAGER_SRC:.cpp=.o)
 
 RENDER_SO = LibEngine/Systems/render_system.so
 INPUT_SO = LibEngine/Systems/input_system.so
@@ -40,10 +42,10 @@ $(RENDER_SO): GameEngine/Graphic/Systems/Render_system.cpp $(INSTANTIATIONS)
 	@echo "Building render system..."
 	$(CXX) -shared $(CXXFLAGS) $^ -o $@
 
-$(INPUT_SO): GameEngine/Graphic/Systems/Input_system.cpp $(INSTANTIATIONS)
+$(INPUT_SO): GameEngine/Graphic/Systems/Input_system.cpp $(INSTANTIATIONS) $(INPUT_MANAGER_OBJ)
 	@mkdir -p LibEngine/Systems
 	@echo "Building input system..."
-	$(CXX) -shared $(CXXFLAGS) $^ -o $@ $(SFML_FLAGS)
+	$(CXX) -shared $(CXXFLAGS) $^ -o $@
 
 $(BACKEND_SO): GameEngine/Graphic/back_lib/SFMLBackend.cpp
 	@mkdir -p LibEngine/Backends
@@ -70,9 +72,9 @@ $(SHOOTER_SO): GameEngine/Physics/Systems/ShooterSystemPlugin.cpp $(INSTANTIATIO
 	@echo "Compiling $<..."
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-test_render: plugins tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ)
+test_render: plugins tests/test_render.cpp $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	@echo "Building test executable..."
-	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) -o $@ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) tests/test_render.cpp $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ) -o $@ $(LDFLAGS)
 	@echo "✅ test_render built successfully"
 
 test_systems_load: plugins tests/test_systems_load.cpp
@@ -121,7 +123,7 @@ run_plugin_usage: test_plugin_usage
 
 clean:
 	@echo "Cleaning object files..."
-	rm -f $(COMPONENT_OBJ) $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ)
+	rm -f $(REGISTRY_OBJ) $(INSTANTIATIONS_OBJ) $(INPUT_MANAGER_OBJ)
 	rm -f test_render test_systems_load
 
 fclean: clean

@@ -3,6 +3,9 @@
 #include "../Graphic/Components/hpp/Drawable.hpp"
 #include "../Graphic/Components/hpp/Controllable.hpp"
 #include "../Graphic/Components/hpp/Camera.hpp"
+#include "../Graphic/Components/hpp/Audio.hpp"
+#include "../Graphic/Components/hpp/Text.hpp"
+#include "../Graphic/Components/hpp/UIElement.hpp"
 
 // Physics Components
 #include "../Physics/Components/Physics.hpp"
@@ -16,7 +19,6 @@ template class sparse_array<component::transform>;
 template class sparse_array<component::Drawable>;
 template class sparse_array<component::controllable>;
 template class sparse_array<component::Camera>;
-
 // Physics Components - Movement & Position
 template class sparse_array<PositionComponent>;
 template class sparse_array<VelocityComponent>;
@@ -99,5 +101,3 @@ template sparse_array<DamageComponent>& registry::get_components<DamageComponent
 
 template sparse_array<HealthComponent>& registry::register_components<HealthComponent>();
 template sparse_array<HealthComponent>& registry::get_components<HealthComponent>();
-
-
