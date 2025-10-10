@@ -14,12 +14,17 @@
 #include <vector>
 #include <optional>
 #include "Signal.hpp"
+#include "ServerRoom.hpp"
+
+struct DataRoom {
+    std::size_t idx;
+    std::size_t worker_threads;
+};
 
 class Room {
     public:
-        Room(std::size_t idx);
+        Room(DataRoom data);
         ~Room();
-        void setIdx(std::size_t idx);
         std::size_t getIdx() const;
         void setPid();
         pid_t getPid() const;
@@ -28,6 +33,7 @@ class Room {
     protected:
     private:
         SIGNAL::SIGNAL_LOOP _s;
+        std::size_t _worker_theads;
         std::size_t _idx;
         pid_t _pid;
 };
@@ -37,7 +43,7 @@ class RoomMangager {
         RoomMangager();
         ~RoomMangager();
         std::size_t SpawnRoom();
-        void AddRoom();
+        void AddRoom(std::size_t worker_threads);
         void RemoveAllRoom();
         void RemoveSpecificRoom(std::size_t idx);
         std::size_t size() const;
