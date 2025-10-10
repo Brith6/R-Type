@@ -2,7 +2,7 @@
 #include "InputManager.hpp"
 #include "../Components/hpp/Transform.hpp"
 #include "../Components/hpp/Controllable.hpp"
-#include "../../Registry/RegistryImpl.hpp"
+//#include "../../Registry/RegistryImpl.hpp"
 
 namespace sys {
 

@@ -99,7 +99,7 @@ namespace physics_sys {
 
 extern "C" void register_system(registry &r)
 {
-    r.add_system(physics_sys::physics_system);
+    // r.add_system(physics_sys::physics_system); // Commenté - appelé directement dans main
     return;
 }
 

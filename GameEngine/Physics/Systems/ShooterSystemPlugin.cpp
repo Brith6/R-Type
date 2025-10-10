@@ -1,6 +1,6 @@
 #include "../Components/Physics.hpp"
 #include "../Components/Movement.hpp"
-#include "../../Registry/RegistryImpl.hpp"
+//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 #include <vector>
 #include <any>

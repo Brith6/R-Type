@@ -1,7 +1,7 @@
 #ifndef INPUTSYSTEM_HPP_
 #define INPUTSYSTEM_HPP_
 
-class registry;
+#include "../../Registry/Registry.hpp" 
 
 namespace sys {
     class InputSystem {

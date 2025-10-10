@@ -1,6 +1,6 @@
 #include "PhysicsSystemInterface.hpp"
 #include "PhysicsSystem.hpp"
-#include "../../Registry/RegistryImpl.hpp"
+//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 #include <vector>
 #include <any>

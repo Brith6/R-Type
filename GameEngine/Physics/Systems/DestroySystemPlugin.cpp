@@ -1,7 +1,7 @@
 #include "../Components/Physics.hpp"
 #include "../Components/Movement.hpp"
 #include "../Components/Enemy.hpp"
-#include "../../Registry/RegistryImpl.hpp"
+//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 
 // Namespace pour éviter les conflits

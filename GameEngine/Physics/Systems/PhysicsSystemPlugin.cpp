@@ -3,7 +3,7 @@
 #include "../Components/Enemy.hpp"
 #include "../Components/Shooter.hpp"
 #include "../Components/Collider.hpp"
-#include "../../Registry/RegistryImpl.hpp"
+//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 
 // Include PhysicsSystem class
