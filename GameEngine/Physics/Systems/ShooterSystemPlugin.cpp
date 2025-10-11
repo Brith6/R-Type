@@ -1,12 +1,10 @@
 #include "../Components/Physics.hpp"
 #include "../Components/Movement.hpp"
-//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 #include <vector>
 #include <any>
 #include <typeinfo>
 
-// Versions plugin-spécifiques pour éviter les conflits
 namespace plugin_shooter {
 
 struct PluginInfo {
@@ -27,13 +25,10 @@ public:
     PluginShootSystem(registry& reg) : _registry(reg) {}
     
     std::vector<std::vector<PluginInfo>> callSystem(std::vector<std::any> &params) {
-        (void)params; // Avoid unused parameter warning
-        
+        (void)params;        
         std::vector<std::vector<PluginInfo>> infos;
         
-        // Simplified shooter logic for plugin
-        auto entity = _registry.spawn_entity();
-        
+        auto entity = _registry.spawn_entity();        
         std::vector<PluginInfo> info = {
             PluginInfo(typeid(PositionComponent), entity, PositionComponent{100, 100}),
             PluginInfo(typeid(VelocityComponent), entity, VelocityComponent{5.0f, 0.0f})
@@ -43,10 +38,8 @@ public:
         return infos;
     }
 };
+} 
 
-} // namespace plugin_shooter
-
-// Interface C pour le plugin
 extern "C" {
     void* create_shoot_system(void* registry_ptr) {
         auto* reg = static_cast<registry*>(registry_ptr);
@@ -72,6 +65,6 @@ extern "C" {
     }
     
     int test_plugin() {
-        return 3; // ShootSystem plugin ID
+        return 3;
     }
 }

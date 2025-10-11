@@ -35,14 +35,16 @@ void CollideSystem::collision_system(registry &r)
     }
 }
 
-// extern "C" {
-//     SYSTEM_PORT void* create_system() {
-//         return new CollideSystem();
-//     }
-//     SYSTEM_PORT void destroy_system(void* system) {
-//         delete static_cast<CollideSystem*>(system);
-//     }
-//     SYSTEM_PORT void update_system(void* system, registry &registry, float deltaTime) {
-//         static_cast<CollideSystem*>(system)->collision_system(registry);
-//     }
-// }
+extern "C" {
+    void* create_collide_system() {
+        return new CollideSystem();
+    }
+    void destroy_collide_system(void* system) {
+        delete static_cast<CollideSystem*>(system);
+    }
+    void collide_system_update(void* system, void* registry_ptr) {
+        auto* collide_sys = static_cast<CollideSystem*>(system);
+        auto* reg = static_cast<registry*>(registry_ptr);
+        collide_sys->collision_system(*reg);
+    }
+}

@@ -82,7 +82,7 @@ class SpawnObject
     public:
         SpawnObject(registry &r);
         ~SpawnObject() = default;
-        std::vector<Info> call_system(registry &r, float deltaTime);
+        std::vector<Info> call_system(registry &r, std::string const texturePath);
 };
 
 #endif /* !ENEMY_HPP_ */

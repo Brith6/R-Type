@@ -1,7 +1,6 @@
 #include "../Components/Physics.hpp"
 #include "../Components/Movement.hpp"
 #include "../Components/Enemy.hpp"
-//#include "../../Registry/RegistryImpl.hpp"
 #include "../../Registry/Registry.hpp"
 
 // Namespace pour éviter les conflits
@@ -9,9 +8,7 @@ namespace plugin_destroy {
 
 class PluginDestroySystem {
 public:
-    void call_system(registry &r, float deltaTime) {
-        (void)deltaTime; // Avoid unused parameter warning
-        
+    void call_system(registry &r) {        
         // Simplified destroy logic for plugin
         auto &positions = r.get_components<PositionComponent>();
         auto &lives = r.get_components<LifeComponent>();
@@ -27,9 +24,8 @@ public:
     }
 };
 
-} // namespace plugin_destroy
+} 
 
-// Interface C pour le plugin
 extern "C" {
     void* create_destroy_system() {
         return new plugin_destroy::PluginDestroySystem();
@@ -38,11 +34,11 @@ extern "C" {
     void destroy_destroy_system(void* system) {
         delete static_cast<plugin_destroy::PluginDestroySystem*>(system);
     }
-    
-    void destroy_system_update(void* system, void* registry_ptr, float deltaTime) {
+
+    void destroy_system_update(void* system, void* registry_ptr) {
         auto* destroy_sys = static_cast<plugin_destroy::PluginDestroySystem*>(system);
         auto* reg = static_cast<registry*>(registry_ptr);
-        destroy_sys->call_system(*reg, deltaTime);
+        destroy_sys->call_system(*reg);
     }
     
     const char* get_plugin_name() {

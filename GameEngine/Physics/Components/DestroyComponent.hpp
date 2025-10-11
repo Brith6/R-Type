@@ -7,7 +7,7 @@ class  DestroySystem {
     public:
         DestroySystem() = default;
         ~DestroySystem() = default;
-        void call_system(registry &r, float deltaTime);
+        void call_system(registry &r);
 };
 
 #endif

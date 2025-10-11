@@ -23,10 +23,10 @@ class MvtComponent {
 
 class ShootSystem {
     public:
-        ShootSystem(registry & r) : _registry(r) {};
-        std::vector<std::vector<Info>> callSystem(std::vector<std::any> & params);
+        ShootSystem(registry & r) : _registry(r){};
+        std::vector<std::vector<Info>> callSystem(std::string const texturePath);
     private:
         registry & _registry;
 };
 
-#endif /* !SHOOTER_HPP_ */
+#endif
