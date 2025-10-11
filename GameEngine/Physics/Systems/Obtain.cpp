@@ -1,2 +1,0 @@
-#include "../Components/Obtain.hpp"
-

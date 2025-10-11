@@ -55,9 +55,9 @@ extern "C" {
     void destroy_shoot_system(void* system) {
         delete static_cast<ShootSystem*>(system);
     }
-    void shoot_system_update(void* system, std::string const texturePath) {
+    std::vector<std::vector<Info>> shoot_system_update(void* system, std::string const texturePath) {
         auto* shoot_sys = static_cast<ShootSystem*>(system);
-        shoot_sys->callSystem(texturePath);
+        return shoot_sys->callSystem(texturePath);
     }
     const char* get_plugin_name() {
         return "ShootSystem";
