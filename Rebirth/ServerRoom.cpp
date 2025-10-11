@@ -14,6 +14,7 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     _socket(io, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)),
     _strand(boost::asio::make_strand(io))
 {
+    _idx = idx;
     boost::asio::ip::udp::endpoint local_endpoint = _socket.local_endpoint();
     std::cout << " -> [SERVER ROOM]["<< _idx << "]: Creation (port = " << local_endpoint.port() << ")." << std::endl;
     return;
@@ -53,14 +54,51 @@ void ServerRoom::RemoveAllClient()
     }
 }
 
+void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
+{
+    PacketsManager _manager;
+
+    auto packet = _manager.parsePacket(data);
+    std::cout << "[SERVER ROOM]: Read Packet." << std::endl;
+    return;
+}
+
 void ServerRoom::Rx()
 {
-    return;
+    auto self = shared_from_this();
+
+    _socket.async_receive_from(
+        boost::asio::buffer(_buffer),
+        _remote_endpoint,
+        [this, self](boost::system::error_code errc, std::size_t bytes_recvd) {
+            if (errc) {
+                std::cout << "[SERVER ROOM]["<< _idx << "]: Rx (" << errc.message() << ")." << std::endl;
+            } else {
+                _save_buffer = std::vector<uint8_t>(_buffer.begin(), _buffer.begin() + bytes_recvd);
+                boost::asio::ip::udp::endpoint ep = _remote_endpoint;
+                boost::asio::post(
+                    _pool,
+                    [this, self, _save_buffer = std::move(_save_buffer), ep]() mutable
+                    {
+                        process_packet(std::move(_save_buffer), ep);
+                        return;
+                    }
+                );
+            }
+            this->Rx();
+        }
+    );
 }
 
 void ServerRoom::Tx()
 {
+    // auto array_binary = _manager.buildPacket(/*define the packets*/);
+    // _client_packets.push_back(array_binary);
+
+
     //je dois maintenant preparer les packets qui seront serialiser et envoyer.
+    // std::cout << "[SERVER ROOM]: Send Packet." << std::endl;
+    _client_packets.push_back({boost::asio::ip::udp::endpoint("127.0.0.1", ), {}});
     for (clientPackets &data : _client_packets) {
         for (auto entityData : data.entitiesData) {
             entityData = compress_lz4(entityData);

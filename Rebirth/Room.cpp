@@ -69,30 +69,29 @@ void Room::run()
 {
     if (!this->getPid()) {
         std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Creation (pid = " << this->getPid() << ")." << std::endl;
-        {
-            boost::asio::io_context io;
-            auto server = std::make_shared<ServerRoom>(this->getIdx(), io, 0, _worker_theads);
+        
+        boost::asio::io_context io;
+        auto server = std::make_shared<ServerRoom>(this->getIdx(), io, 0, _worker_theads);
 
-            std::thread io_thread(
-                [&io] ()
-                {
-                    io.run();
-                    return;
-                }
-            );
-            //genre mes gars peuvent faire une methode d'urgence pour pouvoir arreter la logic de jeu.
-            io_thread.detach();
-            server->Rx();
-            start_tx_loop(server, io);
-            // if (server->)
-            // while (true) {
-                _s.set_SIGINIT_action();
+        std::thread io_thread(
+            [this, &io] ()
+            {
                 std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Game in progress." << std::endl;
-                if (lp) {
-                    std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Game is stopped." << std::endl;
-                    // break;
-                }
-            // }
+                io.run();
+                std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: io_context stopped." << std::endl;
+                return;
+            }
+        );
+        server->Rx();
+        start_tx_loop(server, io);
+        _s.set_SIGINIT_action();
+        while (!lp) {
+            usleep(100000);
+        }
+        std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Game is stopped." << std::endl;       
+        io.stop();
+        if (io_thread.joinable()) {
+            io_thread.join();
         }
         std::exit(0);
     }
@@ -106,83 +105,4 @@ void Room::stop()
     std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Forced Destruction (pid = " << this->getPid() << ")." << std::endl;
     wait(NULL);
     return;
-}
-
-RoomMangager::RoomMangager()
-{
-    _idx = 0;
-}
-
-RoomMangager::~RoomMangager()
-{
-    // this->RemoveAllRoom();
-    for (int x{0}; x < _idx; x++)
-        wait(NULL);
-}
-
-std::size_t RoomMangager::SpawnRoom()
-{
-    if (!_free_idx.empty()) {
-        std::size_t idx = _free_idx.back();
-        _free_idx.pop_back();
-        return idx;
-    }
-    return _idx++;
-}
-
-void RoomMangager::AddRoom(std::size_t worker_threads = 4)
-{
-    std::size_t idx = this->SpawnRoom();
-    DataRoom data = {idx, worker_threads};
-    if (_rooms.size() > idx) {
-        _rooms[idx] = Room(data);
-        _rooms[idx]->run();
-    } else {
-        _rooms.push_back(Room(data));
-        _rooms.back()->run();
-    }
-    usleep(2000);
-    return;
-}
-
-void RoomMangager::RemoveAllRoom()
-{
-    for (auto room : _rooms)
-        if (room.has_value())
-            this->RemoveSpecificRoom(room->getIdx());
-    return;
-}
-
-void RoomMangager::RemoveSpecificRoom(std::size_t idx)
-{
-    if (_rooms.size() > idx) {
-        if (_rooms[idx].has_value()) {
-            _idx--;
-            _free_idx.push_back(_rooms[idx]->getIdx());
-            _rooms[idx]->stop();
-            _rooms[idx].reset();
-        }
-    }
-    return;
-}
-
-std::size_t RoomMangager::size() const
-{
-    return _idx;
-}
-
-int main(int ac, char **av)
-{
-    std::cout << "[SERVER HUB]: start" << std::endl;
-    RoomMangager r;
-    for (int x{0}; x < 3; x++)
-        r.AddRoom();
-    // r.RemoveSpecificRoom(0);
-    // r.RemoveAllRoom();
-    // for (int x{0}; x < 1; x++)
-    //     r.AddRoom();
-    // r.RemoveAllRoom();
-    std::cout << "[SERVER HUB]: end" << std::endl;
-    // usleep(2000);
-    return 0;
 }

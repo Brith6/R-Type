@@ -38,19 +38,4 @@ class Room {
         pid_t _pid;
 };
 
-class RoomMangager {
-    public:
-        RoomMangager();
-        ~RoomMangager();
-        std::size_t SpawnRoom();
-        void AddRoom(std::size_t worker_threads);
-        void RemoveAllRoom();
-        void RemoveSpecificRoom(std::size_t idx);
-        std::size_t size() const;
-    private:
-        std::size_t _idx;
-        std::vector<std::size_t> _free_idx;
-        std::vector<std::optional<Room>> _rooms;
-};
-
 #endif /* !ROOM_HPP_ */
