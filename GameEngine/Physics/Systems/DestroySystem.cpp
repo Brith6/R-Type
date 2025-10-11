@@ -1,6 +1,6 @@
 #include "../Components/DestroyComponent.hpp"
 
-void DestroySystem::call_system(registry &r, float deltaTime)
+void DestroySystem::call_system(registry &r)
 {
     auto &lifes = r.get_components<LifeComponent>();
     auto const &fires = r.get_components<FireComponent>();
@@ -13,10 +13,8 @@ void DestroySystem::call_system(registry &r, float deltaTime)
         if (fires.has(i) && computers.has(i)) {
             for (size_t j = 0; j < lifes.size() && j < pos.size(); j++) {
                 auto &life = lifes[j];
-                // check if j is player or enemy if true is ennemy else he is player
                 auto &isPlayer = computers[j];
 
-                // Effect of ennemy projectile to Ennemy
                 if (lifes.has(j) && computers.has(j) && i != j) {
                     if (pos.has(i) && pos.has(j) && abs(pos[i].x - pos[j].x) < 10 && abs(pos[i].y - pos[j].y) < 10) {
                         life.setLives(life.getLives() - 1);
@@ -25,7 +23,6 @@ void DestroySystem::call_system(registry &r, float deltaTime)
                             r.kill_entity(j);
                     }
                 }
-                // E
                 if (lifes.has(j) && !computers.has(j) && i != j) {
                     if (pos.has(i) && pos.has(j) && abs(pos[i].x - pos[j].x) < 10 && abs(pos[i].y - pos[j].y) < 10) {
                         life.setLives(life.getLives() - 1);
@@ -35,11 +32,25 @@ void DestroySystem::call_system(registry &r, float deltaTime)
                     }
                 }
             }
-            // Effect of ennemy projectile to Player
         }
         if (fires.has(i) && !computers.has(i)) {
-            //  Effect of player projectile to Enemy
         }
     }
 
+}
+
+extern "C" {
+    void* create_destroy_system() {
+        return new DestroySystem();
+    }
+    
+    void destroy_destroy_system(void* system) {
+        delete static_cast<DestroySystem*>(system);
+    }
+
+    void destroy_system_update(void* system, void* registry_ptr) {
+        auto* destroy_sys = static_cast<DestroySystem*>(system);
+        auto* reg = static_cast<registry*>(registry_ptr);
+        destroy_sys->call_system(*reg);
+    }
 }

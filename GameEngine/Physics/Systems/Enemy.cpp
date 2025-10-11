@@ -4,7 +4,7 @@
 
 SpawnObject::SpawnObject(registry &r){}
 
-std::vector<Info> SpawnObject::call_system(registry &r, float deltaTime)
+std::vector<Info> SpawnObject::call_system(registry &r, std::string const texturePath)
 {
     srand(time(NULL));
     int posy = rand() % 1080;
@@ -16,7 +16,7 @@ std::vector<Info> SpawnObject::call_system(registry &r, float deltaTime)
     r.emplace_component<DestroyableComponent>(new_entity, DestroyableComponent{});
     r.emplace_component<ShootComponent>(new_entity, ShootComponent{});
     r.emplace_component<ComputerComponent>(new_entity, ComputerComponent{});
-    r.emplace_component<TextureComponent>(new_entity, TextureComponent{"path/to/texture.png"});
+    r.emplace_component<TextureComponent>(new_entity, TextureComponent{texturePath});
     r.emplace_component<LifeComponent>(new_entity, LifeComponent{3});
     r.emplace_component<RectComponent>(new_entity, RectComponent{0, 0, 50, 50});
     
@@ -25,8 +25,21 @@ std::vector<Info> SpawnObject::call_system(registry &r, float deltaTime)
     infos.push_back(Info{typeid(DestroyableComponent), new_entity, DestroyableComponent{}});
     infos.push_back(Info{typeid(ShootComponent), new_entity, ShootComponent{}});
     infos.push_back(Info{typeid(ComputerComponent), new_entity, ComputerComponent{}});
-    infos.push_back(Info{typeid(TextureComponent), new_entity, TextureComponent{"path/to/texture.png"}});
+    infos.push_back(Info{typeid(TextureComponent), new_entity, TextureComponent{texturePath}});
     infos.push_back(Info{typeid(LifeComponent), new_entity, LifeComponent{3}});
     infos.push_back(Info{typeid(RectComponent), new_entity, RectComponent{0, 0, 50, 50}});
     return infos;
+}
+
+extern "C" {
+    void* create_spawn_object(registry &r) {
+        return new SpawnObject(r);
+    }
+    void destroy_spawn_object(void* system) {
+        delete static_cast<SpawnObject*>(system);
+    }
+    std::vector<Info> spawn_object_update(void* system, registry &r, std::string const texturePath) {
+        auto* spawn_sys = static_cast<SpawnObject*>(system);
+        return spawn_sys->call_system(r, texturePath);
+    }
 }
