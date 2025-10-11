@@ -5,6 +5,7 @@
 #include "../../GameEngine/Registry/Registry.hpp"
 #include "../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp"
 #include <random>
+#include <dlfcn.h>
 
 class PlayingState : public IState {
 private:
@@ -24,16 +25,27 @@ private:
     
     std::mt19937 _rng;
     
+    // Systèmes physiques chargés dynamiquement
+    void* _physicsSystem;
+    void* _collisionSystem;
+    void* _physicsHandle;
+    void* _collisionHandle;
+    
+    // Gestion des systèmes
+    void loadPhysicsSystems();
+    void unloadPhysicsSystems();
+    
+    // Création d'entités
     void createPlayer();
     void createBackground();
     void spawnEnemy();
     void spawnProjectile();
+    
+    // Update logique
     void updatePlayer(float deltaTime);
-    void updateEnemies(float deltaTime);
-    void updateProjectiles(float deltaTime);
-    void updateCollisions();
-    void updateAnimations(float deltaTime);
+    void syncTransforms();  // Synchronise Position -> Transform
     void checkGameOver();
+    void updateScore();
     void cleanup();
 
 public:
@@ -44,5 +56,4 @@ public:
     void render() override;
     GameState getNextState() const override;
 };
-
 #endif

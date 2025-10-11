@@ -16,10 +16,66 @@
 PlayingState::PlayingState(registry& reg, graphics::IGraphicsBackend* backend)
     : _registry(reg), _backend(backend), _nextState(GameState::PLAYING),
       _spawnTimer(0.f), _spawnInterval(2.f), _shootTimer(0.f), 
-      _shootCooldown(0.3f), _score(0), _gameOver(false) {
+      _shootCooldown(0.3f), _score(0), _gameOver(false),
+      _physicsSystem(nullptr), _collisionSystem(nullptr),
+      _physicsHandle(nullptr), _collisionHandle(nullptr) {
     
     std::random_device rd;
     _rng.seed(rd());
+}
+
+void PlayingState::loadPhysicsSystems() {
+    std::cout << "[PlayingState] Loading physics systems..." << std::endl;
+    
+    // Charger le système physique
+    _physicsHandle = dlopen("./LibEngine/Systems/physics_system.so", RTLD_NOW);
+    if (!_physicsHandle) {
+        std::cerr << "[PlayingState] Failed to load physics_system.so: " << dlerror() << std::endl;
+        return;
+    }
+    
+    auto create_physics = (void*(*)())dlsym(_physicsHandle, "create_physics_system");
+    if (create_physics) {
+        _physicsSystem = create_physics();
+        std::cout << "[PlayingState] Physics system loaded" << std::endl;
+    } else {
+        std::cerr << "[PlayingState] create_physics_system not found" << std::endl;
+    }
+    
+    // Charger le système de collision
+    _collisionHandle = dlopen("./LibEngine/Systems/collision_system.so", RTLD_NOW);
+    if (!_collisionHandle) {
+        std::cerr << "[PlayingState] Failed to load collision_system.so: " << dlerror() << std::endl;
+        return;
+    }
+    
+    auto create_collision = (void*(*)())dlsym(_collisionHandle, "create_collision_system");
+    if (create_collision) {
+        _collisionSystem = create_collision();
+        std::cout << "[PlayingState] Collision system loaded" << std::endl;
+    } else {
+        std::cerr << "[PlayingState] create_collision_system not found" << std::endl;
+    }
+}
+
+void PlayingState::unloadPhysicsSystems() {
+    std::cout << "[PlayingState] Unloading physics systems..." << std::endl;
+    
+    if (_physicsSystem && _physicsHandle) {
+        auto destroy_physics = (void(*)(void*))dlsym(_physicsHandle, "destroy_physics_system");
+        if (destroy_physics) destroy_physics(_physicsSystem);
+        dlclose(_physicsHandle);
+        _physicsSystem = nullptr;
+        _physicsHandle = nullptr;
+    }
+    
+    if (_collisionSystem && _collisionHandle) {
+        auto destroy_collision = (void(*)(void*))dlsym(_collisionHandle, "destroy_collision_system");
+        if (destroy_collision) destroy_collision(_collisionSystem);
+        dlclose(_collisionHandle);
+        _collisionSystem = nullptr;
+        _collisionHandle = nullptr;
+    }
 }
 
 void PlayingState::createPlayer() {
@@ -27,37 +83,51 @@ void PlayingState::createPlayer() {
     
     _playerEntity = _registry.spawn_entity();
     
+    // Transform pour le rendu
     _registry.emplace_component<component::transform>(
-        _playerEntity, 100.f, 300.f, 0.f, 2.f, 2.f
+        _playerEntity, 100.f, 300.f, 0.f, 1.0f, 1.0f
     );
     
+    // Drawable
     component::Drawable drawable;
     drawable.texturePath = "Assets/Textures/Ship/ship_1.png";
     drawable.tint = {255, 255, 255, 255};
     drawable.visible = true;
     drawable.layer = 2;
+    drawable.hasTextureRect = true;
+    drawable.textureRect.x = 0;
+    drawable.textureRect.y = 0;
+    drawable.textureRect.width = 32;
+    drawable.textureRect.height = 32;
     drawable.isAnimated = false;
-    drawable.hasTextureRect = false;
     drawable.originX = 0.f;
     drawable.originY = 0.f;
     drawable.flipHorizontal = false;
     drawable.flipVertical = false;
-    
     _registry.emplace_component<component::Drawable>(_playerEntity, drawable);
     
+    // Composants physiques (utilisés par PhysicsSystem)
     _registry.emplace_component<PositionComponent>(_playerEntity, PositionComponent{100.f, 300.f});
     _registry.emplace_component<VelocityComponent>(_playerEntity, VelocityComponent{0.f, 0.f});
+    
+    // Collision (utilisé par CollisionSystem)
     _registry.emplace_component<ColliderComponent>(_playerEntity, ColliderComponent{32.f, 32.f});
     _registry.emplace_component<HealthComponent>(_playerEntity, HealthComponent{3});
+    
+    // Tags
     _registry.emplace_component<game::PlayerTag>(_playerEntity);
     
+    // Boundaries (utilisé par PhysicsSystem)
     BoundaryComponent bounds;
     bounds.minX = 0.f;
-    bounds.maxX = 800.f;
+    bounds.maxX = 768.f;
     bounds.minY = 0.f;
-    bounds.maxY = 600.f;
+    bounds.maxY = 568.f;
     bounds.behavior = BoundaryBehavior::STOP;
     _registry.emplace_component<BoundaryComponent>(_playerEntity, bounds);
+    
+    // Rigidbody KINEMATIC pour éviter la gravité et friction
+    _registry.emplace_component<RigidbodyComponent>(_playerEntity, RigidbodyComponent{PhysicsType::KINEMATIC});
 }
 
 void PlayingState::createBackground() {
@@ -87,35 +157,50 @@ void PlayingState::spawnEnemy() {
     float yPos = yDist(_rng);
     int enemyType = enemyTypeDist(_rng);
     
-    _registry.emplace_component<component::transform>(enemy, 800.f, yPos, 0.f, 2.f, 2.f);
+    // Transform - Spawn du côté droit de l'écran
+    _registry.emplace_component<component::transform>(enemy, 1200.f, yPos, 0.f, 1.0f, 1.0f);
     
+    // Drawable
     component::Drawable drawable;
     drawable.texturePath = "Assets/Textures/Enemy/enemy_" + std::to_string(enemyType) + ".png";
     drawable.tint = {255, 255, 255, 255};
     drawable.visible = true;
     drawable.layer = 2;
+    drawable.hasTextureRect = true;
+    drawable.textureRect.x = 0;
+    drawable.textureRect.y = 0;
+    drawable.textureRect.width = 32;
+    drawable.textureRect.height = 32;
     drawable.isAnimated = false;
-    drawable.hasTextureRect = false;
     drawable.originX = 0.f;
     drawable.originY = 0.f;
     drawable.flipHorizontal = false;
     drawable.flipVertical = false;
     _registry.emplace_component<component::Drawable>(enemy, drawable);
     
-    _registry.emplace_component<PositionComponent>(enemy, PositionComponent{800.f, yPos});
+    // Physique (PhysicsSystem s'en occupe automatiquement)
+    _registry.emplace_component<PositionComponent>(enemy, PositionComponent{1200.f, yPos});
     _registry.emplace_component<VelocityComponent>(enemy, VelocityComponent{-100.f, 0.f});
+    
+    // Collision
     _registry.emplace_component<ColliderComponent>(enemy, ColliderComponent{30.f, 30.f});
     _registry.emplace_component<HealthComponent>(enemy, HealthComponent{1});
     _registry.emplace_component<DamageComponent>(enemy, DamageComponent{1});
+    
+    // Tags
     _registry.emplace_component<game::EnemyTag>(enemy);
     
+    // Boundaries - Disparaît après sortie complète de l'écran
     BoundaryComponent bounds;
-    bounds.minX = -100.f;
-    bounds.maxX = 900.f;
+    bounds.minX = -50.f;
+    bounds.maxX = 1250.f;
     bounds.minY = 0.f;
-    bounds.maxY = 600.f;
+    bounds.maxY = 800.f;
     bounds.behavior = BoundaryBehavior::DIE;
     _registry.emplace_component<BoundaryComponent>(enemy, bounds);
+    
+    // Rigidbody DYNAMIC
+    _registry.emplace_component<RigidbodyComponent>(enemy, RigidbodyComponent{PhysicsType::DYNAMIC});
 }
 
 void PlayingState::spawnProjectile() {
@@ -127,8 +212,10 @@ void PlayingState::spawnProjectile() {
     float projX = playerTransform->_x + 34.f;
     float projY = playerTransform->_y + 20.f;
     
+    // Transform
     _registry.emplace_component<component::transform>(projectile, projX, projY, 0.f, 1.f, 1.f);
     
+    // Drawable
     component::Drawable drawable;
     drawable.texturePath = "Assets/Textures/Bullet/bullet_1.png";
     drawable.tint = {255, 255, 100, 255};
@@ -142,27 +229,33 @@ void PlayingState::spawnProjectile() {
     drawable.flipVertical = false;
     _registry.emplace_component<component::Drawable>(projectile, drawable);
     
+    // Physique (PhysicsSystem déplace automatiquement)
     _registry.emplace_component<PositionComponent>(projectile, PositionComponent{projX, projY});
     _registry.emplace_component<VelocityComponent>(projectile, VelocityComponent{400.f, 0.f});
+    
+    // Collision
     _registry.emplace_component<ColliderComponent>(projectile, ColliderComponent{10.f, 5.f});
     _registry.emplace_component<DamageComponent>(projectile, DamageComponent{1});
+    
+    // Tags
     _registry.emplace_component<game::ProjectileTag>(projectile);
     
+    // Boundaries - Disparaît après sortie complète de l'écran
     BoundaryComponent bounds;
-    bounds.minX = -10.f;
-    bounds.maxX = 810.f;
+    bounds.minX = -50.f;
+    bounds.maxX = 1250.f;
     bounds.minY = 0.f;
-    bounds.maxY = 600.f;
+    bounds.maxY = 800.f;
     bounds.behavior = BoundaryBehavior::DIE;
     _registry.emplace_component<BoundaryComponent>(projectile, bounds);
+    
+    // Rigidbody DYNAMIC
+    _registry.emplace_component<RigidbodyComponent>(projectile, RigidbodyComponent{PhysicsType::DYNAMIC});
 }
 
 void PlayingState::updatePlayer(float deltaTime) {
-    auto* transform = _registry.get_components<component::transform>().get_ptr(_playerEntity);
-    auto* position = _registry.get_components<PositionComponent>().get_ptr(_playerEntity);
     auto* velocity = _registry.get_components<VelocityComponent>().get_ptr(_playerEntity);
-    
-    if (!transform || !position || !velocity) return;
+    if (!velocity) return;
     
     input::InputManager& inputMgr = input::InputManager::getInstance();
     
@@ -170,160 +263,116 @@ void PlayingState::updatePlayer(float deltaTime) {
     velocity->vx = 0.f;
     velocity->vy = 0.f;
     
+    // Contrôles - on modifie juste la vélocité, PhysicsSystem s'occupe du déplacement
     if (inputMgr.isActionPressed("MoveUp")) velocity->vy = -speed;
     if (inputMgr.isActionPressed("MoveDown")) velocity->vy = speed;
     if (inputMgr.isActionPressed("MoveLeft")) velocity->vx = -speed;
     if (inputMgr.isActionPressed("MoveRight")) velocity->vx = speed;
     
-    position->x += velocity->vx * deltaTime;
-    position->y += velocity->vy * deltaTime;
-    
-    position->x = std::max(0.f, std::min(position->x, 766.f));
-    position->y = std::max(0.f, std::min(position->y, 560.f));
-    
-    transform->_x = position->x;
-    transform->_y = position->y;
-    
+    // Tir
     _shootTimer -= deltaTime;
     if (inputMgr.isActionPressed("Shoot") && _shootTimer <= 0.f) {
         spawnProjectile();
         _shootTimer = _shootCooldown;
     }
     
+    // Pause
     if (inputMgr.isActionJustPressed("Pause")) {
         _nextState = GameState::MENU;
     }
 }
 
-void PlayingState::updateEnemies(float deltaTime) {
-    view<PositionComponent, VelocityComponent, game::EnemyTag> enemyView(_registry);
+void PlayingState::syncTransforms() {
+    // Synchronise Position -> Transform pour le rendu
+    view<PositionComponent, component::transform> syncView(_registry);
     
-    for (auto entity : enemyView) {
+    for (auto entity : syncView) {
         auto* pos = _registry.get_components<PositionComponent>().get_ptr(entity);
-        auto* vel = _registry.get_components<VelocityComponent>().get_ptr(entity);
         auto* transform = _registry.get_components<component::transform>().get_ptr(entity);
         
-        if (pos && vel) {
-            pos->x += vel->vx * deltaTime;
-            pos->y += vel->vy * deltaTime;
-            
-            if (transform) {
-                transform->_x = pos->x;
-                transform->_y = pos->y;
-            }
-            
-            if (pos->x < -50.f) {
-                _registry.kill_entity(entity);
-            }
-        }
-    }
-}
-
-void PlayingState::updateProjectiles(float deltaTime) {
-    view<PositionComponent, VelocityComponent, game::ProjectileTag> projView(_registry);
-    
-    for (auto entity : projView) {
-        auto* pos = _registry.get_components<PositionComponent>().get_ptr(entity);
-        auto* vel = _registry.get_components<VelocityComponent>().get_ptr(entity);
-        auto* transform = _registry.get_components<component::transform>().get_ptr(entity);
-        
-        if (pos && vel) {
-            pos->x += vel->vx * deltaTime;
-            pos->y += vel->vy * deltaTime;
-            
-            if (transform) {
-                transform->_x = pos->x;
-                transform->_y = pos->y;
-            }
-            
-            if (pos->x > 810.f || pos->x < -10.f) {
-                _registry.kill_entity(entity);
-            }
-        }
-    }
-}
-
-void PlayingState::updateCollisions() {
-    auto& positions = _registry.get_components<PositionComponent>();
-    auto& colliders = _registry.get_components<ColliderComponent>();
-    auto& healths = _registry.get_components<HealthComponent>();
-    auto& damages = _registry.get_components<DamageComponent>();
-    view<PositionComponent, ColliderComponent, DamageComponent> damagerView(_registry);
-    view<PositionComponent, ColliderComponent, HealthComponent> targetView(_registry);
-    
-    for (auto damagerEntity : damagerView) {
-        auto* damagerPos = positions.get_ptr(damagerEntity);
-        auto* damagerCol = colliders.get_ptr(damagerEntity);
-        auto* damage = damages.get_ptr(damagerEntity);
-        
-        if (!damagerPos || !damagerCol || !damage) continue;
-        
-        for (auto targetEntity : targetView) {
-            if (damagerEntity == targetEntity) continue;
-            
-            auto* targetPos = positions.get_ptr(targetEntity);
-            auto* targetCol = colliders.get_ptr(targetEntity);
-            auto* health = healths.get_ptr(targetEntity);
-            
-            if (!targetPos || !targetCol || !health) continue;
-            
-            bool collision = (damagerPos->x < targetPos->x + targetCol->width &&
-                            damagerPos->x + damagerCol->width > targetPos->x &&
-                            damagerPos->y < targetPos->y + targetCol->height &&
-                            damagerPos->y + damagerCol->height > targetPos->y);
-            
-            if (collision) {
-                health->hp -= damage->amount;
-                _registry.kill_entity(damagerEntity);
-                
-                if (health->hp <= 0) {
-                    if (_registry.get_components<game::EnemyTag>().has(targetEntity)) {
-                        _score += 100;
-                        std::cout << "[PlayingState] Enemy destroyed! Score: " << _score << std::endl;
-                    }
-                    if (targetEntity == _playerEntity) {
-                        _gameOver = true;
-                        std::cout << "[PlayingState] Player destroyed!" << std::endl;
-                    }
-                    _registry.kill_entity(targetEntity);
-                }
-                break;
-            }
-        }
-    }
-}
-
-void PlayingState::updateAnimations(float deltaTime) {
-    auto& drawables = _registry.get_components<component::Drawable>();
-    for (size_t i = 0; i < drawables.size(); ++i) {
-        auto* d = drawables.get_ptr(i);
-        if (!d || !d->isAnimated) continue;
-        
-        d->frameTimer += deltaTime;
-        if (d->frameTimer >= d->animation.frameDuration) {
-            d->frameTimer = 0.f;
-            d->currentFrame++;
-            if (d->currentFrame >= d->animation.frames.size()) {
-                d->currentFrame = d->animation.loop ? 0 : d->animation.frames.size() - 1;
-            }
-            d->textureRect = d->animation.frames[d->currentFrame];
+        if (pos && transform) {
+            transform->_x = pos->x;
+            transform->_y = pos->y;
         }
     }
 }
 
 void PlayingState::checkGameOver() {
-    if (_gameOver) {
+    // Vérifie si le joueur existe toujours
+    auto& healths = _registry.get_components<HealthComponent>();
+    
+    if (!healths.has(_playerEntity)) {
+        // Le joueur a été détruit
+        _gameOver = true;
         std::cout << "[PlayingState] GAME OVER! Final Score: " << _score << std::endl;
+        cleanup();
+        _nextState = GameState::MENU;
+        return;
+    }
+    
+    // Vérifie la vie du joueur
+    auto* health = healths.get_ptr(_playerEntity);
+    if (health && health->hp <= 0) {
+        _gameOver = true;
+        std::cout << "[PlayingState] GAME OVER! Final Score: " << _score << std::endl;
+        cleanup();
         _nextState = GameState::MENU;
     }
 }
 
+void PlayingState::updateScore() {
+    // Compte les ennemis vivants
+    view<game::EnemyTag, HealthComponent> enemyView(_registry);
+    static size_t lastEnemyCount = 0;
+    size_t currentEnemyCount = 0;
+    
+    for (auto entity : enemyView) {
+        (void)entity;
+        currentEnemyCount++;
+    }
+    
+    // Si des ennemis ont disparu, on ajoute au score
+    if (currentEnemyCount < lastEnemyCount) {
+        size_t destroyed = lastEnemyCount - currentEnemyCount;
+        _score += destroyed * 100;
+        std::cout << "[PlayingState] Enemy destroyed! Score: " << _score << std::endl;
+    }
+    
+    lastEnemyCount = currentEnemyCount;
+}
+
 void PlayingState::cleanup() {
     std::cout << "[PlayingState] Cleaning up..." << std::endl;
+    
+    // Détruire tous les ennemis
+    view<game::EnemyTag> enemyView(_registry);
+    std::vector<registry::entity_t> entitiesToKill;
+    for (auto entity : enemyView) {
+        entitiesToKill.push_back(entity);
+    }
+    for (auto entity : entitiesToKill) {
+        _registry.kill_entity(entity);
+    }
+    
+    // Détruire tous les projectiles
+    view<game::ProjectileTag> projectileView(_registry);
+    entitiesToKill.clear();
+    for (auto entity : projectileView) {
+        entitiesToKill.push_back(entity);
+    }
+    for (auto entity : entitiesToKill) {
+        _registry.kill_entity(entity);
+    }
+    
+    unloadPhysicsSystems();
 }
 
 void PlayingState::enter() {
     std::cout << "[PlayingState] Entering game..." << std::endl;
+    
+    // Charger les systèmes physiques
+    loadPhysicsSystems();
+    
     createBackground();
     createPlayer();
     _spawnTimer = 0.f;
@@ -338,21 +387,44 @@ void PlayingState::exit() {
 }
 
 void PlayingState::update(float deltaTime) {
-    updatePlayer(deltaTime);
-    updateEnemies(deltaTime);
-    updateProjectiles(deltaTime);
-    updateCollisions();
-    updateAnimations(deltaTime);
-    checkGameOver();
+    if (_gameOver) return;
     
+    // 1. Input et logique du joueur
+    updatePlayer(deltaTime);
+    
+    // 2. Spawn des ennemis
     _spawnTimer += deltaTime;
     if (_spawnTimer >= _spawnInterval) {
         spawnEnemy();
         _spawnTimer = 0.f;
     }
+    
+    // 3. PhysicsSystem s'occupe de TOUT le mouvement automatiquement
+    if (_physicsSystem) {
+        auto physics_update = (void(*)(void*, void*, float))dlsym(_physicsHandle, "physics_system_update");
+        if (physics_update) {
+            physics_update(_physicsSystem, &_registry, deltaTime);
+        }
+    }
+    
+    // 4. CollisionSystem détecte et gère les collisions automatiquement
+    if (_collisionSystem) {
+        auto collision_update = (void(*)(void*, void*))dlsym(_collisionHandle, "collision_system_update");
+        if (collision_update) {
+            collision_update(_collisionSystem, &_registry);
+        }
+    }
+    
+    // 5. Synchronise Position -> Transform pour le rendu
+    syncTransforms();
+    
+    // 6. Vérifie game over et score
+    checkGameOver();
+    updateScore();
 }
 
 void PlayingState::render() {
+    // Le RenderSystem s'en occupe
 }
 
 GameState PlayingState::getNextState() const {

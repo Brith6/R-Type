@@ -1,4 +1,3 @@
-// #include "PhysicsSystem.h"
 #include "PhysicsSystem.hpp"
 #include "../../Registry/Registry.hpp"
 #include "../../Registry/View.hpp"
@@ -7,15 +6,10 @@
 #include <algorithm>
 
 void PhysicsSystem::update(registry &r, float deltaTime) {
-    // 1. Appliquer les forces (gravité) pour modifier la vélocité.
-    // 2. Mettre à jour les positions en fonction de la vélocité.
-    // 3. Appliquer les contraintes (limites) pour corriger les positions.
     applyGravity(r, deltaTime);
     updateMovement(r, deltaTime);
 }
-/**
- * @brief Applique la force de gravité aux entités concernées.
- */
+
 void PhysicsSystem::applyGravity(registry &r, float deltaTime) {
     view <VelocityComponent, GravityComponent> gravityView(r);
     for (auto entity : gravityView) {
@@ -26,38 +20,46 @@ void PhysicsSystem::applyGravity(registry &r, float deltaTime) {
         vel.vy += grav.fy * deltaTime;
     }
 }
-/**
- * @brief Met à jour la position de toutes les entités mobiles.
- */
+
 void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
     view <PositionComponent, VelocityComponent> movementView(r);
     std::vector<registry::entity_t> entitiesToRemove;
 
     for (auto entity : movementView) {
+        // Ignorer les entités STATIC
         if (r.get_components<RigidbodyComponent>().has(entity) && 
             r.get_components<RigidbodyComponent>()[entity].type == PhysicsType::STATIC) {
             continue;
         }
+        
         auto& pos = r.get_components<PositionComponent>()[entity];
         auto& vel = r.get_components<VelocityComponent>()[entity];
 
+        // Appliquer l'accélération si elle existe
         if (r.get_components<AccelerationComponent>().has(entity)) {
             auto& acc = r.get_components<AccelerationComponent>()[entity];
             vel.vx += acc.ax * deltaTime;
             vel.vy += acc.ay * deltaTime;
         }
 
-        const float friction = 0.98f;
-        vel.vx *= friction;
-        vel.vy *= friction;
+        // Appliquer la friction UNIQUEMENT si l'entité a de la gravité
+        // (c'est-à-dire qu'elle est affectée par les forces)
+        if (r.get_components<GravityComponent>().has(entity)) {
+            const float friction = 0.98f;
+            vel.vx *= friction;
+            vel.vy *= friction;
+        }
 
+        // Mettre à jour la position
         pos.x += vel.vx * deltaTime;
         pos.y += vel.vy * deltaTime;
 
+        // Gérer les limites
         if (r.get_components<BoundaryComponent>().has(entity)) {
             auto& bound = r.get_components<BoundaryComponent>()[entity];
             bool outOfBounds = (pos.x < bound.minX || pos.x > bound.maxX ||
                 pos.y < bound.minY || pos.y > bound.maxY);
+            
             if (outOfBounds && bound.behavior == BoundaryBehavior::DIE) {
                 entitiesToRemove.push_back(entity);
                 continue;
@@ -65,12 +67,11 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
             handleBoundary(pos, vel, bound);
         }
     }
+    
     for (auto entity : entitiesToRemove)
         r.kill_entity(entity);
 }
-/**
- * @brief Applique une règle de comportement de limite à une entité.
- */
+
 void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &vel, BoundaryComponent &bound) {
     (void)vel;
     switch (bound.behavior) {
@@ -80,38 +81,35 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
             break;
         case BoundaryBehavior::DIE:
             break;
-        // case BoundaryBehavior::BOUNCE:
-        //     // Implémentation future
-        //     break;
-        // case BoundaryBehavior::WRAP:
-        //     // Implémentation future
-        //     break;
     }
 }
 
 namespace physics_sys {
     void physics_system(registry &r, float deltaTime) {
         PhysicsSystem ps;
-        // const float deltaTime = 0.016f;
         ps.update(r, deltaTime);
     }
 }
 
 extern "C" void register_system(registry &r)
 {
-    // r.add_system(physics_sys::physics_system); // Commenté - appelé directement dans main
     return;
 }
 
-// extern "C" {
-//     SYSTEM_EXPORT void* create_system() {
-//         return new PhysicsSystem();
-//     }
-//     SYSTEM_EXPORT void destroy_system(void* system) {
-//         delete static_cast<PhysicsSystem*>(system);
-//     }
-//     SYSTEM_EXPORT void update_system(void* system, registry &registry, float deltaTime) {
-//         if (system)
-//             static_cast<PhysicsSystem*>(system)->update(registry, deltaTime);
-//     }
-// }
+extern "C" {
+    void* create_physics_system() {
+        return new PhysicsSystem();
+    }
+
+    void destroy_physics_system(void* system) {
+        delete static_cast<PhysicsSystem*>(system);
+    }
+
+    void physics_system_update(void* system, void* registry_ptr, float deltaTime) {
+        if (!system || !registry_ptr) return;
+        
+        auto* physics_sys = static_cast<PhysicsSystem*>(system);
+        auto* reg = static_cast<registry*>(registry_ptr);
+        physics_sys->update(*reg, deltaTime);
+    }
+}
