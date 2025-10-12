@@ -5,7 +5,7 @@
 ** main
 */
 
-#include "RoomManager.hpp"
+#include "../RoomManager.hpp"
 
 int main(int ac, char **av)
 {
