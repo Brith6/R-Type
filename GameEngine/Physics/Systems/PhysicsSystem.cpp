@@ -97,14 +97,27 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
             pos.x = std::clamp(pos.x, bound.minX, bound.maxX);
             pos.y = std::clamp(pos.y, bound.minY, bound.maxY);
             break;
-        case BoundaryBehavior::DESTROY:
+        case BoundaryBehavior::BOUNCE:
+            if (pos.x < bound.minX) {
+                pos.x = bound.minX;
+                vel.vx = -vel.vx;
+            } else if (pos.x > bound.maxX) {
+                pos.x = bound.maxX;
+                vel.vx = -vel.vx;
+            }
+            if (pos.y < bound.minY) {
+                pos.y = bound.minY;
+                vel.vy = -vel.vy;
+            } else if (pos.y > bound.maxY) {
+                pos.y = bound.maxY;
+                vel.vy = -vel.vy;
+            }
             break;
-        // case BoundaryBehavior::BOUNCE:
-        //     // Implémentation future
-        //     break;
         // case BoundaryBehavior::WRAP:
         //     // Implémentation future
         //     break;
+        case BoundaryBehavior::DESTROY:
+            break;
     }
 }
 
