@@ -34,7 +34,7 @@ public:
     bool moveRight;
     bool shoot;
     uint32_t sequence;  // Pour détecter les pertes de packets
-    
+
     InputPacket() 
         : playerId(0), moveUp(false), moveDown(false), 
           moveLeft(false), moveRight(false), shoot(false), sequence(0) {}
@@ -43,42 +43,8 @@ public:
         return PacketType::INPUT; 
     }
     
-    std::vector<uint8_t> serialize() const override {
-        std::vector<uint8_t> data(9);  // 4 + 1 + 4 bytes
-        
-        // Player ID
-        std::memcpy(data.data(), &playerId, sizeof(playerId));
-        
-        // Bitfield des touches (1 byte)
-        uint8_t inputs = 0;
-        if (moveUp)    inputs |= 0x01;
-        if (moveDown)  inputs |= 0x02;
-        if (moveLeft)  inputs |= 0x04;
-        if (moveRight) inputs |= 0x08;
-        if (shoot)     inputs |= 0x10;
-        data[4] = inputs;
-        
-        // Sequence
-        std::memcpy(data.data() + 5, &sequence, sizeof(sequence));
-        
-        return data;
-    }
-    
-    void deserialize(const std::vector<uint8_t> &data) override {
-        // Player ID
-        std::memcpy(&playerId, data.data(), sizeof(playerId));
-        
-        // Bitfield
-        uint8_t inputs = data[4];
-        moveUp    = (inputs & 0x01) != 0;
-        moveDown  = (inputs & 0x02) != 0;
-        moveLeft  = (inputs & 0x04) != 0;
-        moveRight = (inputs & 0x08) != 0;
-        shoot     = (inputs & 0x10) != 0;
-        
-        // Sequence
-        std::memcpy(&sequence, data.data() + 5, sizeof(sequence));
-    }
+    std::vector<uint8_t> serialize() const override;
+    void deserialize(const std::vector<uint8_t> &data) override;
 };
 
 #endif /* !INPUTPACKET_HPP_ */
