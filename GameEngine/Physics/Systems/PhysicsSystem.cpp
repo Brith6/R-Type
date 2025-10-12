@@ -113,9 +113,16 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
                 vel.vy = -vel.vy;
             }
             break;
-        // case BoundaryBehavior::WRAP:
-        //     // Implémentation future
-        //     break;
+        case BoundaryBehavior::WRAP:
+            if (pos.x < bound.minX)
+                pos.x = bound.maxX;
+            else if (pos.x > bound.maxX)
+                pos.x = bound.minX;
+            if (pos.y < bound.minY)
+                pos.y = bound.maxY;
+            else if (pos.y > bound.maxY)
+                pos.y = bound.minY;
+            break;
         case BoundaryBehavior::DESTROY:
             break;
     }
