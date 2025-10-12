@@ -7,25 +7,22 @@
 
 #include "Room.hpp"
 
-Room::Room(DataRoom data)
+Room::Room(InitRoom data)
 {
     // bon je vais faire une structure data room pour pouvoir mmettre toutes les informations en relation a la creation de la room a l'interieur.
     // je dois le faire le plus tot possible c'est mieux pour moi.
     _idx = data.idx;
     _worker_theads = data.worker_threads;
-    this->setPid();
-    if (this->getPid() < 0) {
-        std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Fail of Creation (pid = " << this->getPid() << ")." << std::endl;
-        return;
-    }
-    this->run();
+    _port = data.port;
+    _file_process = data.file_process;
     return;
 }
 
 Room::~Room()
 {
+    // std::remove(_file_process.c_str());
     if (this->getPid() > 0) {
-        std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Destruction (pid = " << this->getPid() << ")." << std::endl;
+        std::cout << " ----> [ROOM][" << this->getIdx() << "]: Destruction (pid = " << this->getPid() << ")." << std::endl;
     }
     return;
 }
@@ -44,6 +41,24 @@ void Room::setPid()
 pid_t Room::getPid() const
 {
     return _pid;
+}
+
+unsigned short Room::getPort() const
+{
+    return _port;
+}
+
+void Room::start()
+{
+    this->setPid();
+    if (this->getPid() < 0) {
+        std::cout << " ----> [ROOM][" << this->getIdx() << "]: Fail of Creation (pid = " << this->getPid() << ")." << std::endl;
+        return;
+    }
+    if (!this->getPid()) {
+        this->run();
+        std::exit(0);
+    }
 }
 
 void start_tx_loop(std::shared_ptr<ServerRoom> server, boost::asio::io_context &io)
@@ -67,42 +82,50 @@ void start_tx_loop(std::shared_ptr<ServerRoom> server, boost::asio::io_context &
 
 void Room::run()
 {
-    if (!this->getPid()) {
-        std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Creation (pid = " << this->getPid() << ")." << std::endl;
-        
-        boost::asio::io_context io;
-        auto server = std::make_shared<ServerRoom>(this->getIdx(), io, 0, _worker_theads);
+    std::cout << "[ROOM][" << this->getIdx() << "]: Creation (pid = " << this->getPid() << ")." << std::endl;
+    
+    boost::asio::io_context io;
+    auto server = std::make_shared<ServerRoom>(this->getIdx(), io, this->getPort(), _worker_theads);
+    
+    std::thread io_thread(
+        [this, &io] ()
+        {
+            std::cout << " ----> [ROOM][" << this->getIdx() << "]: Game in progress." << std::endl;
+            io.run();
+            std::cout << " ----> [ROOM][" << this->getIdx() << "]: io_context stopped." << std::endl;
+            return;
+        }
+    );
+    _port = server->getPort();
+    server->Rx();
+    start_tx_loop(server, io);
+    _s.set_SIGINIT_action();
+    DataRoom d = {.idx = _idx, .port = this->getPort()};
+    std::ofstream file(_file_process, std::ios::binary);
 
-        std::thread io_thread(
-            [this, &io] ()
-            {
-                std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Game in progress." << std::endl;
-                io.run();
-                std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: io_context stopped." << std::endl;
-                return;
-            }
-        );
-        server->Rx();
-        start_tx_loop(server, io);
-        _s.set_SIGINIT_action();
-        while (!lp) {
-            usleep(100000);
-        }
-        std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Game is stopped." << std::endl;       
-        io.stop();
-        if (io_thread.joinable()) {
-            io_thread.join();
-        }
-        std::exit(0);
+    if (file.is_open()) {
+        file.write(reinterpret_cast<char *>(&d), sizeof(d));
+        file.close();
+    } else {
+        std::cerr << "----> [ROOM][" << this->getIdx() << "] : Error." << std::endl;
     }
+    while (!lp) {
+        usleep(100000);
+    }
+    std::cout << " ----> [ROOM][" << this->getIdx() << "]: Game is stopped." << std::endl;       
+    io.stop();
+    if (io_thread.joinable()) {
+        io_thread.join();
+    }
+    std::remove(_file_process.c_str());
 }
 
 void Room::stop()
 {
     //je dois me servir des features du language C++ pour gerer le timer.
-    usleep(2000);
+    usleep(5000);
     kill(this->getPid(), SIGINT);
-    std::cout << " ----> [ROOM]["<< this->getIdx() <<"]: Forced Destruction (pid = " << this->getPid() << ")." << std::endl;
+    std::cout << " ----> [ROOM][" << this->getIdx() << "]: Forced Destruction (pid = " << this->getPid() << ")." << std::endl;
     wait(NULL);
     return;
 }

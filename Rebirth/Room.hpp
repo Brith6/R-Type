@@ -13,21 +13,36 @@
 #include <signal.h>
 #include <vector>
 #include <optional>
+#include <fstream>
 #include "Signal.hpp"
 #include "ServerRoom.hpp"
+#include <cstdio>
+
+struct InitRoom {
+    std::size_t idx;
+    std::size_t worker_threads;
+    std::string file_process;
+    unsigned short port;
+};
 
 struct DataRoom {
     std::size_t idx;
-    std::size_t worker_threads;
+    unsigned short port;
 };
 
 class Room {
     public:
-        Room(DataRoom data);
+        Room(InitRoom data);
         ~Room();
+        Room(const Room&) = delete;
+        Room& operator=(const Room &) = delete;
+        Room(Room &&) = delete;
+        Room& operator=(Room &&) = delete;
         std::size_t getIdx() const;
         void setPid();
         pid_t getPid() const;
+        unsigned short getPort() const;
+        void start();
         void run();
         void stop();
     protected:
@@ -36,6 +51,8 @@ class Room {
         std::size_t _worker_theads;
         std::size_t _idx;
         pid_t _pid;
+        unsigned short _port;
+        std::string _file_process;
 };
 
 #endif /* !ROOM_HPP_ */

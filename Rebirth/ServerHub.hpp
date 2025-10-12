@@ -30,5 +30,25 @@
 #include <zlib.h>
 #include <lz4frame.h>
 #include <unordered_map>
+#include "RoomManager.hpp"
+
+class ServerHub {
+    public:
+        ServerHub(boost::asio::io_context &io, short port);
+        ~ServerHub();
+        void start();
+        void stop();
+        void run();
+        void startAccept();
+        void handleAccept(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
+        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<u_int8_t> buffer, std::size_t bytes_transferred);
+        virtual void Rx();
+        virtual void Tx();
+    private:
+        boost::asio::io_context &_io;
+        boost::asio::ip::tcp::acceptor _acceptor;
+        short _port;
+        std::vector<u_int8_t> _buffer;
+};
 
 #endif /* !SERVER_HPP_ */

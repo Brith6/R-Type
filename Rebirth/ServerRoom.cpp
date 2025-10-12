@@ -17,6 +17,7 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     _idx = idx;
     boost::asio::ip::udp::endpoint local_endpoint = _socket.local_endpoint();
     std::cout << " -> [SERVER ROOM]["<< _idx << "]: Creation (port = " << local_endpoint.port() << ")." << std::endl;
+    _port = local_endpoint.port();
     return;
 }
 
@@ -52,6 +53,11 @@ void ServerRoom::RemoveAllClient()
         this->_idx--;
         client.reset();
     }
+}
+
+unsigned short ServerRoom::getPort() const
+{
+    return _port;
 }
 
 void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
@@ -98,7 +104,7 @@ void ServerRoom::Tx()
 
     //je dois maintenant preparer les packets qui seront serialiser et envoyer.
     // std::cout << "[SERVER ROOM]: Send Packet." << std::endl;
-    _client_packets.push_back({boost::asio::ip::udp::endpoint("127.0.0.1", ), {}});
+    // _client_packets.push_back({boost::asio::ip::udp::endpoint("127.0.0.1", ), {}});
     for (clientPackets &data : _client_packets) {
         for (auto entityData : data.entitiesData) {
             entityData = compress_lz4(entityData);

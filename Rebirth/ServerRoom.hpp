@@ -46,6 +46,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         void AddClient(boost::asio::ip::udp::endpoint ep_client);
         void RemoveSpecificClient(std::size_t idx);
         void RemoveAllClient();
+        unsigned short getPort() const;
         void Rx();
         void Tx();
     protected:
@@ -64,6 +65,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         std::vector<clientPackets> _client_packets;
         boost::asio::ip::udp::endpoint _remote_endpoint;
         PacketsManager _manager;
+        unsigned short _port;
 };
 
 #endif /* !SERVERROOM_HPP_ */
