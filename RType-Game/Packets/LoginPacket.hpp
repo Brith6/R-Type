@@ -31,29 +31,8 @@ public:
         return PacketType::LOGIN; 
     }
     
-    std::vector<uint8_t> serialize() const override {
-        uint16_t nameLen = username.size();
-        std::vector<uint8_t> data(sizeof(nameLen) + nameLen);
-        
-        // Copier la longueur
-        std::memcpy(data.data(), &nameLen, sizeof(nameLen));
-        
-        // Copier le nom
-        std::memcpy(data.data() + sizeof(nameLen), 
-                    username.data(), nameLen);
-        
-        return data;
-    }
-    
-    void deserialize(const std::vector<uint8_t> &data) override {
-        uint16_t nameLen;
-        std::memcpy(&nameLen, data.data(), sizeof(nameLen));
-        
-        username.assign(
-            reinterpret_cast<const char*>(data.data() + sizeof(nameLen)), 
-            nameLen
-        );
-    }
+    std::vector<uint8_t> serialize() const override;
+    void deserialize(const std::vector<uint8_t> &data) override;
 };
 
 #endif /* !LOGINPACKET_HPP_ */
