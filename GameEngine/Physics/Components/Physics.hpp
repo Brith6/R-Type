@@ -54,7 +54,7 @@ enum class BoundaryBehavior {
     STOP,
     DESTROY,
     BOUNCE,
-    // WRAP
+    WRAP
 };
 
 /**
