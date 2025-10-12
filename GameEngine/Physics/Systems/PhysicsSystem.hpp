@@ -13,5 +13,6 @@ class PhysicsSystem {
     private:
         void applyGravity(registry &r, float deltaTime);
         void updateMovement(registry &r, float deltaTime);
+        void updateRotation(registry &r, float deltaTime);
         void handleBoundary(PositionComponent &pos, VelocityComponent &vel, BoundaryComponent &bound);
 };
