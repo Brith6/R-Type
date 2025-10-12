@@ -53,7 +53,7 @@ struct RigidbodyComponent {
 enum class BoundaryBehavior {
     STOP,
     DESTROY,
-    // BOUNCE,
+    BOUNCE,
     // WRAP
 };
 
