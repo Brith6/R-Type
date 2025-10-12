@@ -6,6 +6,15 @@
 #include "../Components/Movement.hpp"
 #include <algorithm>
 
+/**
+ * @brief Met à jour la physique de toutes les entités dans le registre.
+ * 
+ * Cette méthode applique les mises à jour de rotation, de gravité et de mouvement
+ * aux entités qui possèdent les composants nécessaires.
+ * 
+ * @param r Le registre contenant les entités et leurs composants.
+ * @param deltaTime Le temps écoulé depuis la dernière mise à jour (en secondes).
+ */
 void PhysicsSystem::update(registry &r, float deltaTime) {
     // L'ordre pour la logique de la frame
     updateRotation(r, deltaTime); // 1. Mettre à jour les angles
@@ -128,13 +137,27 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
     }
 }
 
+
 namespace physics_sys {
+    /**
+     * @brief Système de physique global à appeler dans la boucle principale.
+     * 
+     * @param r Le registre contenant les entités et leurs composants.
+     * @param deltaTime Le temps écoulé depuis la dernière mise à jour (en secondes).
+     */
     void physics_system(registry &r, float deltaTime) {
         static PhysicsSystem ps;
         ps.update(r, deltaTime);
     }
 }
 
+/**
+ * @brief Fonction d'enregistrement du système de physique.
+ * 
+ * Cette fonction est appelée pour enregistrer le système de physique dans le registre.
+ * 
+ * @param r Le registre dans lequel enregistrer le système.
+ */
 extern "C" void register_system(registry &r)
 {
     (void)r;
