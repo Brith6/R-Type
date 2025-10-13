@@ -17,8 +17,8 @@ class PacketsManager {
     public:
         PacketsManager();
         ~PacketsManager();
-        std::vector<uint8_t> buildPacket(const IPackets &packet);
-        std::unique_ptr<IPackets> parsePacket(std::vector<uint8_t> &data);
+        std::vector<uint8_t> buildPacket(const IPacket &packet);
+        std::unique_ptr<IPacket> parsePacket(std::vector<uint8_t> &data);
     protected:
     private:
         PacketsFactory _factory;

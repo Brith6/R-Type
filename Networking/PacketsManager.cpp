@@ -21,7 +21,7 @@ PacketsManager::~PacketsManager()
 {
 }
 
-std::vector<uint8_t> PacketsManager::buildPacket(const IPackets &packet)
+std::vector<uint8_t> PacketsManager::buildPacket(const IPacket &packet)
 {
     auto payload = packet.serialize();
     uint8_t type = static_cast<uint8_t>(packet.getType());
@@ -36,7 +36,7 @@ std::vector<uint8_t> PacketsManager::buildPacket(const IPackets &packet)
     return buffer;
 }
 
-std::unique_ptr<IPackets> PacketsManager::parsePacket(std::vector<uint8_t> &data)
+std::unique_ptr<IPacket> PacketsManager::parsePacket(std::vector<uint8_t> &data)
 {
     data = xor_crypt(data);
     data = decompress_lz4(data);

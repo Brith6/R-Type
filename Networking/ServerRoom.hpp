@@ -24,10 +24,11 @@
 #include <boost/lockfree/queue.hpp>
 #include "PacketsManager.hpp"
 #include <dlfcn.h>
+#include "../RType-Game/Packets/InstanceGame.hpp"
 
-std::vector<u_int8_t> xor_crypt(const std::vector<u_int8_t> &input, u_int8_t seed = 0xAA);
-std::vector<u_int8_t> compress_lz4(const std::vector<u_int8_t> &input);
-std::vector<u_int8_t> decompress_lz4(const std::vector<u_int8_t> &input);
+std::vector<uint8_t> xor_crypt(const std::vector<uint8_t> &input, uint8_t seed = 0xAA);
+std::vector<uint8_t> compress_lz4(const std::vector<uint8_t> &input);
+std::vector<uint8_t> decompress_lz4(const std::vector<uint8_t> &input);
 
 class Spawn {
     public:
@@ -60,12 +61,13 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         std::vector<std::optional<boost::asio::ip::udp::endpoint>> _clients;
         struct clientPackets {
             boost::asio::ip::udp::endpoint endpoint;
-            std::vector<std::vector<u_int8_t>> entitiesData;
+            std::vector<std::vector<uint8_t>> entitiesData;
         };
         std::vector<clientPackets> _client_packets;
         boost::asio::ip::udp::endpoint _remote_endpoint;
         PacketsManager _manager;
         unsigned short _port;
+        // std::unique_ptr<InstanceGame> _instance_game;
 };
 
 #endif /* !SERVERROOM_HPP_ */

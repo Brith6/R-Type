@@ -10,11 +10,11 @@
 #include <unordered_map>
 #include <functional>
 #include <memory>
-#include "Packets.hpp"
+#include "../RType-Game/Packets/IPacket.hpp"
 
 class PacketsFactory {
     public:
-        using Creator = std::function<std::unique_ptr<IPackets>()>;
+        using Creator = std::function<std::unique_ptr<IPacket>()>;
 
         template<typename T> void registerPacket()
         {
@@ -24,7 +24,7 @@ class PacketsFactory {
             };
         }
 
-        std::unique_ptr<IPackets> createPacket(uint8_t type) const
+        std::unique_ptr<IPacket> createPacket(uint8_t type) const
         {
             auto it = _creators.find(type);
 

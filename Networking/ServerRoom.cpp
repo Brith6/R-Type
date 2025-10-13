@@ -98,13 +98,12 @@ void ServerRoom::Rx()
 
 void ServerRoom::Tx()
 {
-    // auto array_binary = _manager.buildPacket(/*define the packets*/);
-    // _client_packets.push_back(array_binary);
-
-
-    //je dois maintenant preparer les packets qui seront serialiser et envoyer.
-    // std::cout << "[SERVER ROOM]: Send Packet." << std::endl;
-    // _client_packets.push_back({boost::asio::ip::udp::endpoint("127.0.0.1", ), {}});
+    // auto packets = _instance_game->getData();
+    // clientPackets client;
+    // client.endpoint = _remote_endpoint;
+    // for (auto &array_binary : packets)
+    //     client.entitiesData.push_back(array_binary->serialize());
+    // _client_packets.push_back(client);
     for (clientPackets &data : _client_packets) {
         for (auto entityData : data.entitiesData) {
             entityData = compress_lz4(entityData);

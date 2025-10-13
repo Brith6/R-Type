@@ -6,28 +6,27 @@
 */
 
 #include "../RoomManager.hpp"
+#include "../ServerHub.hpp"
 
 int main(int ac, char **av)
 {
-    std::cout << "[SERVER HUB]: start" << std::endl;
-    RoomMangager r;
-    for (int x{0}; x < 1; x++) {
-        InitRoom data = {.worker_threads = 4, .file_process = "Room[" + std::to_string(x) + std::string("].proc"),  .port = 0};
-        r.AddRoom(data);
-        DataRoom d;
-        std::ifstream file(data.file_process, std::ios::binary);
-
-        if (file.is_open()) {
-            file.read(reinterpret_cast<char *>(&d), sizeof(d));
-            std::cout << "[SERVER ROOM][" << d.idx << "] : port = " << d.port << std::endl;
-            file.close();
+    boost::asio::io_context io;
+    ServerHub s(io, 0);
+    std::thread io_thread(
+        [&io]()
+        {
+            std::cout << " ----> [SRVER HUB]: Server in progress." << std::endl;
+            io.run();
+            std::cout << " ----> [SRVER HUB]: io_context stopped." << std::endl;
+            return;
         }
+    );
+    s.start();
+    while (!lp) {
+        usleep(100000);
     }
-    // r.RemoveSpecificRoom(4);
-    // r.RemoveAllRoom();
-    // for (int x{0}; x < 1; x++)
-    //     r.AddRoom();
-    // r.RemoveAllRoom();
-    std::cout << "[SERVER HUB]: end" << std::endl;
+    io.stop();
+    if (io_thread.joinable())
+        io_thread.join();
     return 0;
 }
