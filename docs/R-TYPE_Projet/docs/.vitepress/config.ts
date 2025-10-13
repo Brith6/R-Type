@@ -74,7 +74,9 @@ export default defineConfig({
                     collapsed: true,
                     items: [
                     { text: 'Build Overview', link: '/R-type_Part1/Builder/' },
-                    { text: 'Build Instructions', link: '/R-type_Part1/Builder/build' },
+                    { text: 'Build in Linux', link: '/R-type_Part1/Builder/build_linux.md' },
+                    { text: 'Build in Windows', link: '/R-type_Part1/Builder/build_windows.md' },
+                    { text: 'common problems', link: '/R-type_Part1/Builder/build_common_problems.md' },
                     ]
                 },
                 {
