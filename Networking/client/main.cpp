@@ -82,14 +82,14 @@ private:
 };
 
 int main(int ac, char** av) {
-    if (ac != 2) {
-        std::cerr << "Usage: ./client <port>" << std::endl;
+    if (ac != 3) {
+        std::cerr << "Usage: ./client <ip> <port>" << std::endl;
         return 84;
     }
 
     try {
         boost::asio::io_context io_context;
-        Client client(io_context, "127.0.0.1", av[1]);
+        Client client(io_context, av[1], av[2]);
         client.start();
         io_context.run();
     }

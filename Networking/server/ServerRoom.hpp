@@ -22,9 +22,9 @@
 #include <boost/asio.hpp>
 #include <boost/thread/thread_pool.hpp>
 #include <boost/lockfree/queue.hpp>
-#include "PacketsManager.hpp"
+#include "../PacketsManager.hpp"
 #include <dlfcn.h>
-#include "../RType-Game/Packets/InstanceGame.hpp"
+#include "../../RType-Game/Packets/InstanceGame.hpp"
 
 std::vector<uint8_t> xor_crypt(const std::vector<uint8_t> &input, uint8_t seed = 0xAA);
 std::vector<uint8_t> compress_lz4(const std::vector<uint8_t> &input);

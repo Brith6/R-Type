@@ -13,6 +13,9 @@ ServerHub::ServerHub(boost::asio::io_context &io, short port) :
     _acceptor(io, boost::asio::ip::tcp::endpoint(boost::asio::ip::tcp::v4(), port))
 {
     boost::asio::ip::tcp::endpoint local_endpoint = _acceptor.local_endpoint();
+    // boost::asio::ip::tcp::socket socket(_io);
+    // _acceptor.accept(socket);
+    // std::cout << "[SERVER HUB]: Creation (Port = " << local_endpoint.port() << ") connection with \"" << _acceptor.remote_endpoint() <<  "\"." << std::endl;
     std::cout << "[SERVER HUB]: Creation (Port = " << local_endpoint.port() << ")." << std::endl;
     return;
 }
@@ -93,12 +96,12 @@ void ServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket
     auto response_buffer = std::make_shared<std::string>(std::move(response));
 
     boost::asio::async_write(*socket, boost::asio::buffer(*response_buffer),
-        [this, socket, response_buffer](const boost::system::error_code &ec, std::size_t) {
-            if (!ec) {
+        [this, socket, response_buffer](const boost::system::error_code &errc, std::size_t) {
+            if (!errc) {
                 std::cout << "[SERVER HUB]: Message sended." << std::endl;
                 handleAccept(socket);
             } else {
-                std::cerr << "[SERVER HUB]: Error: " << ec.message() << std::endl;
+                std::cerr << "[SERVER HUB]: Error: " << errc.message() << std::endl;
             }
         });
 }
@@ -110,19 +113,19 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
 
     socket->async_read_some(
         boost::asio::buffer(*buffer),
-        [this, socket, buffer](const boost::system::error_code &ec, std::size_t bytes_transferred)
+        [this, socket, buffer](const boost::system::error_code &errc, std::size_t bytes_transferred)
         {
-            if (!ec) {
-                std::cout << "[SERVER HUB]: Message reçu (" << bytes_transferred << " octets)" << std::endl;
+            if (!errc) {
+                std::cout << "[SERVER HUB]: Message received (" << bytes_transferred << " bytes)" << std::endl;
                 std::string message(buffer->begin(), buffer->begin() + bytes_transferred);
                 std::cout << ">>> " << message << std::endl;
                 this->handleWrite(socket, *buffer, bytes_transferred);
-            } else if (ec == boost::asio::error::eof) {
-                std::cout << "[SERVER HUB]: Client déconnecté proprement." << std::endl;
-            } else if (ec == boost::asio::error::connection_reset) {
-                std::cerr << "[SERVER HUB]: Connexion réinitialisée par le client." << std::endl;
+            } else if (errc == boost::asio::error::eof) {
+                std::cout << "[SERVER HUB]: Client disconnected properly." << std::endl;
+            } else if (errc == boost::asio::error::connection_reset) {
+                std::cerr << "[SERVER HUB]: Connection reset by customer." << std::endl;
             } else {
-                std::cerr << "[SERVER HUB]: Erreur lecture : " << ec.message() << std::endl;
+                std::cerr << "[SERVER HUB]: Error : " << errc.message() << std::endl;
             }
         }
     );

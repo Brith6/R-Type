@@ -5,8 +5,8 @@
 ** main
 */
 
-#include "../RoomManager.hpp"
-#include "../ServerHub.hpp"
+#include "RoomManager.hpp"
+#include "ServerHub.hpp"
 
 int main(int ac, char **av)
 {
