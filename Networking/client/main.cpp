@@ -3,6 +3,10 @@
 #include <boost/bind/bind.hpp>
 #include <thread>
 #include <mutex>
+#include "../PacketsFactory.hpp"
+#include "../LoginPackets.hpp"
+#include "../PacketsManager.hpp"
+#include "../Signal.hpp"
 
 using boost::asio::ip::tcp;
 
@@ -39,6 +43,22 @@ private:
                 std::getline(std::cin, message);
                 if (message == "exit")
                     break;
+                if (message == "login") {
+                    LoginPacket *login = new LoginPacket("Diren", "6164515", "R-Type");
+                    auto array_bytes = _p.buildPacket(*login);
+                    auto msg = std::make_shared<std::vector<uint8_t>>(array_bytes);
+                    boost::asio::post(io_context_, [this, msg]() {
+                        boost::asio::async_write(socket_, boost::asio::buffer(*msg),
+                            [this, msg](const boost::system::error_code& error, std::size_t bytes_transferred) {
+                                if (!error) {
+                                    std::cout << "[CLIENT] Message envoyé (" << bytes_transferred << " octets)." << std::endl;
+                                } else {
+                                    std::cerr << "[CLIENT] Erreur d'envoi : " << error.message() << std::endl;
+                                }
+                            });
+                    });
+                    continue;
+                }
                 send_message(message);
             }
             socket_.close();
@@ -63,6 +83,7 @@ private:
         socket_.async_read_some(boost::asio::buffer(buffer_),
             [this](const boost::system::error_code& error, std::size_t bytes_transferred) {
                 if (!error) {
+
                     std::string message(buffer_.data(), bytes_transferred);
                     std::cout << "[CLIENT] Message reçu : " << message << std::endl;
                     receive_response(); // 🔁 Recommencer à écouter
@@ -79,6 +100,7 @@ private:
     tcp::socket socket_;
     tcp::resolver::results_type endpoints_;
     std::array<char, 1024> buffer_;
+    PacketsManager _p;
 };
 
 int main(int ac, char** av) {

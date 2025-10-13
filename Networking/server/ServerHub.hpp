@@ -1,4 +1,4 @@
-/*
+    /*
 ** EPITECH PROJECT, 2025
 ** Rebirth [WSL: Ubuntu]
 ** File description:
@@ -51,6 +51,7 @@ class ServerHub {
         short _port;
         std::vector<u_int8_t> _buffer;
         RoomMangager _r;
+        PacketsManager _p;
         SIGNAL::SIGNAL_LOOP _s;
         struct client {
             std::string name;

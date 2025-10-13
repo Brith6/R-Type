@@ -7,6 +7,8 @@
 
 #include <iostream>
 #include "ServerHub.hpp"
+#include "../LoginPackets.hpp"
+
 
 ServerHub::ServerHub(boost::asio::io_context &io, short port) :
     _io(io),
@@ -109,7 +111,7 @@ void ServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket
 void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
 {
     std::cout << "[SERVER HUB]: Read connection." << std::endl;
-    auto buffer = std::make_shared<std::vector<u_int8_t>>(1024);
+    auto buffer = std::make_shared<std::vector<uint8_t>>(1024);
 
     socket->async_read_some(
         boost::asio::buffer(*buffer),
@@ -117,8 +119,16 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
         {
             if (!errc) {
                 std::cout << "[SERVER HUB]: Message received (" << bytes_transferred << " bytes)" << std::endl;
-                std::string message(buffer->begin(), buffer->begin() + bytes_transferred);
-                std::cout << ">>> " << message << std::endl;
+                auto packets = _p.parsePacket(*buffer);
+                if (!packets) {
+                    std::cerr << "[SERVER HUB]: Invalid or incomplete packet." << std::endl;
+                    return;
+                }
+                if (packets->getType() == PacketType::LOGIN) {
+                    auto login = dynamic_cast<LoginPacket *>(packets.get());
+                    std::cout << "[SERVER HUB]: login -> User: " << login->username << " Password: " << login->password << " Game: " << login->game << "."<< std::endl;
+                    _list_client.push_back({.name = login->username, .password = login->password, .game = login->game});
+                }
                 this->handleWrite(socket, *buffer, bytes_transferred);
             } else if (errc == boost::asio::error::eof) {
                 std::cout << "[SERVER HUB]: Client disconnected properly." << std::endl;
