@@ -3,17 +3,17 @@
 Ce document récapitule les composants liés au mouvement et à la physique, explique la classe `view` (ECS) et décrit le `PhysicsSystem`.
 
 Liens utiles:
-- View: [GameEngine/Registry/View.hpp](GameEngine/Registry/View.hpp)
-- PhysicsSystem: [GameEngine/Physics/Systems/PhysicsSystem.cpp](GameEngine/Physics/Systems/PhysicsSystem.cpp), [GameEngine/Physics/Systems/PhysicsSystem.hpp](GameEngine/Physics/Systems/PhysicsSystem.hpp)
-- Composants physiques: [GameEngine/Physics/Components/Physics.hpp](GameEngine/Physics/Components/Physics.hpp), [GameEngine/Physics/Components/Movement.hpp](GameEngine/Physics/Components/Movement.hpp)
+- View: [GameEngine/Registry/View.hpp](../../../../../../GameEngine/Registry/View.hpp)
+- PhysicsSystem: [GameEngine/Physics/Systems/PhysicsSystem.cpp](../../../../../../GameEngine/Physics/Systems/PhysicsSystem.cpp), [GameEngine/Physics/Systems/PhysicsSystem.hpp](../../../../../../GameEngine/Physics/Systems/PhysicsSystem.hpp)
+- Composants physiques: [GameEngine/Physics/Components/Physics.hpp](../../../../../../GameEngine/Physics/Components/Physics.hpp), [GameEngine/Physics/Components/Movement.hpp](../../../../../../GameEngine/Physics/Components/Movement.hpp)
 
 ---
 
 ## 1) Composants de Mouvement & Physique
 
 Déclarés dans:
-- [GameEngine/Physics/Components/Movement.hpp](GameEngine/Physics/Components/Movement.hpp)
-- [GameEngine/Physics/Components/Physics.hpp](GameEngine/Physics/Components/Physics.hpp)
+- [GameEngine/Physics/Components/Movement.hpp](../../../../../../GameEngine/Physics/Components/Movement.hpp)
+- [GameEngine/Physics/Components/Physics.hpp](../../../../../../GameEngine/Physics/Components/Physics.hpp)
 
 
 Composants principaux:
@@ -43,7 +43,7 @@ Composants principaux:
 
 ## 2) La view ECS
 
-Fichier: [GameEngine/Registry/View.hpp](GameEngine/Registry/View.hpp)
+Fichier: [GameEngine/Registry/View.hpp](../../../../../../GameEngine/Registry/View.hpp)
 
 Objectif:
 - Itérer efficacement uniquement sur les entités qui possèdent un ensemble de composants donné.
@@ -79,8 +79,8 @@ void integrate(registry& reg, float dt) {
 ## 3) PhysicsSystem
 
 Fichiers:
-- [GameEngine/Physics/Systems/PhysicsSystem.hpp](GameEngine/Physics/Systems/PhysicsSystem.hpp)
-- [GameEngine/Physics/Systems/PhysicsSystem.cpp](GameEngine/Physics/Systems/PhysicsSystem.cpp)
+- [GameEngine/Physics/Systems/PhysicsSystem.hpp](../../../../../../GameEngine/Physics/Systems/PhysicsSystem.hpp)
+- [GameEngine/Physics/Systems/PhysicsSystem.cpp](../../../../../../GameEngine/Physics/Systems/PhysicsSystem.cpp)
 
 Rôle:
 - Appliquer la logique physique par frame:
