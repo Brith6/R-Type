@@ -25,6 +25,9 @@
 #include "../PacketsManager.hpp"
 #include <dlfcn.h>
 #include "../../RType-Game/Packets/InstanceGame.hpp"
+#include "../../RType-Game/Packets/IPacket.hpp"
+#include "../../RType-Game/Packets/GameStatePacket.hpp"
+#include "../../RType-Game/Packets/InputPacket.hpp"
 
 std::vector<uint8_t> xor_crypt(const std::vector<uint8_t> &input, uint8_t seed = 0xAA);
 std::vector<uint8_t> compress_lz4(const std::vector<uint8_t> &input);
@@ -48,6 +51,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         void RemoveSpecificClient(std::size_t idx);
         void RemoveAllClient();
         unsigned short getPort() const;
+        void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep);
         void Rx();
         void Tx();
     protected:

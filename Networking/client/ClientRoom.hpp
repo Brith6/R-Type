@@ -11,6 +11,11 @@
 #include <boost/thread/thread_pool.hpp>
 #include <boost/lockfree/queue.hpp>
 #include <iostream>
+#include "../../RType-Game/Packets/InstanceGame.hpp"
+#include "../../RType-Game/Packets/IPacket.hpp"
+#include "../../RType-Game/Packets/GameStatePacket.hpp"
+#include "../../RType-Game/Packets/InputPacket.hpp"
+#include "../PacketsManager.hpp"
 
 class ClientRoom {
     public:
@@ -23,6 +28,8 @@ class ClientRoom {
         boost::asio::ip::udp::endpoint _server_endpoint;
         std::string _message;
         std::vector<uint8_t> _recv_buffer{std::vector<uint8_t>(1024)};
+        std::unique_ptr<InstanceGame> _instance_game;
+        PacketsManager _manager;
 };
 
 #endif /* !CLIENTROOM_HPP_ */

@@ -60,12 +60,19 @@ unsigned short ServerRoom::getPort() const
     return _port;
 }
 
-void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
+void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
 {
-    PacketsManager _manager;
-
-    auto packet = _manager.parsePacket(data);
     std::cout << "[SERVER ROOM]: Read Packet." << std::endl;
+
+    auto packets = _manager.parsePacket(data);
+    if (!packets) {
+        std::cerr << "[SERVER ROOM]: Invalid or incomplete packet." << std::endl;
+        return;
+    }
+    if (packets->getType() == PacketType::INPUT) {
+        auto game_state = dynamic_cast<InputPacket *>(packets.get());
+        _instance_game->setData({game_state});
+    }
     return;
 }
 
@@ -86,7 +93,7 @@ void ServerRoom::Rx()
                     _pool,
                     [this, self, _save_buffer = std::move(_save_buffer), ep]() mutable
                     {
-                        process_packet(std::move(_save_buffer), ep);
+                        this->process_packet(std::move(_save_buffer), ep);
                         return;
                     }
                 );
@@ -102,7 +109,7 @@ void ServerRoom::Tx()
     clientPackets client;
     client.endpoint = _remote_endpoint;
     for (auto &array_binary : packets)
-        client.entitiesData.push_back(array_binary->serialize());
+        client.entitiesData.push_back(_manager.buildPacket(*array_binary));
     _client_packets.push_back(client);
     for (clientPackets &data : _client_packets) {
         for (auto entityData : data.entitiesData) {
