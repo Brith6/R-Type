@@ -67,7 +67,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         boost::asio::ip::udp::endpoint _remote_endpoint;
         PacketsManager _manager;
         unsigned short _port;
-        // std::unique_ptr<InstanceGame> _instance_game;
+        std::unique_ptr<InstanceGame> _instance_game;
 };
 
 #endif /* !SERVERROOM_HPP_ */

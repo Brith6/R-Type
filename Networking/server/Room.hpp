@@ -23,6 +23,7 @@ struct InitRoom {
     std::size_t worker_threads;
     std::string file_process;
     unsigned short port;
+    std::string game;
 };
 
 struct DataRoom {

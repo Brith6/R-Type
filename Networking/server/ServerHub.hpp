@@ -41,7 +41,7 @@ class ServerHub {
         void run();
         void startAccept();
         void handleAccept(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
-        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<u_int8_t> buffer, std::size_t bytes_transferred);
+        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<uint8_t> buffer, std::size_t bytes_transferred);
         void handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
         virtual void Rx();
         virtual void Tx();
@@ -59,6 +59,7 @@ class ServerHub {
             std::string game;
         };
         std::vector<client> _list_client;
+        std::size_t _idx;
         // boost::asio::ip::tcp::socket _extern_socket;
 };
 

@@ -8,12 +8,14 @@
 #include <iostream>
 #include "ServerHub.hpp"
 #include "../LoginPackets.hpp"
+#include "../RoomPackets.hpp"
 
 
 ServerHub::ServerHub(boost::asio::io_context &io, short port) :
     _io(io),
     _acceptor(io, boost::asio::ip::tcp::endpoint(boost::asio::ip::tcp::v4(), port))
 {
+    _idx =  0;
     boost::asio::ip::tcp::endpoint local_endpoint = _acceptor.local_endpoint();
     // boost::asio::ip::tcp::socket socket(_io);
     // _acceptor.accept(socket);
@@ -31,19 +33,6 @@ void ServerHub::start()
 {
     _s.set_SIGINIT_action();
     this->startAccept();
-    for (int x{0}; x < 5; x++) {
-        InitRoom data = {.worker_threads = 4, .file_process = "Room[" + std::to_string(x) + std::string("].proc"),  .port = 0};
-        _r.AddRoom(data);
-        DataRoom d;
-        std::ifstream file(data.file_process, std::ios::binary);
-
-        std::cout << "=== [SERVER ROOM]: Track parent. ===" << std::endl;
-        if (file.is_open()) {
-            file.read(reinterpret_cast<char *>(&d), sizeof(d));
-            std::cout << "[SERVER ROOM][" << d.idx << "] : port = " << d.port << std::endl;
-            file.close();
-        }
-    }
 }
 
 void ServerHub::stop()
@@ -92,10 +81,9 @@ void ServerHub::handleAccept(std::shared_ptr<boost::asio::ip::tcp::socket> socke
     return;
 }
 
-void ServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<u_int8_t> buffer, std::size_t bytes_transferred)
+void ServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<uint8_t> buffer, std::size_t bytes_transferred)
 {
-    std::string response = "Connection accepted \n";
-    auto response_buffer = std::make_shared<std::string>(std::move(response));
+    auto response_buffer = std::make_shared<std::vector<uint8_t>>(std::move(buffer));
 
     boost::asio::async_write(*socket, boost::asio::buffer(*response_buffer),
         [this, socket, response_buffer](const boost::system::error_code &errc, std::size_t) {
@@ -124,12 +112,25 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
                     std::cerr << "[SERVER HUB]: Invalid or incomplete packet." << std::endl;
                     return;
                 }
-                if (packets->getType() == PacketType::LOGIN) {
+                if (packets && packets->getType() == PacketType::LOGIN) {
                     auto login = dynamic_cast<LoginPacket *>(packets.get());
                     std::cout << "[SERVER HUB]: login -> User: " << login->username << " Password: " << login->password << " Game: " << login->game << "."<< std::endl;
                     _list_client.push_back({.name = login->username, .password = login->password, .game = login->game});
+                    InitRoom data = {.worker_threads = 4, .file_process = ".Room[" + std::to_string(_idx++) + std::string("].proc"),  .port = 0, .game = login->game};
+                    _r.AddRoom(data);
+                    DataRoom d;
+                    std::ifstream file(data.file_process, std::ios::binary);
+
+                    std::cout << "=== [SERVER ROOM]: Track parent. ===" << std::endl;
+                    if (file.is_open()) {
+                        file.read(reinterpret_cast<char *>(&d), sizeof(d));
+                        std::cout << "[SERVER ROOM][" << d.idx << "] : port = " << d.port << std::endl;
+                        file.close();
+                    }
+                    RoomPacket *packets = new RoomPacket(d.port);
+                    std::vector<uint8_t> packetData  = _p.buildPacket(*packets);
+                    this->handleWrite(socket, packetData , bytes_transferred);
                 }
-                this->handleWrite(socket, *buffer, bytes_transferred);
             } else if (errc == boost::asio::error::eof) {
                 std::cout << "[SERVER HUB]: Client disconnected properly." << std::endl;
             } else if (errc == boost::asio::error::connection_reset) {

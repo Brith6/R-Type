@@ -7,6 +7,7 @@
 
 #include "PacketsManager.hpp"
 #include "LoginPackets.hpp"
+#include "RoomPackets.hpp"
 #include <cstring>
 
 std::vector<u_int8_t> xor_crypt(const std::vector<u_int8_t> &input, u_int8_t seed = 0xAA);
@@ -16,6 +17,7 @@ std::vector<u_int8_t> decompress_lz4(const std::vector<u_int8_t> &input);
 PacketsManager::PacketsManager()
 {
     _factory.registerPacket<LoginPacket>();
+    _factory.registerPacket<RoomPacket>();
 }
 
 PacketsManager::~PacketsManager()
