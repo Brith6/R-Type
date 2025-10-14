@@ -1,6 +1,15 @@
 # 🎮 R-Type - Build Guide
 
-## 🚀 Quick Start (3 commandes)
+## 🚀 Quick Start
+
+### Option 1 : Script automatique (recommandé)
+
+```bash
+./build.sh        # Compile le projet (installe cmake/conan si nécessaire)
+./build.sh clean  # Nettoie les binaires
+```
+
+### Option 2 : Commandes manuelles
 
 ```bash
 # 1. Installer les dépendances
@@ -37,16 +46,24 @@ cmake --build build -j$(nproc)
 
 **Fedora :**
 ```bash
-sudo dnf install cmake gcc-c++ python3-pip git
-pip install conan
-conan profile detect
+sudo dnf install -y cmake gcc-c++ python3-pip git \
+    systemd-devel mesa-libGL-devel libX11-devel libXrandr-devel libXi-devel
+pip3 install conan
+conan profile detect --force
 ```
 
 **Ubuntu/Debian :**
 ```bash
-sudo apt install cmake g++ python3-pip git
-pip install conan
-conan profile detect
+sudo apt update
+sudo apt install -y cmake g++ python3-pip git \
+    libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev
+pip3 install conan
+conan profile detect --force
+```
+
+**Ou utiliser le script automatique :**
+```bash
+./build.sh  # Installe tout automatiquement
 ```
 
 ---
@@ -201,7 +218,57 @@ cmake_layout                # Organisation standard CMake
 
 ```bash
 pip install conan
-conan profile detect
+conan profile detect --force
+```
+
+### "libudev-dev are missing" (Ubuntu/Debian)
+
+**Erreur complète :**
+```
+ERROR: libudev/system: System requirements: 'libudev-dev' are missing
+```
+
+**Solution :**
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install -y libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev
+
+# Fedora
+sudo dnf install -y systemd-devel mesa-libGL-devel libX11-devel libXrandr-devel libXi-devel
+```
+
+**Ou utiliser le script :**
+```bash
+./build.sh  # Installe automatiquement les dépendances système
+```
+
+### "GPG error" ou "repository not signed" (Ubuntu/Debian)
+
+**Erreur :**
+```
+GPG error: The following signatures couldn't be verified
+The repository is not signed
+```
+
+**Solution 1 - Ignorer temporairement (pour build.sh) :**
+```bash
+sudo apt update --allow-releaseinfo-change
+# ou
+sudo apt update -o Acquire::AllowInsecureRepositories=true
+```
+
+**Solution 2 - Désactiver le dépôt problématique :**
+```bash
+# Lister les dépôts
+ls /etc/apt/sources.list.d/
+
+# Désactiver le dépôt VirtualBox (exemple)
+sudo mv /etc/apt/sources.list.d/virtualbox.list /etc/apt/sources.list.d/virtualbox.list.disabled
+
+# Puis réessayer
+sudo apt update
+./build.sh
 ```
 
 ### "No CMAKE_BUILD_TYPE specified"
@@ -235,6 +302,23 @@ cmake --build build --verbose
 ---
 
 ## 🎓 Concepts clés
+
+### Script build.sh vs Commandes manuelles
+
+**build.sh** : Script minimal pour simplifier le build
+- ✅ Installe automatiquement cmake et conan si manquants
+- ✅ Une seule commande : `./build.sh`
+- ✅ Nettoyage simple : `./build.sh clean`
+- ✅ Idéal pour débuter ou déployer rapidement
+- ❌ Moins de contrôle (toujours en Release)
+
+**Commandes CMake** : Contrôle total
+- ✅ Choix du build type (Release/Debug)
+- ✅ Compilation sélective (targets spécifiques)
+- ✅ Plus de flexibilité
+- ❌ Plus de commandes à mémoriser
+
+**Recommandation** : Utilise `build.sh` pour débuter, passe à CMake quand tu veux plus de contrôle.
 
 ### Pourquoi Conan ?
 
@@ -272,7 +356,22 @@ Les binaires sont générés **directement à la racine** du projet (pas dans `b
 
 ## 🚀 Workflow de développement
 
-### Premier build
+### Avec le script build.sh (simple)
+
+```bash
+# Premier build
+./build.sh
+
+# Après modification du code
+./build.sh
+
+# Nettoyer
+./build.sh clean
+```
+
+### Avec CMake (avancé)
+
+#### Premier build
 
 ```bash
 conan install . --output-folder=build --build=missing
@@ -282,13 +381,13 @@ cmake -S . -B build \
 cmake --build build -j$(nproc)
 ```
 
-### Après modification du code
+#### Après modification du code
 
 ```bash
 cmake --build build -j$(nproc)
 ```
 
-### Après modification du CMakeLists.txt
+#### Après modification du CMakeLists.txt
 
 ```bash
 cmake -S . -B build \
@@ -297,7 +396,7 @@ cmake -S . -B build \
 cmake --build build -j$(nproc)
 ```
 
-### Avant un commit propre
+#### Avant un commit propre
 
 ```bash
 cmake --build build --target fclean
