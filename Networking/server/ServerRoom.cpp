@@ -18,6 +18,8 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     boost::asio::ip::udp::endpoint local_endpoint = _socket.local_endpoint();
     std::cout << " -> [SERVER ROOM]["<< _idx << "]: Creation (port = " << local_endpoint.port() << ")." << std::endl;
     _port = local_endpoint.port();
+    _instance_game = std::make_unique<RTypeGame>(_backend);
+    _instance_game->start();
     return;
 }
 

@@ -28,6 +28,7 @@
 #include "../../RType-Game/Packets/IPacket.hpp"
 #include "../../RType-Game/Packets/GameStatePacket.hpp"
 #include "../../RType-Game/Packets/InputPacket.hpp"
+#include "../../RType-Game/Packets/RTypeGame.hpp"
 
 std::vector<uint8_t> xor_crypt(const std::vector<uint8_t> &input, uint8_t seed = 0xAA);
 std::vector<uint8_t> compress_lz4(const std::vector<uint8_t> &input);
@@ -71,6 +72,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         boost::asio::ip::udp::endpoint _remote_endpoint;
         PacketsManager _manager;
         unsigned short _port;
+        graphics::IGraphicsBackend* _backend;
         std::unique_ptr<InstanceGame> _instance_game;
 };
 

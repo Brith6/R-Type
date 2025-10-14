@@ -11,7 +11,8 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
     _socket(io_context, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
     _server_endpoint(boost::asio::ip::address::from_string(host), port)
 {
-    
+    _instance_game = std::make_unique<RTypeGame>(_backend);
+    _instance_game->start();
     this->Tx();
     return;
 }
