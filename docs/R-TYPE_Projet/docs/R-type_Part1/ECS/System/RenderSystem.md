@@ -1,22 +1,21 @@
-# 🎨 Render System - Moteur Graphique R-Type
+#  Render System - Moteur Graphique R-Type
 
 ---
 
-## 📋 Vue d'ensemble
 
 Le **Render System** est un système ECS modulaire responsable de l'affichage de tous les éléments visuels du jeu. Il gère :
 
-- ✅ Rendu de sprites avec textures
-- ✅ Rendu de texte (UI, HUD)
-- ✅ Tri automatique par profondeur (layers)
-- ✅ Application des transformations (position, rotation, échelle)
-- ✅ Gestion intelligente du cache (textures et polices)
-- ✅ Support caméra 2D (zoom, pan, viewport)
-- ✅ Gestion de la visibilité et des couleurs (tint)
+- Rendu de sprites avec textures
+- Rendu de texte (UI, HUD)
+- Tri automatique par profondeur (layers)
+- Application des transformations (position, rotation, échelle)
+- Gestion intelligente du cache (textures et polices)
+- Support caméra 2D (zoom, pan, viewport)
+- Gestion de la visibilité et des couleurs (tint)
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ### Pipeline de Rendu
 
@@ -103,13 +102,13 @@ struct Camera {
     float zoom;                        // 1.0 = 100%, 2.0 = 200%
     unsigned int viewportWidth;        // Largeur écran en pixels
     unsigned int viewportHeight;       // Hauteur écran en pixels
-    bool active;                       // ⚠️ UNE SEULE active à la fois
+    bool active;                       //  UNE SEULE active à la fois
 };
 ```
 
 ---
 
-## 🚀 Initialisation
+##  Initialisation
 
 ### 1. Enregistrement du Système
 
@@ -161,14 +160,14 @@ camera.y = 0.f;
 camera.zoom = 1.0f;
 camera.viewportWidth = 1920;
 camera.viewportHeight = 1080;
-camera.active = true;  // ⚠️ Important
+camera.active = true;  
 
 reg.add_component(cameraEntity, camera);
 ```
 
 ---
 
-## 🎮 Utilisation Courante
+## Utilisation Courante
 
 ### Créer un Sprite Simple
 
@@ -231,7 +230,7 @@ reg.add_component(bulletEntity, bulletSprite);
 
 ---
 
-## 📐 Transformations
+## Transformations
 
 ### Modifier la Position
 
@@ -281,7 +280,7 @@ if (sprite) {
 
 ---
 
-## 🎯 Gestion des Couches (Layers)
+## Gestion des Couches (Layers)
 
 Les layers contrôlent l'ordre de rendu. Les nombres plus petits s'affichent en premier (derrière).
 
@@ -320,7 +319,7 @@ reg.add_component(scoreEntity, scoreText);
 
 ---
 
-## 📷 Système de Caméra
+## Système de Caméra
 
 ### Configuration de Base
 
@@ -389,7 +388,7 @@ if (bgTransform && camera) {
 
 ---
 
-## 🎨 Teinte et Couleurs
+## Teinte et Couleurs
 
 ### Appliquer une Teinte
 
@@ -434,7 +433,7 @@ if (takingDamage) {
 
 ---
 
-## ✏️ Gestion du Texte
+## Gestion du Texte
 
 ### Mise à Jour du Contenu
 
@@ -472,7 +471,7 @@ float textHeight = backend->getTextHeight(font, "Score: 1000");
 
 ---
 
-## 🎬 Animation Spritesheet
+## Animation Spritesheet
 
 ### Configuration Simple
 
@@ -520,7 +519,7 @@ if (sprite && sprite->isAnimated) {
 
 ---
 
-## 🔄 Boucle de Rendu Complète
+##  Boucle de Rendu Complète
 
 ```cpp
 int main() {
@@ -568,7 +567,7 @@ int main() {
 
 ---
 
-## 📚 Référence API Backend
+##  Référence API Backend
 
 ```cpp
 class IGraphicsBackend {
@@ -605,7 +604,7 @@ class IGraphicsBackend {
 
 ---
 
-## 🎯 Exemples Avancés
+##  Exemples Avancés
 
 ### Barre de Vie Dynamique
 
@@ -656,7 +655,7 @@ if (timeAlive >= lifetime) {
 
 ---
 
-## 💡 Bonnes Pratiques
+## Bonnes Pratiques
 
 1. **Une seule caméra active** : Désactiver les autres si vous en changez
 2. **Layers cohérents** : Définir une hiérarchie claire et la respecter

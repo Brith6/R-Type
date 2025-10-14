@@ -1,4 +1,4 @@
-# 🐧 Compilation sur Linux
+# Compilation sur Linux
 
 ## Option 1 : Fedora / Red Hat / CentOS
 

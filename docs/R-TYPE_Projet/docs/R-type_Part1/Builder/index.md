@@ -1,9 +1,9 @@
 # BUILD SYSTEM
-# 📚 R-Type - Guide de Build
+#  R-Type - Guide de Build
 
 <!-- > **Note** : Pour la documentation complète du code (API, classes, etc.), générez la documentation Doxygen avec `doxygen Doxyfile` après avoir suivi ce guide. -->
 
-## 📖 Table des matières
+## Table des matières
 
 1. [Prérequis](#-prérequis)
 2. [Compilation sur Linux](#-compilation-sur-linux)
@@ -13,7 +13,7 @@
 6. [Résumé des commandes](#-résumé-des-commandes)
 ---
 
-## 🔧 Prérequis
+## Prérequis
 
 ### Outils nécessaires (Linux et Windows)
 
@@ -36,7 +36,7 @@ conan profile detect --force
 
 ---
 
-## 🐧 Compilation sur Linux
+## Compilation sur Linux
 
 ### Option 1 : Fedora / Red Hat / CentOS
 
@@ -125,7 +125,7 @@ cmake --build . --parallel
 
 ---
 
-## 🪟 Compilation sur Windows
+## Compilation sur Windows
 
 ### Option 1 : Visual Studio 2019/2022
 
@@ -300,7 +300,7 @@ cmake --build . --config Release
 
 ---
 
-## 📚 Générer la documentation Doxygen
+## Générer la documentation Doxygen
 
 ### Installation de Doxygen
 
@@ -348,7 +348,7 @@ La documentation générée inclut :
 
 ---
 
-## 📝 Résumé des commandes
+## Résumé des commandes
 
 ### Linux (Fedora)
 

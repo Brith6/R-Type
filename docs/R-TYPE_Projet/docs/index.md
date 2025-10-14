@@ -8,14 +8,14 @@ hero:
     - theme: brand
       text: Get Started
       link: /R-type_Part1/
-    - theme: alt
-      text: View on GitHub
-      link: https://github.com/TekBot-Robotics-Challenge
+    # - theme: alt
+    #   text: View on GitHub
+    #   link: https://github.com/TekBot-Robotics-Challenge
     - theme: alt
       text: Our Team
       link: https://github.com/TekBot-Robotics-Challenge
     - theme: brand
-      text: Our Projet
+      text: The Projet
       link: https://www.youtube.com/watch?v=9qXHicrtLJU&t=945s
 
 features:

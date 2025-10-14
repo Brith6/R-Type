@@ -1,4 +1,4 @@
-# 📝 Résumé des commandes
+# Résumé des commandes
 
 ## Linux (Fedora)
 
