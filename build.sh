@@ -3,6 +3,41 @@
 
 set -e
 
+# Install system dependencies
+if command -v apt-get >/dev/null 2>&1; then
+    echo "Installing system dependencies (Ubuntu/Debian)..."
+    sudo apt update --allow-releaseinfo-change 2>/dev/null || \
+    sudo apt update -o Acquire::AllowInsecureRepositories=true 2>/dev/null || \
+    sudo apt update 2>/dev/null || true
+    
+    # Base dependencies + all X11/Xorg libraries required by Conan
+    sudo apt install -y cmake g++ libudev-dev libgl-dev \
+        libx11-dev libx11-xcb-dev libfontenc-dev libice-dev libsm-dev libxau-dev libxaw7-dev \
+        libxcomposite-dev libxcursor-dev libxdamage-dev libxrandr-dev libxi-dev libxinerama-dev \
+        libxkbfile-dev libxmu-dev libxmuu-dev libxpm-dev libxres-dev libxss-dev libxt-dev \
+        libxtst-dev libxv-dev libxxf86vm-dev libxcb-glx0-dev libxcb-render0-dev \
+        libxcb-render-util0-dev libxcb-xkb-dev libxcb-icccm4-dev libxcb-image0-dev \
+        libxcb-keysyms1-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-sync-dev \
+        libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-dri3-dev uuid-dev libxcb-cursor-dev \
+        libxcb-dri2-0-dev libxcb-present-dev libxcb-composite0-dev libxcb-ewmh-dev \
+        libxcb-res0-dev 2>/dev/null || \
+    sudo apt install -y --allow-unauthenticated cmake g++ libudev-dev libgl-dev \
+        libx11-dev libx11-xcb-dev libfontenc-dev libice-dev libsm-dev libxau-dev libxaw7-dev \
+        libxcomposite-dev libxcursor-dev libxdamage-dev libxrandr-dev libxi-dev libxinerama-dev \
+        libxkbfile-dev libxmu-dev libxmuu-dev libxpm-dev libxres-dev libxss-dev libxt-dev \
+        libxtst-dev libxv-dev libxxf86vm-dev libxcb-glx0-dev libxcb-render0-dev \
+        libxcb-render-util0-dev libxcb-xkb-dev libxcb-icccm4-dev libxcb-image0-dev \
+        libxcb-keysyms1-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-sync-dev \
+        libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-dri3-dev uuid-dev libxcb-cursor-dev \
+        libxcb-dri2-0-dev libxcb-present-dev libxcb-composite0-dev libxcb-ewmh-dev \
+        libxcb-res0-dev 2>/dev/null || \
+    echo "Warning: Some system packages might be missing. Continuing anyway..."
+elif command -v dnf >/dev/null 2>&1; then
+    echo "Installing system dependencies (Fedora)..."
+    sudo dnf install -y cmake gcc-c++ systemd-devel mesa-libGL-devel libX11-devel libXrandr-devel libXi-devel || \
+    echo "Warning: Some system packages might be missing. Continuing anyway..."
+fi
+
 # Check and install tools
 command -v cmake >/dev/null 2>&1 || { echo "Installing cmake..."; sudo dnf install -y cmake || sudo apt install -y cmake; }
 command -v conan >/dev/null 2>&1 || { 
@@ -20,16 +55,6 @@ command -v conan >/dev/null 2>&1 || {
     fi
     conan profile detect --force
 }
-
-# Install system dependencies
-if command -v apt >/dev/null 2>&1; then
-    sudo apt update --allow-releaseinfo-change 2>/dev/null || sudo apt update -o Acquire::AllowInsecureRepositories=true 2>/dev/null || true
-    sudo apt install -y libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev 2>/dev/null || \
-        sudo apt install -y --allow-unauthenticated libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev || \
-        echo "Warning: Some packages may not have been installed. Continuing anyway..."
-elif command -v dnf >/dev/null 2>&1; then
-    sudo dnf install -y systemd-devel mesa-libGL-devel libX11-devel libXrandr-devel libXi-devel
-fi
 
 # Ensure conan profile exists
 conan profile detect --force >/dev/null 2>&1 || true

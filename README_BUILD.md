@@ -55,11 +55,18 @@ conan profile detect --force
 **Ubuntu/Debian :**
 ```bash
 sudo apt update
-sudo apt install -y cmake g++ python3-pip git pipx \
-    libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev
+sudo apt install -y cmake g++ pip pipx libudev-dev libgl-dev 
+    libx11-dev libx11-xcb-dev libfontenc-dev libice-dev libsm-dev libxau-dev libxaw7-dev 
+    libxcomposite-dev libxcursor-dev libxdamage-dev libxrandr-dev libxi-dev libxinerama-dev 
+    libxkbfile-dev libxmu-dev libxmuu-dev libxpm-dev libxres-dev libxss-dev libxt-dev 
+    libxtst-dev libxv-dev libxxf86vm-dev libxcb-glx0-dev libxcb-render0-dev 
+    libxcb-render-util0-dev libxcb-xkb-dev libxcb-icccm4-dev libxcb-image0-dev 
+    libxcb-keysyms1-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-sync-dev 
+    libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-dri3-dev uuid-dev libxcb-cursor-dev 
+    libxcb-dri2-0-dev libxcb-present-dev libxcb-composite0-dev libxcb-ewmh-dev 
+    libxcb-res0-dev
 pipx install conan
 pipx ensurepath
-conan profile detect --force
 ```
 
 **Ou utiliser le script automatique :**
@@ -254,23 +261,41 @@ conan profile detect --force
 
 **Erreur complète :**
 ```
-ERROR: libudev/system: System requirements: 'libudev-dev' are missing
+System requirements: 'libudev-dev' are missing but can't install because tools.system.package_manager:mode is 'check'.
 ```
 
 **Solution :**
 ```bash
-# Ubuntu/Debian
-sudo apt update
 sudo apt install -y libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev
-
-# Fedora
-sudo dnf install -y systemd-devel mesa-libGL-devel libX11-devel libXrandr-devel libXi-devel
 ```
 
-**Ou utiliser le script :**
+### "libx11-xcb-dev, libfontenc-dev... are missing" (Ubuntu/Debian)
+
+**Erreur complète :**
+```
+ERROR: xorg/system: System requirements: 'libx11-xcb-dev, libfontenc-dev, libice-dev...' are missing
+```
+
+**Solution - Installer tous les packages X11/Xorg requis :**
 ```bash
-./build.sh  # Installe automatiquement les dépendances système
+sudo apt install -y 
+    libx11-dev libx11-xcb-dev libfontenc-dev libice-dev libsm-dev libxau-dev libxaw7-dev 
+    libxcomposite-dev libxcursor-dev libxdamage-dev libxrandr-dev libxi-dev libxinerama-dev 
+    libxkbfile-dev libxmu-dev libxmuu-dev libxpm-dev libxres-dev libxss-dev libxt-dev 
+    libxtst-dev libxv-dev libxxf86vm-dev libxcb-glx0-dev libxcb-render0-dev 
+    libxcb-render-util0-dev libxcb-xkb-dev libxcb-icccm4-dev libxcb-image0-dev 
+    libxcb-keysyms1-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-sync-dev 
+    libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-dri3-dev uuid-dev libxcb-cursor-dev 
+    libxcb-dri2-0-dev libxcb-present-dev libxcb-composite0-dev libxcb-ewmh-dev 
+    libxcb-res0-dev
 ```
+
+**Ou utiliser le script (automatique) :**
+```bash
+./build.sh  # Installe automatiquement tous les packages requis
+```
+
+### GPG errors pendant apt update
 
 ### "GPG error" ou "repository not signed" (Ubuntu/Debian)
 
