@@ -55,15 +55,16 @@ conan profile detect --force
 **Ubuntu/Debian :**
 ```bash
 sudo apt update
-sudo apt install -y cmake g++ python3-pip git \
+sudo apt install -y cmake g++ python3-pip git pipx \
     libudev-dev libgl-dev libx11-dev libxrandr-dev libxi-dev
-pip3 install conan
+pipx install conan
+pipx ensurepath
 conan profile detect --force
 ```
 
 **Ou utiliser le script automatique :**
 ```bash
-./build.sh  # Installe tout automatiquement
+./build.sh  # Installe tout automatiquement (recommandé)
 ```
 
 ---
@@ -219,6 +220,34 @@ cmake_layout                # Organisation standard CMake
 ```bash
 pip install conan
 conan profile detect --force
+```
+
+### "externally-managed-environment" (Ubuntu 23.04+)
+
+**Erreur complète :**
+```
+error: externally-managed-environment
+This environment is externally managed
+```
+
+**Solution 1 - Utiliser pipx (recommandé) :**
+```bash
+sudo apt install pipx
+pipx install conan
+pipx ensurepath
+# Fermer et rouvrir le terminal
+conan profile detect --force
+```
+
+**Solution 2 - Forcer pip (non recommandé) :**
+```bash
+pip3 install conan --break-system-packages
+conan profile detect --force
+```
+
+**Solution 3 - Utiliser le script (automatique) :**
+```bash
+./build.sh  # Gère automatiquement pipx ou pip
 ```
 
 ### "libudev-dev are missing" (Ubuntu/Debian)
