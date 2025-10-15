@@ -38,4 +38,4 @@ Beyond recreating the original R-Type gameplay, this project emphasizes **softwa
 ---
 
 # This is the link to our Documentation 
-['link', { rel: 'preconnect', href: 'https://kalambodaniel143.github.io/R-TYPE_PUBLIC/R-type_Part1/Technologie/' }],
+https://kalambodaniel143.github.io/R-TYPE_PUBLIC/R-type_Part1/Technologie/
