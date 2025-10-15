@@ -1,0 +1,120 @@
+/*
+** EPITECH PROJECT, 2025
+** Networking [WSL: Ubuntu]
+** File description:
+** ClientRoom
+*/
+
+#include "ClientRoom.hpp"
+#include <thread>
+#include <chrono>
+
+ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &host, short port) :
+    _socket(io_context, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
+    _server_endpoint(boost::asio::ip::make_address(host), port),
+    _send_timer(io_context)
+{
+    // Load SFML backend
+    void* backendHandle = dlopen("./LibEngine/Backends/sfml_backend.so", RTLD_NOW | RTLD_GLOBAL);
+    if (!backendHandle) {
+        throw std::runtime_error(std::string("Backend load failed: ") + dlerror());
+    }
+
+    // Get create_backend function
+    typedef graphics::IGraphicsBackend* (*CreateBackendFunc)();
+    auto create_backend = (CreateBackendFunc)dlsym(backendHandle, "create_backend");
+    if (!create_backend) {
+        dlclose(backendHandle);
+        throw std::runtime_error("create_backend function not found");
+    }
+
+    // Create backend instance
+    _backend = create_backend();
+    if (!_backend) {
+        dlclose(backendHandle);
+        throw std::runtime_error("Failed to create graphics backend");
+    }
+
+    // Create and start the game
+    _instance_game = std::make_unique<RTypeGame>(_backend);
+    _instance_game->start();
+
+    // Démarrer les deux boucles (réception et envoi) de manière indépendante
+    start_receive();
+    start_send();
+}
+
+ClientRoom::~ClientRoom()
+{
+    _send_timer.cancel();
+    if (_socket.is_open()) {
+        _socket.close();
+    }
+}
+
+void ClientRoom::start_receive()
+{
+    _socket.async_receive_from(
+        boost::asio::buffer(_recv_buffer), _server_endpoint,
+        [this](std::error_code ec, std::size_t bytes_recvd) {
+            if (!ec && bytes_recvd > 0) {
+                auto packets = _manager.parsePacket(_recv_buffer);
+                if (!packets) {
+                    std::cout << "[CLIENT ROOM]: Invalid or incomplete packet." << std::endl;
+                } else if (packets->getType() == PacketType::GAME_STATE) {
+                    auto game_state_raw = dynamic_cast<GameStatePacket *>(packets.get());
+                    if (game_state_raw) {
+                        // Il est crucial de créer une copie car setData attend un pointeur dont il gère la vie
+                        auto game_state_copy = new GameStatePacket(*game_state_raw);
+                        _instance_game->setData({game_state_copy});
+                    }
+                }
+            }
+            // Quoi qu'il arrive (succès ou erreur), on se remet en écoute
+            start_receive();
+        });
+}
+
+void ClientRoom::start_send()
+{
+    auto packets = _instance_game->getData();
+
+    // Envoyer tous les paquets en attente
+    for (auto &p : packets) {
+        if (p) { // S'assurer que le pointeur n'est pas nul
+            auto data = _manager.buildPacket(*p);
+            // Utiliser send_to synchrone est acceptable ici car rapide et non bloquant pour le jeu
+            boost::system::error_code ec;
+            _socket.send_to(boost::asio::buffer(data), _server_endpoint, 0, ec);
+            if (ec) {
+                std::cerr << "[CLIENT ROOM] Send error: " << ec.message() << std::endl;
+            }
+            // Libérer la mémoire allouée par RTypeGame::getData()
+            delete p;
+        }
+    }
+    packets.clear();
+
+    // Programmer le prochain envoi dans 16 millisecondes (~60 FPS)
+    _send_timer.expires_at(std::chrono::steady_clock::now() + std::chrono::milliseconds(16));
+    _send_timer.async_wait([this](const boost::system::error_code& ec) {
+        // Ne relancer que si le timer n'a pas été annulé (ex: par le destructeur)
+        if (!ec) {
+            start_send();
+        }
+    });
+}
+
+void ClientRoom::run()
+{
+    RTypeGame* game = nullptr;
+    if (_instance_game) {
+        game = dynamic_cast<RTypeGame*>(_instance_game.get());
+    }
+
+    if (!game)
+        return;
+
+    // Déléguer à RTypeGame::run() qui contient la boucle principale.
+    game->run();
+}

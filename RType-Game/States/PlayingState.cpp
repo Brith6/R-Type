@@ -27,7 +27,6 @@ PlayingState::PlayingState(registry& reg, graphics::IGraphicsBackend* backend)
 void PlayingState::loadPhysicsSystems() {
     std::cout << "[PlayingState] Loading physics systems..." << std::endl;
     
-    // Charger le système physique
     _physicsHandle = dlopen("./LibEngine/Systems/physics_system.so", RTLD_NOW);
     if (!_physicsHandle) {
         std::cerr << "[PlayingState] Failed to load physics_system.so: " << dlerror() << std::endl;
@@ -42,7 +41,6 @@ void PlayingState::loadPhysicsSystems() {
         std::cerr << "[PlayingState] create_physics_system not found" << std::endl;
     }
     
-    // Charger le système de collision
     _collisionHandle = dlopen("./LibEngine/Systems/collision_system.so", RTLD_NOW);
     if (!_collisionHandle) {
         std::cerr << "[PlayingState] Failed to load collision_system.so: " << dlerror() << std::endl;

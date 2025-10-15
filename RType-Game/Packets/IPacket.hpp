@@ -18,6 +18,7 @@ enum class PacketType : uint8_t {
     // Connexion
     LOGIN = 0x01,
     LOGOUT = 0x02,
+    ROOMCONNECTION,
     
     // Gameplay
     INPUT = 0x10,           // Inputs du joueur (clavier)

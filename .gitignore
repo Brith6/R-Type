@@ -1,0 +1,59 @@
+# ============================================
+# CMake Build Files
+# ============================================
+build/
+build-*/
+cmake-build-*/
+install/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# ============================================
+# Conan Files
+# ============================================
+conan.lock
+conanbuildinfo.*
+conaninfo.txt
+graph_info.json
+
+# ============================================
+# Makefile Build Files  
+# ============================================
+*.o
+*.so
+*.a
+r-type_server
+r-type_client
+rtype_game
+
+# ============================================
+# IDE Files
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# Test Files
+# ============================================
+test_packets
+test_minimal_registry
+test_physics_plugins
+test_plugin_usage
+test_simple_plugins
+test_simplified_ecs
+physics_demo
+*.proc
+
+# ============================================
+# Misc
+# ============================================
+docs/node_modules/
+docs/build/
+docs/.docusaurus/
