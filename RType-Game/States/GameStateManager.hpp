@@ -37,6 +37,7 @@ public:
     void update(float deltaTime);
     void render();
     bool isRunning() const;
+    bool isEmpty() const { return _states.empty(); }
     GameState getCurrentState() const;
     void setCurrentState(GameState state);
 };

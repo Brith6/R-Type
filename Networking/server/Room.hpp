@@ -14,7 +14,7 @@
 #include <vector>
 #include <optional>
 #include <fstream>
-#include "Signal.hpp"
+#include "../Signal.hpp"
 #include "ServerRoom.hpp"
 #include <cstdio>
 
@@ -23,6 +23,7 @@ struct InitRoom {
     std::size_t worker_threads;
     std::string file_process;
     unsigned short port;
+    std::string game;
 };
 
 struct DataRoom {

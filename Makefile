@@ -2,6 +2,63 @@ CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -fPIC -I.
 LDFLAGS = -ldl
 SFML_FLAGS = -lsfml-graphics -lsfml-window -lsfml-system
+BOOST_FLAGS = -lboost_system -lboost_thread -pthread
+LZ4_FLAGS = -llz4
+ZLIB_FLAGS = -lz
+
+# ============================================
+# NETWORKING - SERVER & CLIENT
+# ============================================
+
+# Packet implementations
+PACKET_SRC = RType-Game/Packets/LoginPacket.cpp \
+             RType-Game/Packets/InputPacket.cpp \
+             RType-Game/Packets/GameStatePacket.cpp \
+             RType-Game/Packets/RTypeGame.cpp
+
+# Game states (needed by RTypeGame)
+GAME_STATE_SRC = RType-Game/States/GameStateManager.cpp \
+                 RType-Game/States/MenuState.cpp \
+                 RType-Game/States/PlayingState.cpp
+
+# Server sources
+SERVER_SRC = Networking/server/main.cpp \
+             Networking/server/ServerHub.cpp \
+             Networking/server/ServerRoom.cpp \
+             Networking/server/Room.cpp \
+             Networking/server/RoomManager.cpp \
+             Networking/PacketsManager.cpp \
+             Networking/Signal.cpp \
+             Networking/compress.cpp \
+             Networking/encrypt.cpp \
+             $(PACKET_SRC) \
+             $(GAME_STATE_SRC) \
+             $(REGISTRY_SRC) \
+             $(INPUT_MANAGER_SRC)
+
+# Client sources
+CLIENT_SRC = Networking/client/main.cpp \
+             Networking/client/ClientRoom.cpp \
+             Networking/PacketsManager.cpp \
+             Networking/Signal.cpp \
+             Networking/compress.cpp \
+             Networking/encrypt.cpp \
+             $(PACKET_SRC) \
+             $(GAME_STATE_SRC) \
+             $(REGISTRY_SRC) \
+             $(INPUT_MANAGER_SRC)
+
+# Server & Client objects
+SERVER_OBJ = $(SERVER_SRC:.cpp=.o)
+CLIENT_OBJ = $(CLIENT_SRC:.cpp=.o)
+
+# Binaries
+SERVER_BIN = r-type_server
+CLIENT_BIN = r-type_client
+
+# ============================================
+# GAME ENGINE - GAME CLIENT
+# ============================================
 
 # Sources Registry
 REGISTRY_SRC = GameEngine/Registry/Registry.cpp \
@@ -29,9 +86,40 @@ BACKEND_SO = LibEngine/Backends/sfml_backend.so
 PHYSICS_SO = LibEngine/Systems/physics_system.so
 COLLISION_SO = LibEngine/Systems/collision_system.so
 
-.PHONY: all clean plugins game run fclean re
+# Game executable
+GAME_BIN = rtype_game
 
-all: plugins game
+.PHONY: all clean plugins game server client network run_server run_client run fclean re
+
+# Build everything: network binaries + game + plugins
+all: network plugins game
+
+# Build only network components (server + client)
+network: server client
+
+# ============================================
+# NETWORK BINARIES
+# ============================================
+
+# Server binary
+server: $(SERVER_BIN)
+	@echo "✅ Server built successfully!"
+
+$(SERVER_BIN): $(SERVER_OBJ)
+	@echo "🔗 Linking server..."
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(BOOST_FLAGS) $(LZ4_FLAGS) $(ZLIB_FLAGS) $(SFML_FLAGS)
+
+# Client binary
+client: $(CLIENT_BIN)
+	@echo "✅ Client built successfully!"
+
+$(CLIENT_BIN): $(CLIENT_OBJ)
+	@echo "🔗 Linking client..."
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(BOOST_FLAGS) $(LZ4_FLAGS) $(ZLIB_FLAGS)
+
+# ============================================
+# GAME ENGINE PLUGINS
+# ============================================
 
 plugins: $(RENDER_SO) $(INPUT_SO) $(BACKEND_SO) $(PHYSICS_SO) $(COLLISION_SO)
 	@echo "✅ All plugins built"
@@ -71,23 +159,45 @@ $(COLLISION_SO): GameEngine/Physics/Systems/ColliderPhysic.cpp $(REGISTRY_SRC)
 	@echo "Compiling $<..."
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Exécutable principal
-game: plugins Client/main_game.cpp $(REGISTRY_OBJ) $(STATE_OBJ) $(INPUT_MANAGER_OBJ)
-	@echo "Building game executable..."
-	$(CXX) $(CXXFLAGS) Client/main_game.cpp $(REGISTRY_OBJ) $(STATE_OBJ) $(INPUT_MANAGER_OBJ) -o rtype_game $(LDFLAGS)
+# ============================================
+# GAME EXECUTABLE
+# ============================================
+
+game: $(GAME_BIN)
 	@echo "✅ Game built successfully!"
+
+$(GAME_BIN): plugins Client/main_game.cpp $(REGISTRY_OBJ) $(STATE_OBJ) $(INPUT_MANAGER_OBJ)
+	@echo "🔗 Building game executable..."
+	$(CXX) $(CXXFLAGS) Client/main_game.cpp $(REGISTRY_OBJ) $(STATE_OBJ) $(INPUT_MANAGER_OBJ) -o $@ $(LDFLAGS)
+
+# ============================================
+# RUN COMMANDS
+# ============================================
 
 run: all
 	@echo "\n=== Running R-Type Game ==="
-	./rtype_game
+	./$(GAME_BIN)
+
+run_server: server
+	@echo "\n=== Starting R-Type Server ==="
+	./$(SERVER_BIN)
+
+run_client: client
+	@echo "\n=== Starting R-Type Network Client ==="
+	./$(CLIENT_BIN)
+
+# ============================================
+# CLEAN
+# ============================================
 
 clean:
-	@echo "Cleaning object files..."
+	@echo "🧹 Cleaning object files..."
 	rm -f $(REGISTRY_OBJ) $(STATE_OBJ) $(INPUT_MANAGER_OBJ)
-	rm -f rtype_game
+	rm -f $(SERVER_OBJ) $(CLIENT_OBJ)
 
 fclean: clean
-	@echo "Removing all generated files..."
+	@echo "🗑️  Removing all binaries and plugins..."
+	rm -f $(GAME_BIN) $(SERVER_BIN) $(CLIENT_BIN)
 	rm -rf LibEngine
 
 re: fclean all

@@ -18,7 +18,7 @@ export default defineConfig({
     themeConfig: {
         nav: [
             { text: 'Home', link: '/' },
-            { text: 'Our Team', link: '/equipe' },
+            // { text: 'Our Team', link: '/equipe' },
             { 
                 text: 'Rtype_part1_for_Dev', 
                 items: [
@@ -32,7 +32,7 @@ export default defineConfig({
             { 
                 text: 'Rtype_part1_for_user', 
                 items: [
-                { text: 'How to Build', link: '/R-type_Part1/Builder/build' },
+                { text: 'How to Build', link: '/R-type_Part1/Builder/' },
                 { text: 'Commands', link: '/command' },
                 ]
             },
@@ -63,9 +63,9 @@ export default defineConfig({
                     { text: 'SpawnSystem', link: '/R-type_Part1/ECS/System/SpawnSystem'},
                     { text: 'PhysicSystem', link: '/R-type_Part1/ECS/System/Physic'},
                     { text: 'InputSystem', link: '/R-type_Part1/ECS/System/InputSystem' },
-                    { text: 'MovementSystem', link: '/R-type_Part1/ECS/System/MovementSystem' },
+                    // { text: 'MovementSystem', link: '/R-type_Part1/ECS/System/MovementSystem' },
                     { text: 'RenderSystem', link: '/R-type_Part1/ECS/System/RenderSystem' },
-                    { text: 'NetworkSystem', link: '/R-type_Part1/ECS/System/NetworkSystem' },
+                    // { text: 'NetworkSystem', link: '/R-type_Part1/ECS/System/NetworkSystem' },
                     ]
                 },
                 {

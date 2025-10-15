@@ -6,13 +6,13 @@
 
 MenuState::MenuState(registry& reg, graphics::IGraphicsBackend* backend) 
     : _registry(reg), _backend(backend), _nextState(GameState::MENU), 
-      _selectedButton(0) {
+      _selectedButton(0), _backgroundEntity(0) {
     _menuOptions = {"START GAME", "SETTINGS", "QUIT"};
 }
 
 void MenuState::createMenuUI() {
-    std::cout << "[MenuState] Creating menu UI..." << std::endl;
-    
+    std::cout << "\n[MenuState] ========== Creating Menu UI ==========" << std::endl;
+    std::cout << "[MenuState] Setting up window dimensions..." << std::endl;
     
     float windowWidth = 1200.f;
     float windowHeight = 800.f;
@@ -180,19 +180,44 @@ void MenuState::updateSelection() {
 
 void MenuState::cleanupMenu() {
     std::cout << "[MenuState] Cleaning up menu..." << std::endl;
-    _registry.kill_entity(_backgroundEntity);
-    for (auto entity : _buttonEntities) {
-        _registry.kill_entity(entity);
+    
+    try {
+        if (_backgroundEntity != 0) {  // Assuming 0 is an invalid entity
+            _registry.kill_entity(_backgroundEntity);
+        }
+        
+        for (auto entity : _buttonEntities) {
+            if (entity != 0) {
+                _registry.kill_entity(entity);
+            }
+        }
+        
+        for (auto entity : _textEntities) {
+            if (entity != 0) {
+                _registry.kill_entity(entity);
+            }
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "Warning during menu cleanup: " << e.what() << std::endl;
     }
-    for (auto entity : _textEntities) {
-        _registry.kill_entity(entity);
-    }
+    
     _buttonEntities.clear();
     _textEntities.clear();
+    _backgroundEntity = 0;
 }
 
 void MenuState::enter() {
     std::cout << "[MenuState] Entering menu..." << std::endl;
+    
+    // Ensure all required components are registered
+    try {
+        _registry.register_components<component::transform>();
+        _registry.register_components<component::Drawable>();
+        _registry.register_components<component::Text>();
+    } catch (const std::exception& e) {
+        std::cerr << "Warning: Component already registered: " << e.what() << std::endl;
+    }
+    
     _selectedButton = 0;
     _nextState = GameState::MENU;
     createMenuUI();

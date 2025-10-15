@@ -71,7 +71,7 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
             auto& bound = r.get_components<BoundaryComponent>()[entity];
             bool outOfBounds = (pos.x < bound.minX || pos.x > bound.maxX ||
                 pos.y < bound.minY || pos.y > bound.maxY);
-            if (outOfBounds && bound.behavior == BoundaryBehavior::DIE) {
+            if (outOfBounds && bound.behavior == BoundaryBehavior::DESTROY) {
                 entitiesToRemove.push_back(entity);
                 continue;
             }

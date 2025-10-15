@@ -15,7 +15,6 @@
 #include "IPacket.hpp"
 #include <queue>
 #include <mutex>
-#include <thread>
 #include <memory>
 
 class RTypeGame : public InstanceGame {
@@ -29,22 +28,38 @@ private:
     std::mutex _incomingMutex;
     std::mutex _outgoingMutex;
     
-    std::thread _gameThread;
     bool _isRunning;
     bool _shouldStop;
     
-    void gameLoop();
+    void* _backendHandle;
+    void* _renderHandle;
+    
+    // Initialization methods
+    void initializeEngine();
+    void loadGraphicsBackend();
+    void initializeInput();
+    void loadRenderSystem();
+    void loadInputSystem();
+    void cleanup();
+    
+    // Packet processing
     void processIncomingPackets();
     void generateGameStatePacket();
 
 public:
+    // Le constructeur est simple : il prend un backend, qui peut être nullptr.
     RTypeGame(graphics::IGraphicsBackend* backend);
     ~RTypeGame();
     
+    // Main game lifecycle
     void start() override;
     void stop() override;
-    void update(float deltaTime);  // Nouveau: update depuis le thread principal
-    void render();                  // Nouveau: render depuis le thread principal
+    void run();
+    void update(float deltaTime);
+    void render();
+    bool isRunning() const;
+    
+    // Packet management
     std::vector<IPacket*> getData() override;
     void setData(std::vector<IPacket*> listData) override;
 };

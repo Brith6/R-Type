@@ -1,4 +1,4 @@
-# 🪟 Compilation sur Windows
+#  Compilation sur Windows
 
 ## Option 1 : Visual Studio 2019/2022
 

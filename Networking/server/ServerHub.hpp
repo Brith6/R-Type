@@ -1,4 +1,4 @@
-/*
+    /*
 ** EPITECH PROJECT, 2025
 ** Rebirth [WSL: Ubuntu]
 ** File description:
@@ -41,7 +41,8 @@ class ServerHub {
         void run();
         void startAccept();
         void handleAccept(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
-        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<u_int8_t> buffer, std::size_t bytes_transferred);
+        void handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket, std::vector<uint8_t> buffer, std::size_t bytes_transferred);
+        void handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket);
         virtual void Rx();
         virtual void Tx();
     private:
@@ -49,6 +50,17 @@ class ServerHub {
         boost::asio::ip::tcp::acceptor _acceptor;
         short _port;
         std::vector<u_int8_t> _buffer;
+        RoomMangager _r;
+        PacketsManager _p;
+        SIGNAL::SIGNAL_LOOP _s;
+        struct client {
+            std::string name;
+            std::string password;
+            std::string game;
+        };
+        std::vector<client> _list_client;
+        std::size_t _idx;
+        // boost::asio::ip::tcp::socket _extern_socket;
 };
 
 #endif /* !SERVER_HPP_ */
