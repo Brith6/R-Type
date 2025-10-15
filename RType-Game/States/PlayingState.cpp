@@ -194,7 +194,7 @@ void PlayingState::spawnEnemy() {
     bounds.maxX = 1250.f;
     bounds.minY = 0.f;
     bounds.maxY = 800.f;
-    bounds.behavior = BoundaryBehavior::DESTROY;
+    bounds.behavior = BoundaryBehavior::DIE;
     _registry.emplace_component<BoundaryComponent>(enemy, bounds);
     
     // Rigidbody DYNAMIC
@@ -244,7 +244,7 @@ void PlayingState::spawnProjectile() {
     bounds.maxX = 1250.f;
     bounds.minY = 0.f;
     bounds.maxY = 800.f;
-    bounds.behavior = BoundaryBehavior::DESTROY;
+    bounds.behavior = BoundaryBehavior::DIE;
     _registry.emplace_component<BoundaryComponent>(projectile, bounds);
     
     // Rigidbody DYNAMIC

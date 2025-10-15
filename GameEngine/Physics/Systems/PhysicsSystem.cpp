@@ -5,19 +5,7 @@
 #include "../Components/Movement.hpp"
 #include <algorithm>
 
-/**
- * @brief Met à jour la physique de toutes les entités dans le registre.
- * 
- * Cette méthode applique les mises à jour de rotation, de gravité et de mouvement
- * aux entités qui possèdent les composants nécessaires.
- * 
- * @param r Le registre contenant les entités et leurs composants.
- * @param deltaTime Le temps écoulé depuis la dernière mise à jour (en secondes).
- */
 void PhysicsSystem::update(registry &r, float deltaTime) {
-    // 1. Appliquer les forces (gravité) pour modifier la vélocité.
-    // 2. Mettre à jour les positions en fonction de la vélocité.
-    // 3. Appliquer les contraintes (limites) pour corriger les positions.
     applyGravity(r, deltaTime);
     updateMovement(r, deltaTime);
 }
@@ -71,7 +59,8 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
             auto& bound = r.get_components<BoundaryComponent>()[entity];
             bool outOfBounds = (pos.x < bound.minX || pos.x > bound.maxX ||
                 pos.y < bound.minY || pos.y > bound.maxY);
-            if (outOfBounds && bound.behavior == BoundaryBehavior::DESTROY) {
+            
+            if (outOfBounds && bound.behavior == BoundaryBehavior::DIE) {
                 entitiesToRemove.push_back(entity);
                 continue;
             }
@@ -90,74 +79,37 @@ void PhysicsSystem::handleBoundary(PositionComponent &pos, VelocityComponent &ve
             pos.x = std::clamp(pos.x, bound.minX, bound.maxX);
             pos.y = std::clamp(pos.y, bound.minY, bound.maxY);
             break;
-        case BoundaryBehavior::BOUNCE:
-            if (pos.x < bound.minX) {
-                pos.x = bound.minX;
-                vel.vx = -vel.vx;
-            } else if (pos.x > bound.maxX) {
-                pos.x = bound.maxX;
-                vel.vx = -vel.vx;
-            }
-            if (pos.y < bound.minY) {
-                pos.y = bound.minY;
-                vel.vy = -vel.vy;
-            } else if (pos.y > bound.maxY) {
-                pos.y = bound.maxY;
-                vel.vy = -vel.vy;
-            }
-            break;
-        case BoundaryBehavior::WRAP:
-            if (pos.x < bound.minX)
-                pos.x = bound.maxX;
-            else if (pos.x > bound.maxX)
-                pos.x = bound.minX;
-            if (pos.y < bound.minY)
-                pos.y = bound.maxY;
-            else if (pos.y > bound.maxY)
-                pos.y = bound.minY;
-            break;
-        case BoundaryBehavior::DESTROY:
+        case BoundaryBehavior::DIE:
             break;
     }
 }
 
-
 namespace physics_sys {
-    /**
-     * @brief Système de physique global à appeler dans la boucle principale.
-     * 
-     * @param r Le registre contenant les entités et leurs composants.
-     * @param deltaTime Le temps écoulé depuis la dernière mise à jour (en secondes).
-     */
     void physics_system(registry &r, float deltaTime) {
         PhysicsSystem ps;
-        // const float deltaTime = 0.016f;
         ps.update(r, deltaTime);
     }
 }
 
-/**
- * @brief Fonction d'enregistrement du système de physique.
- * 
- * Cette fonction est appelée pour enregistrer le système de physique dans le registre.
- * 
- * @param r Le registre dans lequel enregistrer le système.
- */
 extern "C" void register_system(registry &r)
 {
-    // r.add_system(physics_sys::physics_system); // Commenté - appelé directement dans main
     return;
 }
 
-// extern "C" {
-//     SYSTEM_EXPORT void* create_system() {
-//         return new PhysicsSystem();
-//     }
-//     SYSTEM_EXPORT void destroy_system(void* system) {
-//         delete static_cast<PhysicsSystem*>(system);
-//     }
-//     SYSTEM_EXPORT void update_system(void* system, registry &registry, float deltaTime) {
-//         if (system)
-//             static_cast<PhysicsSystem*>(system)->update(registry, deltaTime);
-//     }
-// }
+extern "C" {
+    void* create_physics_system() {
+        return new PhysicsSystem();
+    }
+
+    void destroy_physics_system(void* system) {
+        delete static_cast<PhysicsSystem*>(system);
+    }
+
+    void physics_system_update(void* system, void* registry_ptr, float deltaTime) {
+        if (!system || !registry_ptr) return;
+        
+        auto* physics_sys = static_cast<PhysicsSystem*>(system);
+        auto* reg = static_cast<registry*>(registry_ptr);
+        physics_sys->update(*reg, deltaTime);
+    }
+}
