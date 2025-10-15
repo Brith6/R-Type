@@ -27,12 +27,12 @@ Beyond recreating the original R-Type gameplay, this project emphasizes **softwa
 
 | Component | Technology |
 |------------|-------------|
-| Language | C++17 (or higher) |
+| Language | C++ |
 | Build System | CMake |
-| Package Manager | Conan / vcpkg / CPM |
-| Rendering & Input | SFML / SDL / Raylib |
-| Networking | Asio or BSD/WinSockets |
-| Documentation | Markdown / Doxygen / Sphinx |
+| Package Manager | Conan |
+| Rendering & Input | SFML |
+| Networking | Asio |
+| Documentation | Markdown / Vitpress  |
 | OS Support | Linux (mandatory), Windows (recommended) |
 
 ---
