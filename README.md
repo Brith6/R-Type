@@ -1,6 +1,6 @@
-# 🛸 R-Type — A Game Engine That Roars!
+# R-Type — A Game Engine That Roars!
 
-## 🎯 Overview
+## Projet Overview
 
 **R-Type** is a C++ networked video game project inspired by the classic 90’s shoot’em’up.  
 The goal of this project is to design and implement:
@@ -11,7 +11,7 @@ Beyond recreating the original R-Type gameplay, this project emphasizes **softwa
 
 ---
 
-## 🧩 Project Structure
+## Project Structure
 
 - **Server** (`r-type_server`) — authoritative game logic and networking.  
 - **Client** (`r-type_client`) — rendering, input, and local player control.  
@@ -23,7 +23,7 @@ Beyond recreating the original R-Type gameplay, this project emphasizes **softwa
 
 ---
 
-## ⚙️ Technologies & Tools
+##  Technologies & Tools
 
 | Component | Technology |
 |------------|-------------|
@@ -37,18 +37,5 @@ Beyond recreating the original R-Type gameplay, this project emphasizes **softwa
 
 ---
 
-## 🚀 Build & Run
-
-### Prerequisites
-- CMake ≥ 3.20  
-- A C++17-compatible compiler  
-- Your chosen package manager installed (Conan, vcpkg, or CPM)
-
-### Build Steps
-```bash
-git clone <repository-url>
-cd R-Type
-mkdir build && cd build
-cmake ..
-cmake --build .
-```
+# This is the link to our Documentation 
+['link', { rel: 'preconnect', href: 'https://kalambodaniel143.github.io/R-TYPE_PUBLIC/R-type_Part1/Technologie/' }],
