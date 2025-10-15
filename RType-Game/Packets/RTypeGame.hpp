@@ -47,12 +47,14 @@ private:
     void generateGameStatePacket();
 
 public:
+    // Le constructeur est simple : il prend un backend, qui peut être nullptr.
     RTypeGame(graphics::IGraphicsBackend* backend);
     ~RTypeGame();
     
     // Main game lifecycle
     void start() override;
     void stop() override;
+    void run();
     void update(float deltaTime);
     void render();
     bool isRunning() const;
