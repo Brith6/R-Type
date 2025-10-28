@@ -12,6 +12,7 @@
 #include "InputPacket.hpp"
 #include "GameStatePacket.hpp"
 #include "../../GameEngine/Registry/SystemLoader.hpp"
+#include "../../GameEngine/Graphic/Systems/InputManager.hpp"
 #include <iostream>
 #include <chrono>
 #include <dlfcn.h>
@@ -273,13 +274,22 @@ void RTypeGame::generateGameStatePacket() {
         return;
     }
     
-    auto statePkt = std::make_shared<GameStatePacket>();
-    statePkt->frame = 0;
-    statePkt->score = 0;
-    statePkt->gameOver = false;
+    // CLIENT: Créer un INPUT packet pour envoyer les inputs du joueur
+    // (Le serveur créera les GAME_STATE et les enverra au client)
+    auto inputPkt = std::make_shared<InputPacket>();
+    inputPkt->playerId = 0;  // TODO: Récupérer le vrai ID du joueur
+    inputPkt->sequence = 0;  // TODO: Incrémenter le numéro de séquence
+    
+    // Récupérer les inputs du joueur
+    input::InputManager& inputMgr = input::InputManager::getInstance();
+    inputPkt->moveUp = inputMgr.isActionPressed("MoveUp");
+    inputPkt->moveDown = inputMgr.isActionPressed("MoveDown");
+    inputPkt->moveLeft = inputMgr.isActionPressed("MoveLeft");
+    inputPkt->moveRight = inputMgr.isActionPressed("MoveRight");
+    inputPkt->shoot = inputMgr.isActionPressed("Shoot");
     
     std::lock_guard<std::mutex> lock(_outgoingMutex);
-    _outgoingPackets.push(statePkt);
+    _outgoingPackets.push(inputPkt);
 }
 
 std::vector<IPacket*> RTypeGame::getData() {
@@ -295,6 +305,9 @@ std::vector<IPacket*> RTypeGame::getData() {
         switch (packet->getType()) {
             case PacketType::GAME_STATE:
                 copy = new GameStatePacket(*dynamic_cast<GameStatePacket*>(packet.get()));
+                break;
+            case PacketType::INPUT:
+                copy = new InputPacket(*dynamic_cast<InputPacket*>(packet.get()));
                 break;
             default:
                 break;

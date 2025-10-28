@@ -18,6 +18,7 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     boost::asio::ip::udp::endpoint local_endpoint = _socket.local_endpoint();
     std::cout << " -> [SERVER ROOM]["<< _idx << "]: Creation (port = " << local_endpoint.port() << ")." << std::endl;
     _port = local_endpoint.port();
+    _buffer.resize(65536); // Allocate 64KB buffer for UDP packets
     _instance_game = std::make_unique<RTypeGame>(_backend);
     _instance_game->start();
     return;
@@ -73,7 +74,11 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
     }
     if (packets->getType() == PacketType::INPUT) {
         auto game_state = dynamic_cast<InputPacket *>(packets.get());
-        _instance_game->setData({game_state});
+        if (game_state) {
+            // Créer une copie du packet avant de libérer le unique_ptr
+            auto game_state_copy = new InputPacket(*game_state);
+            _instance_game->setData({game_state_copy});
+        }
     }
     return;
 }
@@ -115,8 +120,6 @@ void ServerRoom::Tx()
     _client_packets.push_back(client);
     for (clientPackets &data : _client_packets) {
         for (auto entityData : data.entitiesData) {
-            entityData = compress_lz4(entityData);
-            entityData = xor_crypt(entityData);
             _socket.async_send_to(
                 boost::asio::buffer(entityData),
                 data.endpoint,

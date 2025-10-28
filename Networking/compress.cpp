@@ -26,7 +26,7 @@ std::vector<u_int8_t> compress_lz4(const std::vector<u_int8_t> &input)
 
 std::vector<u_int8_t> decompress_lz4(const std::vector<u_int8_t> &input)
 {
-    LZ4F_decompressionContext_t ctx = LZ4F_decompressionContext_t();
+    LZ4F_decompressionContext_t ctx;
     LZ4F_createDecompressionContext(&ctx, LZ4F_VERSION);
 
     std::size_t src_size = input.size();

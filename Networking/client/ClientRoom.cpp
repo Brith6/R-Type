@@ -8,6 +8,7 @@
 #include "ClientRoom.hpp"
 #include <thread>
 #include <chrono>
+#include <memory>
 
 ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &host, short port) :
     _socket(io_context, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
@@ -54,9 +55,10 @@ ClientRoom::~ClientRoom()
 
 void ClientRoom::start_receive()
 {
+    auto recv_endpoint = std::make_shared<boost::asio::ip::udp::endpoint>();
     _socket.async_receive_from(
-        boost::asio::buffer(_recv_buffer), _server_endpoint,
-        [this](std::error_code ec, std::size_t bytes_recvd) {
+        boost::asio::buffer(_recv_buffer), *recv_endpoint,
+        [this, recv_endpoint](std::error_code ec, std::size_t bytes_recvd) {
             if (!ec && bytes_recvd > 0) {
                 auto packets = _manager.parsePacket(_recv_buffer);
                 if (!packets) {
