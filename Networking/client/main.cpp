@@ -42,11 +42,21 @@ private:
         boost::asio::async_connect(socket_, endpoints_,
             [this](const boost::system::error_code& error, const tcp::endpoint&) {
                 if (!error) {
-                    std::cout << "[CLIENT] Connecté au serveur." << std::endl;
+                    std::cout << "[CLIENT] Connecté au serveur HUB." << std::endl;
                     
-                    start_input_thread();
+                    // Envoyer le LOGIN packet immédiatement
+                    LoginPacket login_packet("Diren", "6164515", "R-Type");
+                    auto array_bytes = _p.buildPacket(login_packet);
                     
-                    receive_response();
+                    boost::asio::async_write(socket_, boost::asio::buffer(array_bytes),
+                        [this](const boost::system::error_code& error, std::size_t bytes_transferred) {
+                            if (!error) {
+                                std::cout << "[CLIENT] LOGIN packet envoyé (" << bytes_transferred << " octets)." << std::endl;
+                                receive_response();
+                            } else {
+                                std::cerr << "[CLIENT] Erreur d'envoi du LOGIN : " << error.message() << std::endl;
+                            }
+                        });
                 } else {
                     std::cerr << "[CLIENT] Erreur de connexion : " << error.message() << std::endl;
                 }
@@ -54,32 +64,6 @@ private:
     }
 
     
-    void start_input_thread() {
-        std::thread([this]() {
-            std::string message;
-            while (std::getline(std::cin, message)) {
-                if (message == "exit") {
-                    io_context_.stop();
-                    break;
-                }
-                if (message == "login") {
-                    LoginPacket login_packet("Diren", "6164515", "R-Type");
-                    auto array_bytes = _p.buildPacket(login_packet);
-                    
-                    
-                    boost::asio::async_write(socket_, boost::asio::buffer(array_bytes),
-                        [](const boost::system::error_code& error, std::size_t bytes_transferred) {
-                            if (!error) {
-                                std::cout << "[CLIENT] Commande 'login' envoyée (" << bytes_transferred << " octets)." << std::endl;
-                            } else {
-                                std::cerr << "[CLIENT] Erreur d'envoi du login : " << error.message() << std::endl;
-                            }
-                        });
-                }
-            }
-        }).detach();
-    }
-
     void receive_response() {
         
         auto buffer = std::make_shared<std::vector<uint8_t>>(1024);

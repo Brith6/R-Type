@@ -12,6 +12,11 @@ int main(int ac, char **av)
 {
     boost::asio::io_context io;
     ServerHub s(io, 0);
+    
+    // Obtenir le port réel assigné au serveur HUB
+    std::cout << " ----> [SERVER HUB PORT]: Use this command to connect:" << std::endl;
+    std::cout << " ----> ./r-type_client 127.0.0.1 <PORT_FROM_ABOVE>" << std::endl;
+    
     std::thread io_thread(
         [&io]()
         {

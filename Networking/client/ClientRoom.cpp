@@ -14,7 +14,10 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
     _socket(io_context, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
     _server_endpoint(boost::asio::ip::make_address(host), port),
     _send_timer(io_context)
-{
+    {
+    _next_ping_id = 1;
+    _current_rtt = 0.0f;
+    _last_ping_time = std::chrono::steady_clock::now();
     // Load SFML backend
     void* backendHandle = dlopen("./LibEngine/Backends/sfml_backend.so", RTLD_NOW | RTLD_GLOBAL);
     if (!backendHandle) {
@@ -39,7 +42,6 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
     // Create and start the game
     _instance_game = std::make_unique<RTypeGame>(_backend);
     _instance_game->start();
-
     // Démarrer les deux boucles (réception et envoi) de manière indépendante
     start_receive();
     start_send();
@@ -60,16 +62,13 @@ void ClientRoom::start_receive()
         boost::asio::buffer(_recv_buffer), *recv_endpoint,
         [this, recv_endpoint](std::error_code ec, std::size_t bytes_recvd) {
             if (!ec && bytes_recvd > 0) {
-                auto packets = _manager.parsePacket(_recv_buffer);
-                if (!packets) {
+                auto packet_unique = _manager.parsePacket(_recv_buffer);
+                if (!packet_unique) {
                     std::cout << "[CLIENT ROOM]: Invalid or incomplete packet." << std::endl;
-                } else if (packets->getType() == PacketType::GAME_STATE) {
-                    auto game_state_raw = dynamic_cast<GameStatePacket *>(packets.get());
-                    if (game_state_raw) {
-                        // Il est crucial de créer une copie car setData attend un pointeur dont il gère la vie
-                        auto game_state_copy = new GameStatePacket(*game_state_raw);
-                        _instance_game->setData({game_state_copy});
-                    }
+                } else {
+                    // Convertir unique_ptr en shared_ptr
+                    auto packet_shared = std::shared_ptr<IPacket>(packet_unique.release());
+                    process_packet(packet_shared);
                 }
             }
             // Quoi qu'il arrive (succès ou erreur), on se remet en écoute
@@ -79,6 +78,8 @@ void ClientRoom::start_receive()
 
 void ClientRoom::start_send()
 {
+    sendPing();
+
     auto packets = _instance_game->getData();
 
     // Envoyer tous les paquets en attente
@@ -119,4 +120,65 @@ void ClientRoom::run()
 
     // Déléguer à RTypeGame::run() qui contient la boucle principale.
     game->run();
+}
+
+void ClientRoom::sendPing()
+{
+    auto now = std::chrono::steady_clock::now();
+    auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+        now - _last_ping_time
+    ).count();
+    
+    // Envoyer un PING toutes les 2 secondes
+    if (elapsed >= 2000) {
+        auto ping = std::make_shared<PingPacket>();
+        ping->pingId = _next_ping_id++;
+        ping->timestamp = std::chrono::duration_cast<std::chrono::microseconds>(
+            now.time_since_epoch()
+        ).count();
+        
+        _pending_pings[ping->pingId] = now;
+        
+        auto data = _manager.buildPacket(*ping);
+        boost::system::error_code ec;
+        _socket.send_to(boost::asio::buffer(data), _server_endpoint, 0, ec);
+        if (ec) {
+            std::cerr << "[CLIENT ROOM] Ping send error: " << ec.message() << std::endl;
+        }
+        
+        _last_ping_time = now;
+        
+        std::cout << "[CLIENT] Sent PING #" << ping->pingId << std::endl;
+    }
+}
+
+void ClientRoom::process_packet(std::shared_ptr<IPacket> packet)
+{
+    if (packet->getType() == PacketType::PONG) {
+        auto pong = std::dynamic_pointer_cast<PongPacket>(packet);
+        
+        if (pong) {
+            auto it = _pending_pings.find(pong->pingId);
+            if (it != _pending_pings.end()) {
+                auto now = std::chrono::steady_clock::now();
+                auto rtt = std::chrono::duration_cast<std::chrono::microseconds>(
+                    now - it->second
+                ).count();
+                
+                _current_rtt = rtt / 1000.0f;  // Convertir en ms
+                
+                std::cout << "[CLIENT] PONG received #" << pong->pingId 
+                          << " - RTT: " << _current_rtt << " ms" << std::endl;
+                
+                _pending_pings.erase(it);
+            }
+        }
+    } else if (packet->getType() == PacketType::GAME_STATE) {
+        auto game_state_raw = dynamic_cast<GameStatePacket *>(packet.get());
+        if (game_state_raw) {
+            // Il est crucial de créer une copie car setData attend un pointeur dont il gère la vie
+            auto game_state_copy = new GameStatePacket(*game_state_raw);
+            _instance_game->setData({game_state_copy});
+        }
+    }
 }

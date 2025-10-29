@@ -17,7 +17,9 @@ option(BUILD_PLUGINS "Build the game engine plugins" ON)
 # Dépendances Conan
 # ============================================
 list(APPEND CMAKE_PREFIX_PATH ${CMAKE_BINARY_DIR})
+list(APPEND CMAKE_PREFIX_PATH ${CMAKE_BINARY_DIR}/build/Release/generators)
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_BINARY_DIR})
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_BINARY_DIR}/build/Release/generators)
 
 find_package(Boost REQUIRED COMPONENTS system thread)
 find_package(SFML REQUIRED COMPONENTS graphics window system)

@@ -10,6 +10,8 @@
 #include "RoomPackets.hpp"
 #include "../RType-Game/Packets/GameStatePacket.hpp"
 #include "../RType-Game/Packets/InputPacket.hpp"
+#include "../RType-Game/Packets/PingPacket.hpp"
+#include "../RType-Game/Packets/PongPacket.hpp"
 #include <cstring>
 
 std::vector<u_int8_t> xor_crypt(const std::vector<u_int8_t> &input, u_int8_t seed = 0xAA);
@@ -22,6 +24,8 @@ PacketsManager::PacketsManager()
     _factory.registerPacket<RoomPacket>();
     _factory.registerPacket<GameStatePacket>();
     _factory.registerPacket<InputPacket>();
+    _factory.registerPacket<PingPacket>();
+    _factory.registerPacket<PongPacket>();
 }
 
 PacketsManager::~PacketsManager()
