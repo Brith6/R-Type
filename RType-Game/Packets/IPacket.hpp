@@ -17,8 +17,9 @@
 enum class PacketType : uint8_t {
     // Connexion
     LOGIN = 0x01,
-    LOGOUT = 0x02,
-    ROOMCONNECTION,
+    LOGIN_RESPONSE = 0x02,
+    LOGOUT = 0x03,
+    ROOMCONNECTION = 0x04,
     
     // Gameplay
     INPUT = 0x10,           // Inputs du joueur (clavier)
@@ -30,6 +31,7 @@ enum class PacketType : uint8_t {
     // Méta
     PING = 0x20,
     PONG = 0x21,
+    ACK = 0x22,             // Acknowledgment pour reliable delivery
     
     // Erreurs
     ERROR_PACKET = 0xFF

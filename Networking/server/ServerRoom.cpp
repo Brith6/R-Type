@@ -132,8 +132,7 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
     }
     if (packet->getType() == PacketType::INPUT) {
         auto inputPkt = static_cast<InputPacket*>(packet.get());
-        (void)inputPkt->sequence; // TODO: sequence validation/ack
-
+        
         // Find or assign playerId by endpoint (server-authoritative mapping)
         std::optional<std::size_t> foundIdx;
         for (std::size_t i = 0; i < _clients.size(); ++i) {
@@ -154,6 +153,43 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
             }
         }
         uint8_t playerId = static_cast<uint8_t>(foundIdx.value());
+
+        // === SEQUENCE NUMBER VALIDATION ===
+        auto now = std::chrono::steady_clock::now();
+        auto& clientInfo = _clientsInfo[playerId];
+        clientInfo.endpoint = client_ep;
+        clientInfo.lastHeartbeat = now;
+
+        // Check for duplicates or out-of-order packets
+        if (inputPkt->sequence != 0) { // Skip validation for sequence 0 (first packet)
+            if (inputPkt->sequence <= clientInfo.lastSequenceNumber) {
+                if (inputPkt->sequence == clientInfo.lastSequenceNumber) {
+                    clientInfo.duplicateCount++;
+                    std::cout << "[SERVER] WARNING: Duplicate packet from player " 
+                              << static_cast<int>(playerId) << " seq=" << inputPkt->sequence 
+                              << " (total duplicates: " << clientInfo.duplicateCount << ")" << std::endl;
+                } else {
+                    clientInfo.outOfOrderCount++;
+                    std::cout << "[SERVER] WARNING: Out-of-order packet from player " 
+                              << static_cast<int>(playerId) << " seq=" << inputPkt->sequence 
+                              << " (expected > " << clientInfo.lastSequenceNumber << ")" 
+                              << " (total OoO: " << clientInfo.outOfOrderCount << ")" << std::endl;
+                }
+                // Discard duplicate/old packets
+                return;
+            }
+            
+            // Check for packet loss (gap in sequence numbers)
+            uint32_t gap = inputPkt->sequence - clientInfo.lastSequenceNumber;
+            if (gap > 1) {
+                std::cout << "[SERVER] INFO: Packet loss detected for player " 
+                          << static_cast<int>(playerId) << " - missed " << (gap - 1) 
+                          << " packets (last=" << clientInfo.lastSequenceNumber 
+                          << " current=" << inputPkt->sequence << ")" << std::endl;
+            }
+        }
+        
+        clientInfo.lastSequenceNumber = inputPkt->sequence;
 
         // Ensure player exists in GameServer (create-on-demand safeguard)
         if (_game && !_game->hasPlayer(playerId)) {
@@ -291,6 +327,7 @@ void ServerRoom::Tx()
 void ServerRoom::run()
 {
     auto lastUpdate = std::chrono::steady_clock::now();
+    auto lastTimeoutCheck = std::chrono::steady_clock::now();
 
     _running.store(true, std::memory_order_relaxed);
     while (_running.load(std::memory_order_relaxed)) {
@@ -301,6 +338,33 @@ void ServerRoom::run()
         // UPDATE GAME LOGIC (60 FPS) only when enough players are present
         if (_game && _started) {
             _game->update(dt);
+        }
+
+        // Check for client timeouts every 5 seconds
+        auto timeSinceTimeoutCheck = std::chrono::duration_cast<std::chrono::seconds>(now - lastTimeoutCheck).count();
+        if (timeSinceTimeoutCheck >= 5) {
+            lastTimeoutCheck = now;
+            
+            // Find timed-out clients (no heartbeat for 10 seconds)
+            std::vector<uint8_t> timedOutClients;
+            for (const auto& [playerId, info] : _clientsInfo) {
+                auto timeSinceHeartbeat = std::chrono::duration_cast<std::chrono::seconds>(
+                    now - info.lastHeartbeat).count();
+                
+                if (timeSinceHeartbeat > 10) {
+                    timedOutClients.push_back(playerId);
+                    std::cout << "[SERVER] Client timeout detected - player " 
+                              << static_cast<int>(playerId) << " (no heartbeat for " 
+                              << timeSinceHeartbeat << "s)" << std::endl;
+                }
+            }
+            
+            // Remove timed-out clients
+            for (uint8_t playerId : timedOutClients) {
+                _clientsInfo.erase(playerId);
+                RemoveSpecificClient(static_cast<std::size_t>(playerId));
+                std::cout << "[SERVER] Removed timed-out player " << static_cast<int>(playerId) << std::endl;
+            }
         }
 
         // Avoid 100% CPU

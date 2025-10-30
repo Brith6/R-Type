@@ -353,20 +353,50 @@ void RTypeGame::generateGameStatePacket() {
     
     // CLIENT: Créer un INPUT packet pour envoyer les inputs du joueur
     // (Le serveur créera les GAME_STATE et les enverra au client)
+    
+    // Récupérer les inputs du joueur
+    input::InputManager& inputMgr = input::InputManager::getInstance();
+    bool moveUp = inputMgr.isActionPressed("MoveUp");
+    bool moveDown = inputMgr.isActionPressed("MoveDown");
+    bool moveLeft = inputMgr.isActionPressed("MoveLeft");
+    bool moveRight = inputMgr.isActionPressed("MoveRight");
+    bool shoot = inputMgr.isActionPressed("Shoot");
+    
+    // === OPTIMIZATION: Only send INPUT packet if state changed ===
+    // Avoid flooding network with idle INPUT packets
+    bool inputChanged = (moveUp != _last_moveUp) || 
+                       (moveDown != _last_moveDown) || 
+                       (moveLeft != _last_moveLeft) || 
+                       (moveRight != _last_moveRight) || 
+                       (shoot != _last_shoot);
+    
+    if (!inputChanged) {
+        // No input change - don't send packet (performance optimization)
+        return;
+    }
+    
+    // Update tracking state
+    _last_moveUp = moveUp;
+    _last_moveDown = moveDown;
+    _last_moveLeft = moveLeft;
+    _last_moveRight = moveRight;
+    _last_shoot = shoot;
+    
     auto inputPkt = std::make_shared<InputPacket>();
     inputPkt->playerId = 0;  // TODO: Récupérer le vrai ID du joueur
     inputPkt->sequence = 0;  // TODO: Incrémenter le numéro de séquence
     
-    // Récupérer les inputs du joueur
-    input::InputManager& inputMgr = input::InputManager::getInstance();
-    inputPkt->moveUp = inputMgr.isActionPressed("MoveUp");
-    inputPkt->moveDown = inputMgr.isActionPressed("MoveDown");
-    inputPkt->moveLeft = inputMgr.isActionPressed("MoveLeft");
-    inputPkt->moveRight = inputMgr.isActionPressed("MoveRight");
-    inputPkt->shoot = inputMgr.isActionPressed("Shoot");
+    inputPkt->moveUp = moveUp;
+    inputPkt->moveDown = moveDown;
+    inputPkt->moveLeft = moveLeft;
+    inputPkt->moveRight = moveRight;
+    inputPkt->shoot = shoot;
     
     std::lock_guard<std::mutex> lock(_outgoingMutex);
     _outgoingPackets.push(inputPkt);
+    
+    std::cout << "[CLIENT] Sent INPUT packet (up=" << moveUp << " down=" << moveDown 
+              << " left=" << moveLeft << " right=" << moveRight << " shoot=" << shoot << ")" << std::endl;
 }
 
 std::vector<IPacket*> RTypeGame::getData() {

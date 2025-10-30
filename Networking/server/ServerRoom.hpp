@@ -70,6 +70,17 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         std::vector<uint8_t> _save_buffer;
         boost::asio::strand<boost::asio::io_context::executor_type> _strand;
         std::vector<std::optional<boost::asio::ip::udp::endpoint>> _clients;
+        
+        // Client tracking info for sequence validation and timeout
+        struct ClientInfo {
+            boost::asio::ip::udp::endpoint endpoint;
+            uint32_t lastSequenceNumber{0};
+            std::chrono::steady_clock::time_point lastHeartbeat;
+            uint32_t duplicateCount{0};
+            uint32_t outOfOrderCount{0};
+        };
+        std::unordered_map<uint8_t, ClientInfo> _clientsInfo;
+        
         struct clientPackets {
             boost::asio::ip::udp::endpoint endpoint;
             std::vector<std::vector<uint8_t>> entitiesData;

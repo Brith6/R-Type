@@ -6,6 +6,8 @@
 */
 
 #include "Room.hpp"
+#include <atomic>
+#include <condition_variable>
 
 Room::Room(InitRoom data)
 {
@@ -73,8 +75,7 @@ void start_tx_loop(std::shared_ptr<ServerRoom> server, boost::asio::io_context &
                 return;
             }
             server->Tx();
-            // 60 FPS: réarmer à ~16ms (et non 16 microsecondes)
-            timer->expires_after(std::chrono::milliseconds(16));
+            timer->expires_after(std::chrono::microseconds(16));
             start_tx_loop(server, io);
         }
     );
@@ -88,18 +89,41 @@ void Room::run()
     boost::asio::io_context io;
     auto server = std::make_shared<ServerRoom>(this->getIdx(), io, this->getPort(), _worker_theads);
     
+    // Create a barrier to synchronize async operations startup
+    std::condition_variable cv;
+    std::mutex sync_mutex;
+    bool async_ops_ready = false;
+    
     std::thread io_thread(
-        [this, &io] ()
+        [this, &io, server, &cv, &sync_mutex, &async_ops_ready] ()
         {
             std::cout << " ----> [ROOM][" << this->getIdx() << "]: Game in progress." << std::endl;
+            
+            // Launch async operations INSIDE the io_context thread
+            _port = server->getPort();
+            server->Rx();
+            start_tx_loop(server, io);
+            
+            // Signal that async operations are launched
+            {
+                std::lock_guard<std::mutex> lock(sync_mutex);
+                async_ops_ready = true;
+            }
+            cv.notify_one();
+            
+            // Now run the io_context (blocks here until io.stop() is called)
             io.run();
             std::cout << " ----> [ROOM][" << this->getIdx() << "]: io_context stopped." << std::endl;
-            return;
         }
     );
-    _port = server->getPort();
-    server->Rx();
-    start_tx_loop(server, io);
+    
+    // Wait for async operations to be launched
+    {
+        std::unique_lock<std::mutex> lock(sync_mutex);
+        cv.wait(lock, [&async_ops_ready] { return async_ops_ready; });
+    }
+    std::cout << " ----> [ROOM][" << this->getIdx() << "]: Async operations started." << std::endl;
+    
     _s.set_SIGINIT_action();
     DataRoom d = {.idx = _idx, .port = this->getPort()};
     std::ofstream file(_file_process, std::ios::binary);

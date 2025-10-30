@@ -64,4 +64,64 @@ public:
     }
 };
 
+class LoginResponsePacket : public IPacket {
+public:
+    uint8_t playerID;
+    bool success;
+    std::string message; // "Welcome!" or "Login failed"
+
+    LoginResponsePacket() : playerID(0), success(false) {}
+    LoginResponsePacket(uint8_t id, bool s, const std::string &msg) 
+        : playerID(id), success(s), message(msg) {}
+
+    PacketType getType() const override {
+        return PacketType::LOGIN_RESPONSE;
+    }
+
+    std::vector<uint8_t> serialize() const override {
+        std::vector<uint8_t> data;
+        
+        // playerID (1 byte)
+        data.push_back(playerID);
+
+        // success flag (1 byte)
+        data.push_back(success ? 1 : 0);
+
+        // message length (2 bytes) + message
+        uint16_t msgLen = message.size();
+        
+        // Push message length as two bytes
+        data.push_back(static_cast<uint8_t>(msgLen & 0xFF));
+        data.push_back(static_cast<uint8_t>((msgLen >> 8) & 0xFF));
+        
+        // Push message bytes
+        for (unsigned char c : message) {
+            data.push_back(c);
+        }
+
+        return data;
+    }
+
+    void deserialize(const std::vector<uint8_t>& data) override {
+        if (data.size() < 4) return; // Minimum: 1 + 1 + 2 bytes
+
+        size_t offset = 0;
+
+        // playerID
+        playerID = data[offset++];
+
+        // success flag
+        success = (data[offset++] != 0);
+
+        // message
+        uint16_t msgLen;
+        std::memcpy(&msgLen, data.data() + offset, sizeof(msgLen));
+        offset += sizeof(msgLen);
+
+        if (offset + msgLen <= data.size()) {
+            message.assign(reinterpret_cast<const char*>(data.data() + offset), msgLen);
+        }
+    }
+};
+
 #endif /* !PACKETS_HPP_ */

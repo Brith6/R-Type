@@ -37,6 +37,13 @@ private:
     std::mutex _incomingMutex;
     std::mutex _outgoingMutex;
     
+    // Optimization: track last input state to avoid sending duplicate idle INPUT packets
+    bool _last_moveUp{false};
+    bool _last_moveDown{false};
+    bool _last_moveLeft{false};
+    bool _last_moveRight{false};
+    bool _last_shoot{false};
+    
     bool _isRunning;
     bool _shouldStop;
     
