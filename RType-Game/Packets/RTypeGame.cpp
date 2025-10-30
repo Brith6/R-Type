@@ -34,8 +34,7 @@ typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*
 
 RTypeGame::RTypeGame(graphics::IGraphicsBackend* backend)
     : _backend(backend), _isRunning(false), _shouldStop(false), 
-      _backendHandle(nullptr), _renderHandle(nullptr),
-      _sequence_number(0), _player_id(0) {
+      _backendHandle(nullptr), _renderHandle(nullptr) {
 }
 
 RTypeGame::~RTypeGame() {
@@ -278,11 +277,9 @@ void RTypeGame::generateGameStatePacket() {
     // CLIENT: Créer un INPUT packet pour envoyer les inputs du joueur
     // (Le serveur créera les GAME_STATE et les enverra au client)
     auto inputPkt = std::make_shared<InputPacket>();
-    inputPkt->playerId = _player_id;
-    inputPkt->sequence = ++_sequence_number;  // Incrément AVANT envoi
-    std::cout << "[CLIENT] Sending INPUT packet #" << inputPkt->sequence
-            << " for player " << (int)_player_id << std::endl;
-
+    inputPkt->playerId = 0;  // TODO: Récupérer le vrai ID du joueur
+    inputPkt->sequence = 0;  // TODO: Incrémenter le numéro de séquence
+    
     // Récupérer les inputs du joueur
     input::InputManager& inputMgr = input::InputManager::getInstance();
     inputPkt->moveUp = inputMgr.isActionPressed("MoveUp");

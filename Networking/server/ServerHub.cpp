@@ -6,20 +6,20 @@
 */
 
 #include <iostream>
-#include <fstream>
-#include <unistd.h>
 #include "ServerHub.hpp"
 #include "../LoginPackets.hpp"
 #include "../RoomPackets.hpp"
-#include "Room.hpp"
 
 
 ServerHub::ServerHub(boost::asio::io_context &io, short port) :
     _io(io),
     _acceptor(io, boost::asio::ip::tcp::endpoint(boost::asio::ip::tcp::v4(), port))
 {
-    _idx = 0;
+    _idx =  0;
     boost::asio::ip::tcp::endpoint local_endpoint = _acceptor.local_endpoint();
+    // boost::asio::ip::tcp::socket socket(_io);
+    // _acceptor.accept(socket);
+    // std::cout << "[SERVER HUB]: Creation (Port = " << local_endpoint.port() << ") connection with \"" << _acceptor.remote_endpoint() <<  "\"." << std::endl;
     std::cout << "[SERVER HUB]: Creation (Port = " << local_endpoint.port() << ")." << std::endl;
     return;
 }
@@ -116,35 +116,48 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
                     auto login = dynamic_cast<LoginPacket *>(packets.get());
                     std::cout << "[SERVER HUB]: login -> User: " << login->username << " Password: " << login->password << " Game: " << login->game << "."<< std::endl;
                     _list_client.push_back({.name = login->username, .password = login->password, .game = login->game});
-                    
-                    // Créer une nouvelle room pour ce client
-                    InitRoom data = {.worker_threads = 4, .file_process = ".Room[" + std::to_string(_idx++) + "].proc", .port = 0, .game = login->game};
-                    _r.AddRoom(data);
-                    
-                    // Attendre que le fichier .proc soit créé
-                    DataRoom d;
-                    int attempts = 0;
-                    while (attempts < 50) {
-                        std::ifstream file(data.file_process, std::ios::binary);
-                        if (file.is_open()) {
-                            file.read(reinterpret_cast<char *>(&d), sizeof(d));
-                            std::cout << "[SERVER HUB]: Created room on port " << d.port << std::endl;
-                            file.close();
+
+                    // Try to reuse an existing non-full room for this game
+                    std::optional<RoomSlot*> chosen;
+                    for (auto &room : _rooms) {
+                        if (room.game == login->game && room.assigned < MAX_ROOM_PLAYERS) {
+                            chosen = &room;
                             break;
                         }
-                        file.close();
-                        usleep(100000);  // 100ms
-                        attempts++;
                     }
-                    
-                    if (attempts >= 50) {
-                        std::cerr << "[SERVER HUB]: ERROR: Could not create room (timeout)" << std::endl;
-                        return;
+
+                    unsigned short targetPort = 0;
+                    if (chosen.has_value()) {
+                        // Reuse existing room
+                        RoomSlot* slotPtr = chosen.value();
+                        slotPtr->assigned += 1;
+                        targetPort = slotPtr->port;
+                        std::cout << "[SERVER HUB]: Reusing room idx=" << slotPtr->roomIdx
+                                  << " on port=" << targetPort << " (" << slotPtr->assigned
+                                  << "/" << MAX_ROOM_PLAYERS << ")" << std::endl;
+                    } else {
+                        // Create a new room
+                        InitRoom data = {.worker_threads = 4, .file_process = ".Room[" + std::to_string(_idx++) + std::string("].proc"),  .port = 0, .game = login->game};
+                        _r.AddRoom(data);
+                        DataRoom d;
+                        std::ifstream file(data.file_process, std::ios::binary);
+
+                        std::cout << "=== [SERVER ROOM]: Track parent. ===" << std::endl;
+                        if (file.is_open()) {
+                            file.read(reinterpret_cast<char *>(&d), sizeof(d));
+                            std::cout << "[SERVER ROOM][" << d.idx << "] : port = " << d.port << std::endl;
+                            file.close();
+                        }
+                        targetPort = d.port;
+                        // Track occupancy locally
+                        RoomSlot slot{.roomIdx = _r.getLastRoom()->getIdx(), .port = targetPort, .assigned = 1, .game = login->game};
+                        _rooms.push_back(slot);
+                        std::cout << "[SERVER HUB]: Created room idx=" << slot.roomIdx << " on port=" << slot.port << std::endl;
                     }
-                    
-                    RoomPacket *room_packet = new RoomPacket(d.port);
-                    std::vector<uint8_t> packetData = _p.buildPacket(*room_packet);
-                    this->handleWrite(socket, packetData, bytes_transferred);
+
+                    RoomPacket *rp = new RoomPacket(targetPort);
+                    std::vector<uint8_t> packetData  = _p.buildPacket(*rp);
+                    this->handleWrite(socket, packetData , bytes_transferred);
                 }
             } else if (errc == boost::asio::error::eof) {
                 std::cout << "[SERVER HUB]: Client disconnected properly." << std::endl;

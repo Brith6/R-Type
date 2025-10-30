@@ -198,6 +198,4 @@ clean:
 fclean: clean
 	@echo "🗑️  Removing all binaries and plugins..."
 	rm -f $(GAME_BIN) $(SERVER_BIN) $(CLIENT_BIN)
-	rm -rf LibEngine
-
 re: fclean all

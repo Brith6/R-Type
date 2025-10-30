@@ -73,7 +73,8 @@ void start_tx_loop(std::shared_ptr<ServerRoom> server, boost::asio::io_context &
                 return;
             }
             server->Tx();
-            timer->expires_after(std::chrono::microseconds(16));
+            // 60 FPS: réarmer à ~16ms (et non 16 microsecondes)
+            timer->expires_after(std::chrono::milliseconds(16));
             start_tx_loop(server, io);
         }
     );

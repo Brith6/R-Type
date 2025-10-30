@@ -46,6 +46,13 @@ class ServerHub {
         virtual void Rx();
         virtual void Tx();
     private:
+        struct RoomSlot {
+            std::size_t roomIdx;      // RoomManager index
+            unsigned short port;      // UDP port of the room
+            std::size_t assigned;     // Number of clients assigned via hub
+            std::string game;         // Game name for segregation
+        };
+        static constexpr std::size_t MAX_ROOM_PLAYERS = 4;
         boost::asio::io_context &_io;
         boost::asio::ip::tcp::acceptor _acceptor;
         short _port;
@@ -60,6 +67,7 @@ class ServerHub {
         };
         std::vector<client> _list_client;
         std::size_t _idx;
+    std::vector<RoomSlot> _rooms; // Track existing rooms and occupancy
         // boost::asio::ip::tcp::socket _extern_socket;
 };
 

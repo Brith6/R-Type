@@ -11,11 +11,11 @@
 #include <boost/thread/thread_pool.hpp>
 #include <boost/lockfree/queue.hpp>
 #include <mutex>
+#include <thread>
+#include <atomic>
 #include <memory>
 #include <vector>
 #include <queue>
-#include <map>
-#include <chrono>
 #include <zlib.h>
 #include <lz4frame.h>
 #include <unordered_map>
@@ -30,29 +30,11 @@
 #include "../../RType-Game/Packets/IPacket.hpp"
 #include "../../RType-Game/Packets/GameStatePacket.hpp"
 #include "../../RType-Game/Packets/InputPacket.hpp"
-#include "../../RType-Game/Packets/PingPacket.hpp"
-#include "../../RType-Game/Packets/PongPacket.hpp"
-#include "../../RType-Game/Packets/RTypeGame.hpp"
+#include "../../RType-Game/GameServer.hpp"
 
 std::vector<uint8_t> xor_crypt(const std::vector<uint8_t> &input, uint8_t seed = 0xAA);
 std::vector<uint8_t> compress_lz4(const std::vector<uint8_t> &input);
 std::vector<uint8_t> decompress_lz4(const std::vector<uint8_t> &input);
-
-struct ClientInfo {
-    boost::asio::ip::udp::endpoint endpoint;
-    uint8_t playerId;
-    uint32_t lastSequence;
-    std::chrono::steady_clock::time_point lastActivity;
-    float rtt;  // Round-Trip Time en ms
-    
-    ClientInfo(const boost::asio::ip::udp::endpoint& ep, uint8_t id)
-        : endpoint(ep)
-        , playerId(id)
-        , lastSequence(0)
-        , lastActivity(std::chrono::steady_clock::now())
-        , rtt(0.0f)
-    {}
-};
 
 class Spawn {
     public:
@@ -75,12 +57,10 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         void process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep);
         void Rx();
         void Tx();
-        
-        // Nouvelles méthodes pour gérer les clients
-        uint8_t addClient(const boost::asio::ip::udp::endpoint& endpoint);
-        void removeClient(uint8_t playerId);
-        void updateClientActivity(uint8_t playerId);
-        void cleanupInactiveClients();
+        // Game loop controls
+        void run();
+        void startLoop();
+        void stopLoop();
     protected:
     private:
         boost::asio::io_context &_io;
@@ -89,19 +69,25 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
         std::vector<uint8_t> _buffer;
         std::vector<uint8_t> _save_buffer;
         boost::asio::strand<boost::asio::io_context::executor_type> _strand;
-        
-        // Gestion des clients
-        std::map<uint8_t, ClientInfo> _clients;  // playerId -> ClientInfo
-        uint8_t _next_player_id;
-        std::mutex _clients_mutex;
-        
+        std::vector<std::optional<boost::asio::ip::udp::endpoint>> _clients;
+        struct clientPackets {
+            boost::asio::ip::udp::endpoint endpoint;
+            std::vector<std::vector<uint8_t>> entitiesData;
+        };
+        std::vector<clientPackets> _client_packets;
+        boost::asio::ip::udp::endpoint _remote_endpoint;
         PacketsManager _manager;
-        unsigned short _port;
-        graphics::IGraphicsBackend* _backend;
-        std::unique_ptr<InstanceGame> _instance_game;
-        std::map<uint8_t, uint32_t> _last_sequence;
-        
-        uint32_t _frame_count;
+    unsigned short _port;
+        std::atomic<bool> _running{false};
+        std::thread _gameLoopThread;
+        std::unique_ptr<GameServer> _game;
+        // Frame counter for GameState snapshots
+        uint32_t _frame{0};
+    // Start conditions
+    bool _started{false};
+    std::size_t _minPlayers{2};
+    // Room identity (do not reuse Spawn::_idx for this!)
+    std::size_t _roomIndex{0};
 };
 
 #endif /* !SERVERROOM_HPP_ */

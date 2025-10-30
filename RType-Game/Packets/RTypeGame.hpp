@@ -46,9 +46,6 @@ private:
     void processIncomingPackets();
     void generateGameStatePacket();
 
-    uint32_t _sequence_number;
-    uint8_t _player_id;
-
 public:
     // Le constructeur est simple : il prend un backend, qui peut être nullptr.
     RTypeGame(graphics::IGraphicsBackend* backend);
@@ -65,10 +62,6 @@ public:
     // Packet management
     std::vector<IPacket*> getData() override;
     void setData(std::vector<IPacket*> listData) override;
-
-    // NOUVELLE méthode
-    void setPlayerId(uint8_t id) { _player_id = id; }
-    uint8_t getPlayerId() const { return _player_id; }
 };
 
 #endif /* !RTYPEGAME_HPP_ */

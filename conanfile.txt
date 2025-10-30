@@ -13,7 +13,7 @@ boost/*:shared=False
 sfml/*:shared=False
 sfml/*:graphics=True
 sfml/*:window=True
-sfml/*:audio=True
+sfml/*:audio=False
 sfml/*:network=False
 
 [layout]
