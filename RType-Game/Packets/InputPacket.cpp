@@ -29,6 +29,15 @@ std::vector<uint8_t> InputPacket::serialize() const {
 }
 
 void InputPacket::deserialize(const std::vector<uint8_t> &data) {
+    // Validate input size (expecting at least 9 bytes: 4 + 1 + 4)
+    if (data.size() < 9) {
+        // Defensive: avoid reading out-of-bounds and leave packet in a safe default state
+        playerId = 0;
+        moveUp = moveDown = moveLeft = moveRight = shoot = false;
+        sequence = 0;
+        return;
+    }
+
     // Player ID
     std::memcpy(&playerId, data.data(), sizeof(playerId));
 

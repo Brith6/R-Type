@@ -18,6 +18,7 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
     _next_ping_id = 1;
     _current_rtt = 0.0f;
     _last_ping_time = std::chrono::steady_clock::now();
+    _last_pong_time = std::chrono::steady_clock::now();
     // Load SFML backend
     void* backendHandle = dlopen("./LibEngine/Backends/sfml_backend.so", RTLD_NOW | RTLD_GLOBAL);
     if (!backendHandle) {
@@ -37,6 +38,15 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
     if (!_backend) {
         dlclose(backendHandle);
         throw std::runtime_error("Failed to create graphics backend");
+    }
+
+    // Diagnostic: print local socket endpoint so we can see the ephemeral port used
+    try {
+        boost::asio::ip::udp::endpoint local_ep = _socket.local_endpoint();
+        std::cout << "[CLIENT ROOM] Local socket endpoint: " << local_ep << std::endl;
+        std::cout << "[CLIENT ROOM] Server endpoint: " << _server_endpoint << std::endl;
+    } catch (const std::exception &e) {
+        std::cerr << "[CLIENT ROOM] Failed to get local endpoint: " << e.what() << std::endl;
     }
 
     // Create and start the game
@@ -62,9 +72,11 @@ void ClientRoom::start_receive()
         boost::asio::buffer(_recv_buffer), *recv_endpoint,
         [this, recv_endpoint](std::error_code ec, std::size_t bytes_recvd) {
             if (!ec && bytes_recvd > 0) {
-                auto packet_unique = _manager.parsePacket(_recv_buffer);
+                // Only pass the actually received bytes to the parser to avoid trailing padding
+                std::vector<uint8_t> data(_recv_buffer.begin(), _recv_buffer.begin() + bytes_recvd);
+                auto packet_unique = _manager.parsePacket(data);
                 if (!packet_unique) {
-                    std::cout << "[CLIENT ROOM]: Invalid or incomplete packet." << std::endl;
+                    std::cout << "[CLIENT ROOM]: Invalid or incomplete packet. raw_size=" << data.size() << std::endl;
                 } else {
                     // Convertir unique_ptr en shared_ptr
                     auto packet_shared = std::shared_ptr<IPacket>(packet_unique.release());
@@ -97,6 +109,24 @@ void ClientRoom::start_send()
         }
     }
     packets.clear();
+
+    // Check connectivity: if we haven't received a PONG for a while, consider disconnected
+    const auto now = std::chrono::steady_clock::now();
+    const auto ms_since_pong = std::chrono::duration_cast<std::chrono::milliseconds>(now - _last_pong_time).count();
+    const int DISCONNECT_TIMEOUT_MS = 6000; // 6 seconds (3 ping intervals)
+    if (ms_since_pong > DISCONNECT_TIMEOUT_MS) {
+        std::cerr << "[CLIENT ROOM] No PONG received for " << ms_since_pong << " ms. Assuming server disconnected." << std::endl;
+        // Disable network mode so game stops applying server state
+        if (_instance_game) {
+            RTypeGame* game = dynamic_cast<RTypeGame*>(_instance_game.get());
+            if (game) {
+                game->enableNetworkMode(false);
+                // Stop the game loop to prevent continued local simulation
+                game->stop();
+            }
+        }
+        return; // Do not reschedule sends
+    }
 
     // Programmer le prochain envoi dans 16 millisecondes (~60 FPS)
     _send_timer.expires_at(std::chrono::steady_clock::now() + std::chrono::milliseconds(16));
@@ -171,13 +201,26 @@ void ClientRoom::process_packet(std::shared_ptr<IPacket> packet)
                           << " - RTT: " << _current_rtt << " ms" << std::endl;
                 
                 _pending_pings.erase(it);
+                    // Mark last pong time for connectivity monitoring
+                    _last_pong_time = std::chrono::steady_clock::now();
             }
         }
     } else if (packet->getType() == PacketType::GAME_STATE) {
-        auto game_state_raw = dynamic_cast<GameStatePacket *>(packet.get());
-        if (game_state_raw) {
-            // Il est crucial de créer une copie car setData attend un pointeur dont il gère la vie
-            auto game_state_copy = new GameStatePacket(*game_state_raw);
+        // Prefer apply immediately to the game when possible (network mode)
+        RTypeGame* game = nullptr;
+        if (_instance_game) {
+            game = dynamic_cast<RTypeGame*>(_instance_game.get());
+        }
+
+        // Try shared_ptr cast first
+        auto gameStatePtr = std::dynamic_pointer_cast<GameStatePacket>(packet);
+        if (game && gameStatePtr) {
+            // Enable network mode and apply state directly
+            game->enableNetworkMode(true);
+            game->applyGameState(*gameStatePtr);
+        } else if (gameStatePtr) {
+            // Fallback: push into instance via setData (keeps ownership semantics)
+            auto game_state_copy = new GameStatePacket(*gameStatePtr);
             _instance_game->setData({game_state_copy});
         }
     }

@@ -16,12 +16,21 @@
 #include <queue>
 #include <mutex>
 #include <memory>
+#include "GameStatePacket.hpp"
+#include <unordered_map>
 
 class RTypeGame : public InstanceGame {
 private:
     registry _registry;
     graphics::IGraphicsBackend* _backend;
     GameStateManager _stateManager;
+    
+    // Client-side copy of server state (network-driven)
+    registry _client_registry;
+    bool _network_mode;
+    uint32_t _last_received_frame;
+    // Mapping serveur entityId -> client registry entity
+    std::unordered_map<uint32_t, registry::entity_t> _entity_map;
     
     std::queue<std::shared_ptr<IPacket>> _incomingPackets;
     std::queue<std::shared_ptr<IPacket>> _outgoingPackets;
@@ -62,6 +71,13 @@ public:
     // Packet management
     std::vector<IPacket*> getData() override;
     void setData(std::vector<IPacket*> listData) override;
+
+    // Network mode helpers
+    // Apply a GameState received from the server to the client registry
+    void applyGameState(const GameStatePacket& gameState);
+public:
+    void enableNetworkMode(bool enable) { _network_mode = enable; }
+    registry& getClientRegistry() { return _client_registry; }
 };
 
 #endif /* !RTYPEGAME_HPP_ */

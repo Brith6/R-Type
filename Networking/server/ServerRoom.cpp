@@ -7,6 +7,8 @@
 
 #include "ServerRoom.hpp"
 #include <chrono>
+#include "../RType-Game/Packets/PongPacket.hpp"
+#include "../RType-Game/Packets/PingPacket.hpp"
 
 ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port, std::size_t worker_threads) :
     Spawn(),
@@ -101,11 +103,31 @@ unsigned short ServerRoom::getPort() const
 
 void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp::endpoint client_ep)
 {
-    std::cout << "[SERVER ROOM]: Read Packet." << std::endl;
+    //std::cout << "[SERVER ROOM]: Read Packet." << std::endl;
+
+    // Diagnostic: print incoming endpoint and current client table
+    try {
+        std::cout << "[SERVER ROOM] Incoming packet from " << client_ep << " (raw_size=" << data.size() << ")" << std::endl;
+        std::cout << "[SERVER ROOM] Known clients:";
+        for (std::size_t i = 0; i < _clients.size(); ++i) {
+            if (_clients[i].has_value())
+                std::cout << " [" << i << "]=" << _clients[i].value();
+            else
+                std::cout << " [" << i << "]=<empty>";
+        }
+        std::cout << std::endl;
+    } catch (...) {
+        // never crash because of diagnostic logging
+    }
 
     auto packet = _manager.parsePacket(data);
     if (!packet) {
-        std::cerr << "[SERVER ROOM]: Invalid or incomplete packet." << std::endl;
+        // Include raw payload size and first byte to help diagnose malformed packets
+        std::cerr << "[SERVER ROOM]: Invalid or incomplete packet. raw_size=" << data.size();
+        if (!data.empty()) {
+            std::cerr << " first=0x" << std::hex << static_cast<int>(data[0]) << std::dec;
+        }
+        std::cerr << std::endl;
         return;
     }
     if (packet->getType() == PacketType::INPUT) {
@@ -150,6 +172,36 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
             flags |= (inputPkt->shoot ? 0x10 : 0);
             _game->processPlayerInput(playerId, flags);
         }
+        return;
+    }
+
+    // Reply to ping packets so clients know the server is alive
+    if (packet->getType() == PacketType::PING) {
+        try {
+            auto pingPkt = static_cast<PingPacket*>(packet.get());
+            PongPacket pong;
+            pong.pingId = pingPkt->pingId;
+            pong.clientTimestamp = pingPkt->timestamp;
+            pong.serverTimestamp = std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()).count();
+
+            auto buf = _manager.buildPacket(pong);
+            auto buf_ptr = std::make_shared<std::vector<uint8_t>>(std::move(buf));
+            std::cout << "[SERVER ROOM] Sending PONG to " << client_ep << " (size=" << buf_ptr->size() << ")" << std::endl;
+            _socket.async_send_to(
+                boost::asio::buffer(*buf_ptr), client_ep,
+                [buf_ptr, client_ep](const boost::system::error_code &err, std::size_t bytes_sent) {
+                    if (err) {
+                        std::cerr << "[SERVER ROOM] Failed to send PONG to " << client_ep << " : " << err.message() << std::endl;
+                    } else {
+                        std::cout << "[SERVER ROOM] PONG sent to " << client_ep << " (" << bytes_sent << " bytes)" << std::endl;
+                    }
+                }
+            );
+        } catch (...) {
+            // don't let diagnostics crash the server
+        }
+        return;
     }
     return;
 }

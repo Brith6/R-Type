@@ -57,6 +57,7 @@ private:
 
     uint32_t _next_ping_id;
     std::chrono::steady_clock::time_point _last_ping_time;
+    std::chrono::steady_clock::time_point _last_pong_time;
     std::map<uint32_t, std::chrono::steady_clock::time_point> _pending_pings;
     float _current_rtt;  // En millisecondes
 };

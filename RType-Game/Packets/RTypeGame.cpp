@@ -16,6 +16,7 @@
 #include <iostream>
 #include <chrono>
 #include <dlfcn.h>
+#include <unordered_set>
 #include "../../GameEngine/Graphic/Components/hpp/Transform.hpp"
 #include "../../GameEngine/Graphic/Components/hpp/Drawable.hpp"
 #include "../../GameEngine/Graphic/Components/hpp/Text.hpp"
@@ -33,8 +34,9 @@ typedef void (*DestroyBackendFunc)(graphics::IGraphicsBackend*);
 typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*);
 
 RTypeGame::RTypeGame(graphics::IGraphicsBackend* backend)
-    : _backend(backend), _isRunning(false), _shouldStop(false), 
-      _backendHandle(nullptr), _renderHandle(nullptr) {
+        : _backend(backend), _isRunning(false), _shouldStop(false), 
+            _backendHandle(nullptr), _renderHandle(nullptr),
+            _network_mode(false), _last_received_frame(0) {
 }
 
 RTypeGame::~RTypeGame() {
@@ -266,6 +268,81 @@ void RTypeGame::processIncomingPackets() {
     while (!_incomingPackets.empty()) {
         auto packet = _incomingPackets.front();
         _incomingPackets.pop();
+        if (!packet) continue;
+
+        switch (packet->getType()) {
+            case PacketType::GAME_STATE: {
+                auto gameState = std::dynamic_pointer_cast<GameStatePacket>(packet);
+                if (gameState) {
+                    // Appliquer l'état reçu si on est en mode réseau
+                    if (_network_mode) {
+                        applyGameState(*gameState);
+                    }
+                }
+                break;
+            }
+            default:
+                // autres paquets gérés ailleurs (login/input) — on les stocke si besoin
+                break;
+        }
+    }
+}
+
+void RTypeGame::applyGameState(const GameStatePacket& gameState) {
+    // Mise à jour simple du registry client à partir d'un GameStatePacket
+    // Contrat minimal : mettre à jour position/rotation et health des entités
+    // Ignorer les paquets plus anciens que le dernier traité
+    if (gameState.frame <= _last_received_frame) {
+        std::cout << "[CLIENT] Ignoring old GameState frame " << gameState.frame
+                  << " (last=" << _last_received_frame << ")" << std::endl;
+        return;
+    }
+    _last_received_frame = gameState.frame;
+
+    // Track des entités présentes dans l'état serveur
+    std::unordered_set<uint32_t> presentIds;
+    presentIds.reserve(gameState.entities.size());
+
+    for (const auto& snap : gameState.entities) {
+        presentIds.insert(snap.entityId);
+
+        registry::entity_t localEntity;
+        auto it = _entity_map.find(snap.entityId);
+        if (it == _entity_map.end()) {
+            // créer une entité locale pour cette entité serveur
+            localEntity = _client_registry.spawn_entity();
+            _entity_map[snap.entityId] = localEntity;
+            std::cout << "[CLIENT] Created local entity " << localEntity << " for server id " << snap.entityId << std::endl;
+        } else {
+            localEntity = it->second;
+        }
+
+        // Assurer que les components sont enregistrés (devrait l'être via initializeEngine)
+        try {
+            _client_registry.register_components<component::transform>();
+            _client_registry.register_components<HealthComponent>();
+        } catch (...) {
+            // ignore si déjà enregistrés ou si tout n'est pas disponible
+        }
+
+        // Mettre à jour les composants
+        _client_registry.emplace_component<component::transform>(localEntity,
+            component::transform(snap.x, snap.y, snap.rotation, 1.0f, 1.0f));
+
+        _client_registry.emplace_component<HealthComponent>(localEntity, HealthComponent{snap.health});
+        std::cout << "[CLIENT] Updated entity " << localEntity << " (srvId=" << snap.entityId << ") pos=(" << snap.x << "," << snap.y << ") hp=" << snap.health << std::endl;
+    }
+
+    // Supprimer les entités locales qui ne sont plus présentes côté serveur
+    for (auto it = _entity_map.begin(); it != _entity_map.end();) {
+        if (presentIds.find(it->first) == presentIds.end()) {
+            // kill entity and erase mapping
+            _client_registry.kill_entity(it->second);
+            std::cout << "[CLIENT] Removed local entity " << it->second << " for missing server id " << it->first << std::endl;
+            it = _entity_map.erase(it);
+        } else {
+            ++it;
+        }
     }
 }
 

@@ -1,5 +1,6 @@
 #include "GameServer.hpp"
 #include <iostream>
+#include <cmath>
 
 GameServer::GameServer()
     : _game_over(false)
@@ -110,6 +111,16 @@ void GameServer::processPlayerInput(uint8_t playerId, uint8_t inputFlags) {
         }
     }
     
+    // Defensive: sanitize velocity values to avoid corrupted floats
+    if (!std::isfinite(vel->vx)) vel->vx = 0.0f;
+    if (!std::isfinite(vel->vy)) vel->vy = 0.0f;
+
+    // Clamp velocities to reasonable bounds (protects from corrupted inputs)
+    if (vel->vx > SPEED) vel->vx = SPEED;
+    if (vel->vx < -SPEED) vel->vx = -SPEED;
+    if (vel->vy > SPEED) vel->vy = SPEED;
+    if (vel->vy < -SPEED) vel->vy = -SPEED;
+
     // Debug (can be removed)
     if (inputFlags != 0) {
         std::cout << "[GAME_SERVER] Player " << (int)playerId 
