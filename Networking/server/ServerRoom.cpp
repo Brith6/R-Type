@@ -7,8 +7,8 @@
 
 #include "ServerRoom.hpp"
 #include <chrono>
-#include "../RType-Game/Packets/PongPacket.hpp"
-#include "../RType-Game/Packets/PingPacket.hpp"
+#include "../../RType-Game/Packets/PongPacket.hpp"
+#include "../../RType-Game/Packets/PingPacket.hpp"
 
 ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port, std::size_t worker_threads) :
     Spawn(),
