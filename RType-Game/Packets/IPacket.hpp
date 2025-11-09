@@ -34,7 +34,10 @@ enum class PacketType : uint8_t {
     ACK = 0x22,             // Acknowledgment pour reliable delivery
     
     // Erreurs
-    ERROR_PACKET = 0xFF
+    ERROR_PACKET = 0xFF,
+
+    // Lobby
+    LOBBY = 0x30
 };
 
 /**
