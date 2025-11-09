@@ -11,10 +11,14 @@ ZLIB_FLAGS = -lz
 # ============================================
 
 # Packet implementations
-PACKET_SRC = RType-Game/Packets/LoginPacket.cpp \
-             RType-Game/Packets/InputPacket.cpp \
+PACKET_SRC = RType-Game/Packets/InputPacket.cpp \
              RType-Game/Packets/GameStatePacket.cpp \
-             RType-Game/Packets/RTypeGame.cpp
+             RType-Game/Packets/RTypeGame.cpp \
+             RType-Game/Packets/LobbyPacket.cpp \
+             RType-Game/Packets/AckPacket.cpp \
+             RType-Game/Packets/SpawnPacket.cpp \
+             RType-Game/Packets/DestroyPacket.cpp \
+             RType-Game/GameServer.cpp
 
 # Game states (needed by RTypeGame)
 GAME_STATE_SRC = RType-Game/States/GameStateManager.cpp \
