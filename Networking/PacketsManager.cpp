@@ -15,6 +15,7 @@
 #include "../RType-Game/Packets/AckPacket.hpp"
 #include "../RType-Game/Packets/SpawnPacket.hpp"
 #include "../RType-Game/Packets/DestroyPacket.hpp"
+#include "../RType-Game/Packets/LobbyPacket.hpp"
 #include <cstring>
 #include <iostream>
 #include <sstream>
@@ -36,6 +37,7 @@ PacketsManager::PacketsManager()
     _factory.registerPacket<AckPacket>();
     _factory.registerPacket<SpawnPacket>();
     _factory.registerPacket<DestroyPacket>();
+    _factory.registerPacket<LobbyPacket>();
     
     _start_time = std::chrono::steady_clock::now();
 }
@@ -85,6 +87,27 @@ void PacketsManager::printStats() const
     std::cout << "║   Bandwidth:      " << std::setw(14) << std::fixed << std::setprecision(2) << bandwidth_down << " KB/s ║" << std::endl;
     std::cout << "║   Avg size:       " << std::setw(14) << std::fixed << std::setprecision(1) << avg_packet_size_recv << " B ║" << std::endl;
     std::cout << "╚════════════════════════════════════╝" << std::endl;
+}
+
+PacketsManager::NetworkMetrics PacketsManager::getMetrics() const
+{
+    NetworkMetrics metrics;
+    auto now = std::chrono::steady_clock::now();
+    auto uptime = std::chrono::duration_cast<std::chrono::milliseconds>(now - _start_time).count() / 1000.0f;
+    
+    if (uptime < 0.001f) uptime = 0.001f; // Avoid division by zero
+    
+    metrics.total_bytes_sent = _total_bytes_sent;
+    metrics.total_bytes_received = _total_bytes_received;
+    metrics.packets_sent = _packets_sent;
+    metrics.packets_received = _packets_received;
+    metrics.bandwidth_up_kbps = _total_bytes_sent / 1024.0f / uptime;
+    metrics.bandwidth_down_kbps = _total_bytes_received / 1024.0f / uptime;
+    metrics.uptime_seconds = uptime;
+    metrics.avg_packet_size_sent = _packets_sent > 0 ? _total_bytes_sent / (float)_packets_sent : 0;
+    metrics.avg_packet_size_recv = _packets_received > 0 ? _total_bytes_received / (float)_packets_received : 0;
+    
+    return metrics;
 }
 
 std::vector<uint8_t> PacketsManager::buildPacket(const IPacket &packet)
