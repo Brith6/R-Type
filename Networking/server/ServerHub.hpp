@@ -32,6 +32,9 @@
 #include <unordered_map>
 #include "RoomManager.hpp"
 
+// Forward declarations
+class LobbyPacket;
+
 class ServerHub {
     public:
         ServerHub(boost::asio::io_context &io, short port);
@@ -46,6 +49,8 @@ class ServerHub {
         virtual void Rx();
         virtual void Tx();
     private:
+        void handleLobbyPacket(std::shared_ptr<boost::asio::ip::tcp::socket> socket,
+                          LobbyPacket* packet);
         struct RoomSlot {
             std::size_t roomIdx;      // RoomManager index
             unsigned short port;      // UDP port of the room

@@ -9,7 +9,7 @@
 #include "ServerHub.hpp"
 #include "../LoginPackets.hpp"
 #include "../RoomPackets.hpp"
-
+#include "../../RType-Game/Packets/LobbyPacket.hpp"
 
 ServerHub::ServerHub(boost::asio::io_context &io, short port) :
     _io(io),
@@ -89,7 +89,19 @@ void ServerHub::handleWrite(std::shared_ptr<boost::asio::ip::tcp::socket> socket
         [this, socket, response_buffer](const boost::system::error_code &errc, std::size_t) {
             if (!errc) {
                 std::cout << "[SERVER HUB]: Message sended." << std::endl;
-                handleAccept(socket);
+                // Continue reading on the same socket
+                socket->async_read_some(
+                    boost::asio::buffer(_buffer),
+                    [this, socket](const boost::system::error_code &errc2, std::size_t) {
+                        if (!errc2) {
+                            this->handleRead(socket);
+                        } else if (errc2 == boost::asio::error::eof) {
+                            std::cerr << "[SERVER HUB]: Client disconnected." << std::endl;
+                        } else {
+                            std::cerr << "[SERVER HUB]: Error: " << errc2.message() << std::endl;
+                        }
+                    }
+                );
             } else {
                 std::cerr << "[SERVER HUB]: Error: " << errc.message() << std::endl;
             }
@@ -158,6 +170,11 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
                     RoomPacket *rp = new RoomPacket(targetPort);
                     std::vector<uint8_t> packetData  = _p.buildPacket(*rp);
                     this->handleWrite(socket, packetData , bytes_transferred);
+                } else if (packets && packets->getType() == PacketType::LOBBY) {
+                    auto* lobbyPacket = dynamic_cast<LobbyPacket*>(packets.get());
+                    if (lobbyPacket) {
+                        handleLobbyPacket(socket, lobbyPacket);
+                    }
                 }
             } else if (errc == boost::asio::error::eof) {
                 std::cout << "[SERVER HUB]: Client disconnected properly." << std::endl;
@@ -170,6 +187,87 @@ void ServerHub::handleRead(std::shared_ptr<boost::asio::ip::tcp::socket> socket)
     );
 }
 
+void ServerHub::handleLobbyPacket(std::shared_ptr<boost::asio::ip::tcp::socket> socket,
+                                  LobbyPacket* packet) {
+    std::vector<uint8_t> responseData;
+    
+    switch (packet->action) {
+        case LobbyAction::LIST_ROOMS: {
+            std::cout << "[ServerHub] Client requests room list" << std::endl;
+            
+            // Build room list from _rooms (RoomSlot) which has the correct ports
+            std::vector<RoomInfo> rooms;
+            for (const auto& slot : _rooms) {
+                RoomInfo info;
+                info.roomId = slot.roomIdx + 1000;  // Same ID mapping as RoomManager
+                info.roomName = "Room " + std::to_string(info.roomId);
+                info.port = slot.port;  // Correct port from RoomSlot
+                info.currentPlayers = slot.assigned;  // Number of assigned players
+                info.maxPlayers = MAX_ROOM_PLAYERS;
+                info.inGame = true;  // Assume rooms are in game by default
+                rooms.push_back(info);
+            }
+            
+            auto response = LobbyPacket::createRoomListResponse(rooms);
+            responseData = _p.buildPacket(response);
+            break;
+        }
+        
+        case LobbyAction::CREATE_ROOM: {
+            std::cout << "[ServerHub] Creating room: " << packet->roomName << std::endl;
+            
+            uint32_t roomId = _r.generateRoomId();
+            uint16_t roomPort = 4242 + roomId;
+            
+            InitRoom initData;
+            initData.idx = roomId;
+            initData.worker_threads = 4;
+            initData.file_process = "./r-type_server";
+            initData.port = roomPort;
+            initData.game = "rtype";
+            
+            _r.AddRoom(initData);
+            
+            auto response = LobbyPacket::createRoomCreatedResponse(roomId, roomPort);
+            responseData = _p.buildPacket(response);
+            break;
+        }
+        
+        case LobbyAction::JOIN_ROOM: {
+            std::cout << "[ServerHub] Client joins room: " << packet->roomId << std::endl;
+            
+            // Find room in _rooms (RoomSlots) which has correct port
+            RoomSlot* foundSlot = nullptr;
+            for (auto& slot : _rooms) {
+                if (slot.roomIdx + 1000 == packet->roomId) {
+                    foundSlot = &slot;
+                    break;
+                }
+            }
+            
+            if (!foundSlot) {
+                auto error = LobbyPacket::createErrorResponse("Room not found!");
+                responseData = _p.buildPacket(error);
+                break;
+            }
+            
+            auto response = LobbyPacket::createRoomJoinedResponse(
+                packet->roomId, foundSlot->port
+            );
+            responseData = _p.buildPacket(response);
+            break;
+        }
+        
+        default:
+            std::cerr << "[ServerHub] Unknown lobby action" << std::endl;
+            return; // Don't send anything for unknown actions
+    }
+    
+    // Send response and continue reading
+    if (!responseData.empty()) {
+        handleWrite(socket, responseData, 0);
+    }
+}
 
 void ServerHub::Rx()
 {
