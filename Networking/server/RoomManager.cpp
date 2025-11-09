@@ -6,6 +6,7 @@
 */
 
 #include "RoomManager.hpp"
+#include "../../RType-Game/Packets/LobbyPacket.hpp"
 
 RoomMangager::RoomMangager()
 {
@@ -73,4 +74,39 @@ std::size_t RoomMangager::size() const
 const std::unique_ptr<Room> &RoomMangager::getLastRoom() const
 {
     return _rooms[_lastIdx];
+}
+
+std::vector<RoomInfo> RoomMangager::getRoomList() const {
+    std::vector<RoomInfo> rooms;
+    
+    for (size_t i = 0; i < _rooms.size(); i++) {
+        const auto& room = _rooms[i];
+        if (!room) continue;
+        
+        RoomInfo info;
+        info.roomId = i + 1000;
+        info.roomName = "Room " + std::to_string(info.roomId);
+        info.port = room->getPort();
+        info.currentPlayers = 0;  // TODO: Track this
+        info.maxPlayers = 4;
+        info.inGame = false;  // TODO: Track this
+        
+        rooms.push_back(info);
+    }
+    
+    return rooms;
+}
+
+Room* RoomMangager::findRoomById(uint32_t roomId) {
+    size_t index = roomId - 1000;
+    
+    if (index >= _rooms.size() || !_rooms[index]) {
+        return nullptr;
+    }
+    
+    return _rooms[index].get();
+}
+
+uint32_t RoomMangager::generateRoomId() {
+    return _next_room_id++;
 }

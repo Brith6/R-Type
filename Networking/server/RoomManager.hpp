@@ -16,6 +16,7 @@
 #include <optional>
 #include "../Signal.hpp"
 #include "Room.hpp"
+#include "../../RType-Game/Packets/LobbyPacket.hpp"
 
 class RoomMangager {
     public:
@@ -27,11 +28,15 @@ class RoomMangager {
         void RemoveSpecificRoom(std::size_t idx);
         std::size_t size() const;
         const std::unique_ptr<Room> &getLastRoom() const;
+        std::vector<RoomInfo> getRoomList() const;
+        Room* findRoomById(uint32_t roomId);
+        uint32_t generateRoomId();
     private:
         std::size_t _idx;
         std::size_t _lastIdx;
         std::vector<std::size_t> _free_idx;
         std::vector<std::unique_ptr<Room>> _rooms;
+        uint32_t _next_room_id = 1000;
 
 };
 
