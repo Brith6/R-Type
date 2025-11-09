@@ -5,7 +5,9 @@
 ** Packets
 */
 
-#ifndef PACKETS_HPP_
+#ifndef LOGINPACKETS_HPP_
+#define LOGINPACKETS_HPP_
+
 #include <vector>
 #include <cstdint>
 #include <cstring>
@@ -124,4 +126,4 @@ public:
     }
 };
 
-#endif /* !PACKETS_HPP_ */
+#endif /* !LOGINPACKETS_HPP_ */
