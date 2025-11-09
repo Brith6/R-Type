@@ -28,23 +28,20 @@ public:
     }
 
     std::vector<uint8_t> serialize() const override {
-        std::vector<uint8_t> data(sizeof(PacketType) + sizeof(port));
+        std::vector<uint8_t> data(sizeof(port));
 
-        // 1. Écrire le type du packet
-        data[0] = static_cast<uint8_t>(getType());
-
-        // 2. Écrire le port (2 octets)
-        std::memcpy(data.data() + sizeof(PacketType), &port, sizeof(port));
+        // Write the port (2 bytes)
+        std::memcpy(data.data(), &port, sizeof(port));
 
         return data;
     }
 
     void deserialize(const std::vector<uint8_t>& data) override {
-        if (data.size() < sizeof(PacketType) + sizeof(port))
+        if (data.size() < sizeof(port))
             throw std::runtime_error("Invalid RoomPacket size");
 
-        // On récupère le port
-        std::memcpy(&port, data.data() + sizeof(PacketType), sizeof(port));
+        // Récupère le port directement
+        std::memcpy(&port, data.data(), sizeof(port));
     }
 };
 #endif /* !ROOMPACKETS_HPP_ */
