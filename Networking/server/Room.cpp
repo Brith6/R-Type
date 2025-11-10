@@ -89,6 +89,10 @@ void Room::run()
     boost::asio::io_context io;
     auto server = std::make_shared<ServerRoom>(this->getIdx(), io, this->getPort(), _worker_theads);
     
+    // Get the actual port assigned to the UDP socket BEFORE starting threads
+    _port = server->getPort();
+    std::cout << " ----> [ROOM][" << this->getIdx() << "]: UDP socket bound to port " << _port << std::endl;
+    
     // Create a barrier to synchronize async operations startup
     std::condition_variable cv;
     std::mutex sync_mutex;
@@ -100,9 +104,10 @@ void Room::run()
             std::cout << " ----> [ROOM][" << this->getIdx() << "]: Game in progress." << std::endl;
             
             // Launch async operations INSIDE the io_context thread
-            _port = server->getPort();
-            server->Rx();
-            start_tx_loop(server, io);
+            server->start();  // Start receiving packets (calls Rx() which uses shared_from_this())
+            
+            // NOTE: Tx() is now called directly in ServerRoom::run() loop, so we don't need start_tx_loop anymore
+            // start_tx_loop(server, io);  // REMOVED: duplicate Tx() calls cause empty packets when game is paused
             
             // Signal that async operations are launched
             {

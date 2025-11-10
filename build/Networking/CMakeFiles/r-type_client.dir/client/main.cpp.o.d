@@ -1,8 +1,8 @@
 Networking/CMakeFiles/r-type_client.dir/client/main.cpp.o: \
  /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main.cpp \
  /usr/include/stdc-predef.h \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/../../Include/R-Type.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/../../Include/R-Type.hpp \
  /usr/include/c++/15.2.1/iostream \
  /usr/include/c++/15.2.1/bits/requires_hosted.h \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \
@@ -279,42 +279,42 @@ Networking/CMakeFiles/r-type_client.dir/client/main.cpp.o: \
  /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include/SFML/Graphics/VertexBuffer.hpp \
  /usr/include/dlfcn.h /usr/include/bits/dlfcn.h \
  /usr/include/bits/dl_find_object.h \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/../../Include/../GameEngine/Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/SparseArray.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/SparseArrayImpl.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Registry/SystemLoader.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Components/hpp/Transform.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Components/hpp/Drawable.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Components/hpp/Text.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Components/hpp/Drawable.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Components/hpp/Camera.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/back_lib/../Components/hpp/Drawable.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Systems/InputEnums.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Systems/InputManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Systems/InputEnums.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Graphic/Systems/../back_lib/IInputBackend.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/Movement.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/Physics.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/Collider.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/../../Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/../../Registry/View.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../GameEngine/Physics/Components/../../Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/Components/Player.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/Components/Enemy.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/Components/Projectile.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/Components/Tag.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/GameStateManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/../../Include/../GameEngine/Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/SparseArray.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/SparseArrayImpl.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Registry/SystemLoader.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Components/hpp/Transform.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Components/hpp/Drawable.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Components/hpp/Text.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Components/hpp/Drawable.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Components/hpp/Camera.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/back_lib/../Components/hpp/Drawable.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Systems/InputEnums.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Systems/InputManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Systems/InputEnums.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Graphic/Systems/../back_lib/IInputBackend.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/Movement.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/Physics.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/Collider.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/../../Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/../../Registry/View.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../GameEngine/Physics/Components/../../Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Components/Player.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Components/Enemy.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Components/Projectile.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Components/Tag.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/GameStateManager.hpp \
  /usr/include/c++/15.2.1/stack /usr/include/c++/15.2.1/deque \
  /usr/include/c++/15.2.1/bits/stl_deque.h \
  /usr/include/c++/15.2.1/bits/deque.tcc \
  /usr/include/c++/15.2.1/bits/stl_stack.h \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/MenuState.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/GameStateManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../GameEngine/Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../GameEngine/Graphic/Systems/InputManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/PlayingState.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/MenuState.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/GameStateManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../GameEngine/Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../GameEngine/Graphic/Systems/InputManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/PlayingState.hpp \
  /usr/include/c++/15.2.1/random /usr/include/c++/15.2.1/cmath \
  /usr/include/math.h /usr/include/bits/math-vector.h \
  /usr/include/bits/libm-simd-decl-stubs.h \
@@ -340,10 +340,10 @@ Networking/CMakeFiles/r-type_client.dir/client/main.cpp.o: \
  /usr/include/c++/15.2.1/bits/random.tcc /usr/include/c++/15.2.1/numeric \
  /usr/include/c++/15.2.1/bits/stl_numeric.h \
  /usr/include/c++/15.2.1/pstl/glue_numeric_defs.h \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/LobbyState.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../Packets/LobbyPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../Packets/IPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../Networking/client/ClientHub.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/LobbyState.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../Packets/LobbyPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../Packets/IPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../Networking/client/ClientHub.hpp \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio.hpp \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio/any_completion_executor.hpp \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio/detail/config.hpp \
@@ -1153,28 +1153,27 @@ Networking/CMakeFiles/r-type_client.dir/client/main.cpp.o: \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio/writable_pipe.hpp \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio/write_at.hpp \
  /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include/boost/asio/impl/write_at.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../Networking/client/../PacketsManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../Networking/client/../PacketsFactory.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../Networking/client/../../RType-Game/Packets/IPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../RType-Game/States/../../Networking/client/../LoginPackets.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/ClientRoom.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/InstanceGame.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/IPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/IPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/GameStatePacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/InputPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/PingPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/PongPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/StartGamePacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/ReadyPacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/RTypeGame.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/InstanceGame.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/../States/GameStateManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/../../GameEngine/Registry/Registry.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../Networking/client/../PacketsManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../Networking/client/../PacketsFactory.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../Networking/client/../../RType-Game/Packets/IPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/States/../../Networking/client/../LoginPackets.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/InstanceGame.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/IPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/IPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/GameStatePacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/InputPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/PingPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/PongPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/StartGamePacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/ReadyPacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/RTypeGame.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/InstanceGame.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/../States/GameStateManager.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/../../GameEngine/Registry/Registry.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
  /usr/include/c++/15.2.1/queue /usr/include/c++/15.2.1/bits/stl_queue.h \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../RType-Game/Packets/GameStatePacket.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../PacketsManager.hpp \
- /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/../Networking/client/../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../../RType-Game/Packets/GameStatePacket.hpp \
+ /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/../PacketsManager.hpp \
  /usr/include/c++/15.2.1/thread \
  /usr/include/c++/15.2.1/bits/this_thread_sleep.h

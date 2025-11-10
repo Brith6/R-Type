@@ -50,6 +50,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
     public:
         ServerRoom(std::size_t idx, boost::asio::io_context &io, short port, std::size_t worker_threads);
         ~ServerRoom();
+        void start();  // Call this after construction to begin receiving packets
         void AddClient(boost::asio::ip::udp::endpoint ep_client);
         void RemoveSpecificClient(std::size_t idx);
         void RemoveAllClient();

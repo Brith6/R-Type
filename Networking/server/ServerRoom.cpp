@@ -31,6 +31,7 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     // *** RESERVE SPACE FOR MAX 4 CLIENTS ***
     _clients.resize(4);  // Initialize with 4 empty slots (std::nullopt)
     
+    // Note: Rx() will be called from start() method after shared_ptr is created
     // Start game/server loop thread
     startLoop();
     return;
@@ -41,6 +42,13 @@ ServerRoom::~ServerRoom()
     std::cout << " -> [SERVER ROOM]["<< _roomIndex << "]: Destruction." << std::endl;
     stopLoop();
     return;
+}
+
+void ServerRoom::start()
+{
+    // Now that the ServerRoom is managed by a shared_ptr, we can safely call Rx()
+    // which uses shared_from_this()
+    Rx();
 }
 
 void ServerRoom::AddClient(boost::asio::ip::udp::endpoint ep_client)
@@ -419,8 +427,10 @@ void ServerRoom::Rx()
 void ServerRoom::Tx()
 {
     // Build and send GameStatePacket to all connected clients
-    if (!_game)
+    if (!_game) {
+        std::cerr << "[SERVER_TX] WARNING: _game is nullptr, cannot send game state!" << std::endl;
         return;
+    }
 
     GameStatePacket state;
     state.frame = _frame++;
@@ -518,6 +528,9 @@ void ServerRoom::run()
         if (_game && _started) {
             _game->update(dt);
             
+            // BROADCAST GAME STATE to all clients
+            Tx();
+            
             // CHECK GAME OVER - Si un joueur meurt, arrêter la partie et renvoyer au lobby
             if (_game->isGameOver()) {
                 std::cout << "[SERVER_ROOM] ========================================" << std::endl;
@@ -537,6 +550,10 @@ void ServerRoom::run()
                 
                 std::cout << "[SERVER_ROOM] Game stopped. Clients must reconnect to play again." << std::endl;
             }
+        } else if (!_started && _game) {
+            std::cout << "[SERVER_ROOM] WARNING: Game exists but not started (_started=false)" << std::endl;
+        } else if (_started && !_game) {
+            std::cout << "[SERVER_ROOM] WARNING: Game should be started but _game is nullptr!" << std::endl;
         }
 
         // Check for client timeouts every 5 seconds
