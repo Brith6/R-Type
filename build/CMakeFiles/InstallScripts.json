@@ -1,0 +1,12 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/cmake_install.cmake",
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine/cmake_install.cmake",
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game/cmake_install.cmake",
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking/cmake_install.cmake",
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client/cmake_install.cmake",
+		"/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

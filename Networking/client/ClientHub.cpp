@@ -21,20 +21,19 @@ ClientHub::~ClientHub() {
     disconnect();
 }
 
-bool ClientHub::connect(const std::string& host, short port) {
+bool ClientHub::connect(const std::string& host, unsigned short port) {
     try {
         // Create endpoint directly from IP and port
-        // Use static_cast to ensure unsigned short is properly converted
         boost::asio::ip::tcp::endpoint endpoint(
             boost::asio::ip::address::from_string(host), 
-            static_cast<unsigned short>(port)
+            port
         );
         
         _socket.connect(endpoint);
         _connected = true;
         
         std::cout << "[ClientHub] Connected to " << host << ":" 
-                  << static_cast<unsigned short>(port) << std::endl;
+                  << port << std::endl;
         
         // Start async read loop
         startAsyncRead();

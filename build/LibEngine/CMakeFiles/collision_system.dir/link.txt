@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -m64 -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/collision_system.dir/link.d -shared  -o /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/LibEngine/Systems/collision_system.so CMakeFiles/collision_system.dir/__/GameEngine/Physics/Systems/ColliderPhysic.cpp.o  ../GameEngine/libgame_engine.a -ldl

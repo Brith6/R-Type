@@ -1,0 +1,288 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-5259517a381a165ee74f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						1,
+						11
+					]
+				},
+				{
+					"build" : "GameEngine",
+					"jsonFile" : "directory-GameEngine-Release-e277199a14d25bdb90db.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "GameEngine",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"build" : "RType-Game",
+					"jsonFile" : "directory-RType-Game-Release-9b7ac43266d2a4125c7b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "RType-Game",
+					"targetIndexes" : 
+					[
+						14
+					]
+				},
+				{
+					"build" : "Networking",
+					"jsonFile" : "directory-Networking-Release-2f2cac7412baedfdf16d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "Networking",
+					"targetIndexes" : 
+					[
+						4,
+						5,
+						8,
+						9,
+						10
+					]
+				},
+				{
+					"build" : "Client",
+					"jsonFile" : "directory-Client-Release-cd3d856976031c6948b9.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "Client",
+					"targetIndexes" : 
+					[
+						13,
+						15
+					]
+				},
+				{
+					"build" : "LibEngine",
+					"jsonFile" : "directory-LibEngine-Release-912c60da6e7af1f556f5.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "LibEngine",
+					"targetIndexes" : 
+					[
+						0,
+						3,
+						6,
+						7,
+						12,
+						16
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					],
+					"name" : "RType",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 5,
+					"id" : "collision_system::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-collision_system-Release-05ee3ac2f07d5b0303cf.json",
+					"name" : "collision_system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "fclean::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-fclean-Release-c628a3184b962b38c064.json",
+					"name" : "fclean",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "game_engine::@3f1430db303f85cff844",
+					"jsonFile" : "target-game_engine-Release-04d3efc50c2d2a00ce03.json",
+					"name" : "game_engine",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "input_system::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-input_system-Release-8033a6e426b180bc44af.json",
+					"name" : "input_system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "lobby_client_test::@20af8fe841ac235eb447",
+					"jsonFile" : "target-lobby_client_test-Release-e3d2f267f42cdb8b7666.json",
+					"name" : "lobby_client_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "metrics_demo::@20af8fe841ac235eb447",
+					"jsonFile" : "target-metrics_demo-Release-a96cc2bbcaf66cdc2b4f.json",
+					"name" : "metrics_demo",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "physics_system::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-physics_system-Release-ee8fbd2f4b2dd02eaa2b.json",
+					"name" : "physics_system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "plugins::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-plugins-Release-ea2b0556ec56352bbcbf.json",
+					"name" : "plugins",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "r-type_client::@20af8fe841ac235eb447",
+					"jsonFile" : "target-r-type_client-Release-35fbe0135a20613f80d7.json",
+					"name" : "r-type_client",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "r-type_graphical_client::@20af8fe841ac235eb447",
+					"jsonFile" : "target-r-type_graphical_client-Release-a5992e64bebca9434c63.json",
+					"name" : "r-type_graphical_client",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "r-type_server::@20af8fe841ac235eb447",
+					"jsonFile" : "target-r-type_server-Release-3ab1c8e90ce42a16b6b2.json",
+					"name" : "r-type_server",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "re::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-re-Release-d9042833e9d4a69c1d2c.json",
+					"name" : "re",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "render_system::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-render_system-Release-0cfc62e4355ee2edb427.json",
+					"name" : "render_system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "rtype_game::@39d0ae6511a0d9878f7b",
+					"jsonFile" : "target-rtype_game-Release-d7ac0bfd9dfc75619e6a.json",
+					"name" : "rtype_game",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "rtype_game_lib::@579fdbf10f15c462bb86",
+					"jsonFile" : "target-rtype_game_lib-Release-13404f4479fb196846f4.json",
+					"name" : "rtype_game_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "rtype_networked_game::@39d0ae6511a0d9878f7b",
+					"jsonFile" : "target-rtype_networked_game-Release-08e14b28dc8e881822b4.json",
+					"name" : "rtype_networked_game",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "sfml_backend::@4e77810f450c2e0e37a6",
+					"jsonFile" : "target-sfml_backend-Release-ada8241904e05768c8d8.json",
+					"name" : "sfml_backend",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/build/Release",
+		"source" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}

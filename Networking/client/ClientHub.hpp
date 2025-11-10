@@ -18,7 +18,7 @@ public:
     ~ClientHub();
     
     // Connexion
-    bool connect(const std::string& host, short port = 4242);
+    bool connect(const std::string& host, unsigned short port = 4242);
     void disconnect();
     bool isConnected() const;
     bool isAuthenticated() const { return _authenticated; }

@@ -1,0 +1,1 @@
+. "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/build/Release/generators/conanrunenv-release-x86_64.sh"

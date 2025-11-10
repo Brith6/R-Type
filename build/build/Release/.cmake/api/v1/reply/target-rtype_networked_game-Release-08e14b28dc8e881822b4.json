@@ -1,0 +1,1468 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/rtype_networked_game"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"target_link_libraries",
+			"set_property",
+			"include",
+			"find_package",
+			"find_dependency",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"Client/CMakeLists.txt",
+			"build/build/Release/generators/Boost-Target-release.cmake",
+			"build/build/Release/generators/BoostTargets.cmake",
+			"build/build/Release/generators/BoostConfig.cmake",
+			"CMakeLists.txt",
+			"build/build/Release/generators/lz4-Target-release.cmake",
+			"build/build/Release/generators/lz4Targets.cmake",
+			"build/build/Release/generators/lz4-config.cmake",
+			"build/build/Release/generators/SFML-Target-release.cmake",
+			"build/build/Release/generators/SFMLTargets.cmake",
+			"build/build/Release/generators/SFMLConfig.cmake",
+			"build/build/Release/generators/freetype-Target-release.cmake",
+			"build/build/Release/generators/freetypeTargets.cmake",
+			"build/build/Release/generators/freetype-config.cmake",
+			"/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake",
+			"build/build/Release/generators/PNG-Target-release.cmake",
+			"build/build/Release/generators/PNGTargets.cmake",
+			"build/build/Release/generators/PNGConfig.cmake",
+			"build/build/Release/generators/ZLIB-Target-release.cmake",
+			"build/build/Release/generators/ZLIBTargets.cmake",
+			"build/build/Release/generators/ZLIBConfig.cmake",
+			"build/build/Release/generators/BZip2-Target-release.cmake",
+			"build/build/Release/generators/BZip2Targets.cmake",
+			"build/build/Release/generators/BZip2Config.cmake",
+			"build/build/Release/generators/brotli-Target-release.cmake",
+			"build/build/Release/generators/brotliTargets.cmake",
+			"build/build/Release/generators/brotli-config.cmake",
+			"GameEngine/CMakeLists.txt",
+			"build/build/Release/generators/opengl_system-Target-release.cmake",
+			"build/build/Release/generators/opengl_systemTargets.cmake",
+			"build/build/Release/generators/opengl_system-config.cmake",
+			"build/build/Release/generators/xorg-Target-release.cmake",
+			"build/build/Release/generators/xorgTargets.cmake",
+			"build/build/Release/generators/xorg-config.cmake",
+			"build/build/Release/generators/libudev-Target-release.cmake",
+			"build/build/Release/generators/libudevTargets.cmake",
+			"build/build/Release/generators/libudev-config.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 59,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 69,
+				"parent" : 0
+			},
+			{
+				"file" : 4
+			},
+			{
+				"command" : 4,
+				"file" : 4,
+				"line" : 24,
+				"parent" : 3
+			},
+			{
+				"file" : 3,
+				"parent" : 4
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 16,
+				"parent" : 5
+			},
+			{
+				"file" : 2,
+				"parent" : 6
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 24,
+				"parent" : 7
+			},
+			{
+				"file" : 1,
+				"parent" : 8
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 553,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 2713,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 1993,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 2653,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 2533,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 2473,
+				"parent" : 9
+			},
+			{
+				"command" : 4,
+				"file" : 4,
+				"line" : 26,
+				"parent" : 3
+			},
+			{
+				"file" : 7,
+				"parent" : 16
+			},
+			{
+				"command" : 3,
+				"file" : 7,
+				"line" : 16,
+				"parent" : 17
+			},
+			{
+				"file" : 6,
+				"parent" : 18
+			},
+			{
+				"command" : 3,
+				"file" : 6,
+				"line" : 28,
+				"parent" : 19
+			},
+			{
+				"file" : 5,
+				"parent" : 20
+			},
+			{
+				"command" : 2,
+				"file" : 5,
+				"line" : 38,
+				"parent" : 21
+			},
+			{
+				"command" : 4,
+				"file" : 4,
+				"line" : 25,
+				"parent" : 3
+			},
+			{
+				"file" : 10,
+				"parent" : 23
+			},
+			{
+				"command" : 3,
+				"file" : 10,
+				"line" : 16,
+				"parent" : 24
+			},
+			{
+				"file" : 9,
+				"parent" : 25
+			},
+			{
+				"command" : 3,
+				"file" : 9,
+				"line" : 24,
+				"parent" : 26
+			},
+			{
+				"file" : 8,
+				"parent" : 27
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 73,
+				"parent" : 28
+			},
+			{
+				"command" : 5,
+				"file" : 10,
+				"line" : 24,
+				"parent" : 24
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 30
+			},
+			{
+				"file" : 13,
+				"parent" : 31
+			},
+			{
+				"command" : 3,
+				"file" : 13,
+				"line" : 16,
+				"parent" : 32
+			},
+			{
+				"file" : 12,
+				"parent" : 33
+			},
+			{
+				"command" : 3,
+				"file" : 12,
+				"line" : 28,
+				"parent" : 34
+			},
+			{
+				"file" : 11,
+				"parent" : 35
+			},
+			{
+				"command" : 2,
+				"file" : 11,
+				"line" : 38,
+				"parent" : 36
+			},
+			{
+				"command" : 5,
+				"file" : 13,
+				"line" : 24,
+				"parent" : 32
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 38
+			},
+			{
+				"file" : 17,
+				"parent" : 39
+			},
+			{
+				"command" : 3,
+				"file" : 17,
+				"line" : 16,
+				"parent" : 40
+			},
+			{
+				"file" : 16,
+				"parent" : 41
+			},
+			{
+				"command" : 3,
+				"file" : 16,
+				"line" : 24,
+				"parent" : 42
+			},
+			{
+				"file" : 15,
+				"parent" : 43
+			},
+			{
+				"command" : 2,
+				"file" : 15,
+				"line" : 38,
+				"parent" : 44
+			},
+			{
+				"command" : 5,
+				"file" : 3,
+				"line" : 24,
+				"parent" : 5
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 46
+			},
+			{
+				"file" : 20,
+				"parent" : 47
+			},
+			{
+				"command" : 3,
+				"file" : 20,
+				"line" : 16,
+				"parent" : 48
+			},
+			{
+				"file" : 19,
+				"parent" : 49
+			},
+			{
+				"command" : 3,
+				"file" : 19,
+				"line" : 24,
+				"parent" : 50
+			},
+			{
+				"file" : 18,
+				"parent" : 51
+			},
+			{
+				"command" : 2,
+				"file" : 18,
+				"line" : 38,
+				"parent" : 52
+			},
+			{
+				"command" : 5,
+				"file" : 3,
+				"line" : 24,
+				"parent" : 5
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 54
+			},
+			{
+				"file" : 23,
+				"parent" : 55
+			},
+			{
+				"command" : 3,
+				"file" : 23,
+				"line" : 16,
+				"parent" : 56
+			},
+			{
+				"file" : 22,
+				"parent" : 57
+			},
+			{
+				"command" : 3,
+				"file" : 22,
+				"line" : 24,
+				"parent" : 58
+			},
+			{
+				"file" : 21,
+				"parent" : 59
+			},
+			{
+				"command" : 2,
+				"file" : 21,
+				"line" : 38,
+				"parent" : 60
+			},
+			{
+				"command" : 5,
+				"file" : 13,
+				"line" : 24,
+				"parent" : 32
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 62
+			},
+			{
+				"file" : 26,
+				"parent" : 63
+			},
+			{
+				"command" : 3,
+				"file" : 26,
+				"line" : 16,
+				"parent" : 64
+			},
+			{
+				"file" : 25,
+				"parent" : 65
+			},
+			{
+				"command" : 3,
+				"file" : 25,
+				"line" : 24,
+				"parent" : 66
+			},
+			{
+				"file" : 24,
+				"parent" : 67
+			},
+			{
+				"command" : 2,
+				"file" : 24,
+				"line" : 73,
+				"parent" : 68
+			},
+			{
+				"command" : 2,
+				"file" : 11,
+				"line" : 15,
+				"parent" : 36
+			},
+			{
+				"command" : 2,
+				"file" : 24,
+				"line" : 133,
+				"parent" : 68
+			},
+			{
+				"command" : 2,
+				"file" : 24,
+				"line" : 193,
+				"parent" : 68
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 133,
+				"parent" : 28
+			},
+			{
+				"file" : 27
+			},
+			{
+				"command" : 1,
+				"file" : 27,
+				"line" : 31,
+				"parent" : 74
+			},
+			{
+				"command" : 5,
+				"file" : 10,
+				"line" : 24,
+				"parent" : 24
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 76
+			},
+			{
+				"file" : 30,
+				"parent" : 77
+			},
+			{
+				"command" : 3,
+				"file" : 30,
+				"line" : 16,
+				"parent" : 78
+			},
+			{
+				"file" : 29,
+				"parent" : 79
+			},
+			{
+				"command" : 3,
+				"file" : 29,
+				"line" : 24,
+				"parent" : 80
+			},
+			{
+				"file" : 28,
+				"parent" : 81
+			},
+			{
+				"command" : 2,
+				"file" : 28,
+				"line" : 15,
+				"parent" : 82
+			},
+			{
+				"command" : 5,
+				"file" : 10,
+				"line" : 24,
+				"parent" : 24
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 84
+			},
+			{
+				"file" : 33,
+				"parent" : 85
+			},
+			{
+				"command" : 3,
+				"file" : 33,
+				"line" : 16,
+				"parent" : 86
+			},
+			{
+				"file" : 32,
+				"parent" : 87
+			},
+			{
+				"command" : 3,
+				"file" : 32,
+				"line" : 24,
+				"parent" : 88
+			},
+			{
+				"file" : 31,
+				"parent" : 89
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 51,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 111,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 171,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 231,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 291,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 351,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 411,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 471,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 531,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 591,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 651,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 951,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1011,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1071,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1191,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1251,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1371,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1431,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1491,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1131,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1551,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1611,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1671,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1731,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1791,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1911,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1971,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2031,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2091,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2151,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2211,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2271,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2331,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2391,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2451,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2571,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2631,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2691,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2511,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2751,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2811,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2871,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 1851,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2931,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 2991,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 3051,
+				"parent" : 90
+			},
+			{
+				"command" : 2,
+				"file" : 31,
+				"line" : 3111,
+				"parent" : 90
+			},
+			{
+				"command" : 5,
+				"file" : 10,
+				"line" : 24,
+				"parent" : 24
+			},
+			{
+				"command" : 4,
+				"file" : 14,
+				"line" : 78,
+				"parent" : 138
+			},
+			{
+				"file" : 36,
+				"parent" : 139
+			},
+			{
+				"command" : 3,
+				"file" : 36,
+				"line" : 16,
+				"parent" : 140
+			},
+			{
+				"file" : 35,
+				"parent" : 141
+			},
+			{
+				"command" : 3,
+				"file" : 35,
+				"line" : 24,
+				"parent" : 142
+			},
+			{
+				"file" : 34,
+				"parent" : 143
+			},
+			{
+				"command" : 2,
+				"file" : 34,
+				"line" : 15,
+				"parent" : 144
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 193,
+				"parent" : 28
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 2751,
+				"parent" : 9
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 65,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-m64 -O3 -DNDEBUG -std=gnu++17 -fPIE"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 2,
+					"define" : "SFML_STATIC"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 148,
+					"path" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					1
+				],
+				"standard" : "17"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "game_engine::@3f1430db303f85cff844"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "rtype_game_lib::@579fdbf10f15c462bb86"
+		}
+	],
+	"id" : "rtype_networked_game::@39d0ae6511a0d9878f7b",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-m64 -O3 -DNDEBUG",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-m64",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/lz4159606944703a/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/freet51c0182164c71/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/libpna85fdebc2c111/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/bzip2e295da24adce7/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-L/home/dblmoriba/.conan2/p/b/brotla0a02720bc2b6/p/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib:/home/dblmoriba/.conan2/p/b/lz4159606944703a/p/lib:/home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/lib:/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/lib:/home/dblmoriba/.conan2/p/b/freet51c0182164c71/p/lib:/home/dblmoriba/.conan2/p/b/libpna85fdebc2c111/p/lib:/home/dblmoriba/.conan2/p/b/bzip2e295da24adce7/p/lib:/home/dblmoriba/.conan2/p/b/brotla0a02720bc2b6/p/lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "../RType-Game/librtype_game_lib.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "../GameEngine/libgame_engine.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-lpthread",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_thread.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_atomic.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_chrono.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 13,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_container.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 14,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_date_time.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/lib/libboost_exception.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 22,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/lz4159606944703a/p/lib/liblz4.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 29,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/lib/libsfml-graphics-s.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 37,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/freet51c0182164c71/p/lib/libfreetype.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/libpna85fdebc2c111/p/lib/libpng.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 53,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/lib/libz.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 61,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/bzip2e295da24adce7/p/lib/libbz2.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 69,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/brotla0a02720bc2b6/p/lib/libbrotlienc.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 70,
+				"fragment" : "-lm",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 71,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/brotla0a02720bc2b6/p/lib/libbrotlidec.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 72,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/brotla0a02720bc2b6/p/lib/libbrotlicommon.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 73,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/lib/libsfml-window-s.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 75,
+				"fragment" : "-ldl",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 83,
+				"fragment" : "-lGL",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 91,
+				"fragment" : "-lSM",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 92,
+				"fragment" : "-luuid",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 93,
+				"fragment" : "-lxcb-res",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 94,
+				"fragment" : "-lxcb-ewmh",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 95,
+				"fragment" : "-lxcb-composite",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 96,
+				"fragment" : "-lxcb-present",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 97,
+				"fragment" : "-lxcb-glx",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 98,
+				"fragment" : "-lxcb-dri2",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 99,
+				"fragment" : "-lxcb-cursor",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 100,
+				"fragment" : "-lxcb-dri3",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 101,
+				"fragment" : "-lxcb-util",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 102,
+				"fragment" : "-lxcb-xinerama",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 103,
+				"fragment" : "-lxcb-xfixes",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 104,
+				"fragment" : "-lxcb-sync",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 105,
+				"fragment" : "-lxcb-shape",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 106,
+				"fragment" : "-lxcb-render-util",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 106,
+				"fragment" : "-lxcb-render",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 107,
+				"fragment" : "-lxcb-randr",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 108,
+				"fragment" : "-lxcb-keysyms",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 109,
+				"fragment" : "-lxcb-image",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 110,
+				"fragment" : "-lxcb-shm",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 111,
+				"fragment" : "-lxcb-icccm",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 112,
+				"fragment" : "-lxcb-xkb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 113,
+				"fragment" : "-lXxf86vm",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 114,
+				"fragment" : "-lXv",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 115,
+				"fragment" : "-lXtst",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 116,
+				"fragment" : "-lXss",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 117,
+				"fragment" : "-lXRes",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 118,
+				"fragment" : "-lXrender",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 119,
+				"fragment" : "-lXrandr",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 120,
+				"fragment" : "-lXpm",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 121,
+				"fragment" : "-lXmuu",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 122,
+				"fragment" : "-lXmu",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 123,
+				"fragment" : "-lxkbfile",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 124,
+				"fragment" : "-lXinerama",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 125,
+				"fragment" : "-lXi",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 126,
+				"fragment" : "-lXext",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 127,
+				"fragment" : "-lXdmcp",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 128,
+				"fragment" : "-lXdamage",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 129,
+				"fragment" : "-lXfixes",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 130,
+				"fragment" : "-lXcursor",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 131,
+				"fragment" : "-lXcomposite",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 132,
+				"fragment" : "-lXaw7",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 133,
+				"fragment" : "-lXt",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 134,
+				"fragment" : "-lXau",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 135,
+				"fragment" : "-lICE",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 136,
+				"fragment" : "-lfontenc",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 137,
+				"fragment" : "-lX11-xcb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 94,
+				"fragment" : "-lxcb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 133,
+				"fragment" : "-lX11",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 145,
+				"fragment" : "-ludev",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 146,
+				"fragment" : "/home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/lib/libsfml-system-s.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-lpthread",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 147,
+				"fragment" : "-lrt",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"name" : "rtype_networked_game",
+	"nameOnDisk" : "rtype_networked_game",
+	"paths" : 
+	{
+		"build" : "Client",
+		"source" : "Client"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Client/main_networked_game.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Networking/client/ClientRoom.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Networking/PacketsManager.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Networking/Signal.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Networking/compress.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "Networking/encrypt.cpp",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "EXECUTABLE"
+}

@@ -1,0 +1,482 @@
+[
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Registry/ComponentInstantiations.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/ComponentInstantiations.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/ComponentInstantiations.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Registry/ComponentInstantiations.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Registry/Registry.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/Registry.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/Registry.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Registry/Registry.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Registry/SystemLoader.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/SystemLoader.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/SystemLoader.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Registry/SystemLoader.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Graphic/Systems/InputMapper.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/InputMapper.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/InputMapper.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Graphic/Systems/InputMapper.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Graphic/Systems/InputManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/InputManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/InputManager.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Graphic/Systems/InputManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Physics/Systems/ShooterSystem.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/ShooterSystem.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/ShooterSystem.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Physics/Systems/ShooterSystem.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/GameEngine",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/game_engine.dir/Physics/Systems/CollisionSystem.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/CollisionSystem.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/CollisionSystem.cpp",
+  "output": "GameEngine/CMakeFiles/game_engine.dir/Physics/Systems/CollisionSystem.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/AckPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/AckPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/AckPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/AckPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/DestroyPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/DestroyPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/DestroyPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/DestroyPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/GameStatePacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/GameStatePacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/GameStatePacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/GameStatePacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/InputPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/InputPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/InputPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/InputPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/LobbyPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/LobbyPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/LobbyPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/LobbyPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/LoginPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/LoginPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/LoginPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/LoginPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/RTypeGame.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/RTypeGame.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/RTypeGame.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/RTypeGame.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/Packets/SpawnPacket.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/SpawnPacket.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/Packets/SpawnPacket.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/Packets/SpawnPacket.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/States/GameStateManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/GameStateManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/GameStateManager.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/States/GameStateManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/States/LobbyState.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/LobbyState.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/LobbyState.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/States/LobbyState.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/States/MenuState.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/MenuState.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/MenuState.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/States/MenuState.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/States/PlayingState.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/PlayingState.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/States/PlayingState.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/States/PlayingState.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/RType-Game",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/rtype_game_lib.dir/GameServer.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/GameServer.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game/GameServer.cpp",
+  "output": "RType-Game/CMakeFiles/rtype_game_lib.dir/GameServer.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/server/Room.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/Room.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/Room.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/server/Room.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/server/RoomManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/RoomManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/RoomManager.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/server/RoomManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/server/ServerHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/ServerHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/ServerHub.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/server/ServerHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/server/ServerRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/ServerRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/ServerRoom.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/server/ServerRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/server/main.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/main.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/server/main.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/server/main.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_server.dir/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Networking/CMakeFiles/r-type_server.dir/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/client/main.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/client/main.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/client/ClientHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/client/ClientHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/client/GameClient.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/client/GameClient.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_client.dir/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Networking/CMakeFiles/r-type_client.dir/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/client/main_graphical_client.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_graphical_client.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_graphical_client.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/client/main_graphical_client.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/client/ClientHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/client/ClientHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/client/GameClient.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/client/GameClient.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/r-type_graphical_client.dir/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Networking/CMakeFiles/r-type_graphical_client.dir/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/client/main_lobby_test.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_lobby_test.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_lobby_test.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/client/main_lobby_test.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/client/ClientHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/client/ClientHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/client/GameClient.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/client/GameClient.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/lobby_client_test.dir/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Networking/CMakeFiles/lobby_client_test.dir/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/client/main_metrics_demo.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_metrics_demo.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/main_metrics_demo.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/client/main_metrics_demo.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/client/ClientHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/client/ClientHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/client/GameClient.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/GameClient.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/client/GameClient.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Networking",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/metrics_demo.dir/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Networking/CMakeFiles/metrics_demo.dir/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/main_game.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Client/main_game.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Client/main_game.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/main_game.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/client/ClientHub.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientHub.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/client/ClientHub.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++  -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_game.dir/__/Networking/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Client/CMakeFiles/rtype_game.dir/__/Networking/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/main_networked_game.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Client/main_networked_game.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Client/main_networked_game.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/main_networked_game.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/__/Networking/client/ClientRoom.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/client/ClientRoom.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/__/Networking/client/ClientRoom.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/__/Networking/PacketsManager.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/PacketsManager.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/__/Networking/PacketsManager.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/__/Networking/Signal.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/Signal.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/__/Networking/Signal.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/__/Networking/compress.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/compress.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/__/Networking/compress.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/Client",
+  "command": "/usr/bin/c++ -DSFML_STATIC -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/RType-Game -isystem /home/dblmoriba/.conan2/p/b/boost6d63a7c41425f/p/include -isystem /home/dblmoriba/.conan2/p/b/lz4159606944703a/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/rtype_networked_game.dir/__/Networking/encrypt.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/Networking/encrypt.cpp",
+  "output": "Client/CMakeFiles/rtype_networked_game.dir/__/Networking/encrypt.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -Dphysics_system_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/physics_system.dir/__/GameEngine/Physics/Systems/PhysicsSystem.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/PhysicsSystem.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/PhysicsSystem.cpp",
+  "output": "LibEngine/CMakeFiles/physics_system.dir/__/GameEngine/Physics/Systems/PhysicsSystem.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -Dcollision_system_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/collision_system.dir/__/GameEngine/Physics/Systems/ColliderPhysic.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/ColliderPhysic.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Physics/Systems/ColliderPhysic.cpp",
+  "output": "LibEngine/CMakeFiles/collision_system.dir/__/GameEngine/Physics/Systems/ColliderPhysic.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -Drender_system_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/render_system.dir/__/GameEngine/Graphic/Systems/Render_system.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/Render_system.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/Render_system.cpp",
+  "output": "LibEngine/CMakeFiles/render_system.dir/__/GameEngine/Graphic/Systems/Render_system.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -Drender_system_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/render_system.dir/__/GameEngine/Registry/ComponentInstantiations.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/ComponentInstantiations.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Registry/ComponentInstantiations.cpp",
+  "output": "LibEngine/CMakeFiles/render_system.dir/__/GameEngine/Registry/ComponentInstantiations.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -Dinput_system_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/input_system.dir/__/GameEngine/Graphic/Systems/Input_system.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/Input_system.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/Systems/Input_system.cpp",
+  "output": "LibEngine/CMakeFiles/input_system.dir/__/GameEngine/Graphic/Systems/Input_system.cpp.o"
+},
+{
+  "directory": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/build/LibEngine",
+  "command": "/usr/bin/c++ -DSFML_STATIC -Dsfml_backend_EXPORTS -I/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2 -isystem /home/dblmoriba/.conan2/p/b/sfml25019359ce0e9/p/include -isystem /home/dblmoriba/.conan2/p/b/zliba21b172c65f45/p/include -m64 -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/sfml_backend.dir/__/GameEngine/Graphic/back_lib/SFMLBackend.cpp.o -c /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/back_lib/SFMLBackend.cpp",
+  "file": "/home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/GameEngine/Graphic/back_lib/SFMLBackend.cpp",
+  "output": "LibEngine/CMakeFiles/sfml_backend.dir/__/GameEngine/Graphic/back_lib/SFMLBackend.cpp.o"
+}
+]

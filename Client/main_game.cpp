@@ -40,10 +40,10 @@ int main(int argc, char** argv) {
     
     // Parse command line arguments for server connection
     std::string serverHost = "127.0.0.1";
-    short serverPort = 4242;
+    unsigned short serverPort = 4242;  // unsigned short pour supporter les ports jusqu'à 65535
     if (argc >= 3) {
         serverHost = argv[1];
-        serverPort = static_cast<short>(std::stoi(argv[2]));
+        serverPort = static_cast<unsigned short>(std::stoi(argv[2]));
     }
     std::cout << "Server configured: " << serverHost << ":" << serverPort << std::endl;
     
@@ -193,34 +193,44 @@ int main(int argc, char** argv) {
                 if (newState == GameState::PLAYING) {
                     std::cout << "[MAIN] >>> Requested PLAYING state from Menu <<<" << std::endl;
                     
-                    // Create ClientHub (reuse static hub_io)
-                    auto hub = std::make_shared<ClientHub>(hub_io);
-                    
-                    std::cout << "[MAIN] Connecting to hub " << serverHost << ":" << serverPort << "..." << std::endl;
-                    
-                    if (!hub->connect(serverHost, serverPort)) {
-                        std::cerr << "[MAIN] Failed to connect to hub, falling back to local PlayingState" << std::endl;
-                        stateManager.changeState(std::make_unique<PlayingState>(reg, backend));
-                    } else {
-                        std::cout << "[MAIN] Connected to hub, logging in..." << std::endl;
+                    try {
+                        // Create ClientHub (reuse static hub_io)
+                        std::cout << "[MAIN] Creating ClientHub..." << std::endl;
+                        auto hub = std::make_shared<ClientHub>(hub_io);
                         
-                        // Login to server
-                        hub->login("Player", "password");
+                        std::cout << "[MAIN] Connecting to hub " << serverHost << ":" << serverPort << "..." << std::endl;
                         
-                        // Process login response (wait a bit)
-                        for (int i = 0; i < 20; i++) {
-                            hub->update();
-                            hub_io.poll();
-                            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                        if (!hub->connect(serverHost, serverPort)) {
+                            std::cerr << "[MAIN] Failed to connect to hub, falling back to local PlayingState" << std::endl;
+                            stateManager.changeState(std::make_unique<PlayingState>(reg, backend));
+                        } else {
+                            std::cout << "[MAIN] Connected to hub, logging in..." << std::endl;
+                            
+                            // Login to server
+                            hub->login("Player", "password");
+                            
+                            std::cout << "[MAIN] Waiting for login response..." << std::endl;
+                            // Process login response (wait a bit)
+                            for (int i = 0; i < 20; i++) {
+                                hub->update();
+                                hub_io.poll();
+                                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                            }
+                            
+                            std::cout << "[MAIN] Launching LobbyState..." << std::endl;
+                            
+                            // Change to LOBBY state
+                            stateManager.setCurrentState(GameState::LOBBY);
+                            auto lobbyState = std::make_unique<LobbyState>(hub, backend);
+                            currentLobby = lobbyState.get(); // Store pointer before moving
+                            stateManager.changeState(std::move(lobbyState));
+                            
+                            std::cout << "[MAIN] LobbyState launched successfully!" << std::endl;
                         }
-                        
-                        std::cout << "[MAIN] Launching LobbyState..." << std::endl;
-                        
-                        // Change to LOBBY state
-                        stateManager.setCurrentState(GameState::LOBBY);
-                        auto lobbyState = std::make_unique<LobbyState>(hub, backend);
-                        currentLobby = lobbyState.get(); // Store pointer before moving
-                        stateManager.changeState(std::move(lobbyState));
+                    } catch (std::exception& e) {
+                        std::cerr << "[MAIN] EXCEPTION during hub connection: " << e.what() << std::endl;
+                        std::cerr << "[MAIN] Falling back to local PlayingState" << std::endl;
+                        stateManager.changeState(std::make_unique<PlayingState>(reg, backend));
                     }
                 }
                 else if (newState == GameState::MENU) {

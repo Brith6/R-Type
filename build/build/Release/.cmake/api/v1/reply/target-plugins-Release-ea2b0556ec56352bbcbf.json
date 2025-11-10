@@ -1,0 +1,84 @@
+{
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target"
+		],
+		"files" : 
+		[
+			"LibEngine/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 84,
+				"parent" : 0
+			}
+		]
+	},
+	"dependencies" : 
+	[
+		{
+			"id" : "render_system::@4e77810f450c2e0e37a6"
+		},
+		{
+			"id" : "input_system::@4e77810f450c2e0e37a6"
+		},
+		{
+			"id" : "sfml_backend::@4e77810f450c2e0e37a6"
+		},
+		{
+			"id" : "physics_system::@4e77810f450c2e0e37a6"
+		},
+		{
+			"id" : "collision_system::@4e77810f450c2e0e37a6"
+		}
+	],
+	"id" : "plugins::@4e77810f450c2e0e37a6",
+	"name" : "plugins",
+	"paths" : 
+	{
+		"build" : "LibEngine",
+		"source" : "LibEngine"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "build/build/Release/LibEngine/CMakeFiles/plugins",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/build/Release/LibEngine/CMakeFiles/plugins.rule",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "UTILITY"
+}

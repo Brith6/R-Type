@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -m64 -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/physics_system.dir/link.d -shared  -o /home/dblmoriba/tek3_project/G-CPP-500-COT-5-1-rtype-2/LibEngine/Systems/physics_system.so CMakeFiles/physics_system.dir/__/GameEngine/Physics/Systems/PhysicsSystem.cpp.o  ../GameEngine/libgame_engine.a -ldl

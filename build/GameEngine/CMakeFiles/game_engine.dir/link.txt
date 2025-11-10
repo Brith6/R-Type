@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgame_engine.a CMakeFiles/game_engine.dir/Registry/ComponentInstantiations.cpp.o CMakeFiles/game_engine.dir/Registry/Registry.cpp.o CMakeFiles/game_engine.dir/Registry/SystemLoader.cpp.o CMakeFiles/game_engine.dir/Graphic/Systems/InputMapper.cpp.o CMakeFiles/game_engine.dir/Graphic/Systems/InputManager.cpp.o CMakeFiles/game_engine.dir/Physics/Systems/ShooterSystem.cpp.o CMakeFiles/game_engine.dir/Physics/Systems/CollisionSystem.cpp.o
+/usr/bin/ranlib libgame_engine.a
