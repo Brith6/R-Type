@@ -1,0 +1,64 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+
+# Binaries (seront copiés depuis artifacts)
+r-type_server
+r-type_client
+rtype_game
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation non nécessaire
+*.md
+!docker/README.md
+docs/
+md/
+
+# Tests
+tests/
+test_*.cpp
+
+# Build scripts
+build.sh
+compile_*.sh
+demo_*.sh
+test_*.sh
+show_*.sh
+
+# CI/CD
+.github/
+
+# Conan
+conanfile.txt
+CMakeUserPresets.json
+
+# Temporary files
+*.log
+*.tmp
+tmp/
+
+# Architecture diagrams
+Architecture/
+
+# Large unnecessary files
+SUMMARY.txt
+EVALUATOR_QUICKSTART.md
+ETUDE_COMPARATIVE_BUILD.md
+PHYSICS_*.md
+PROJECT_ACHIEVEMENTS.md
+README_*.md

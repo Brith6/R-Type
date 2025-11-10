@@ -1,0 +1,80 @@
+version: '3.8'
+
+# ============================================
+# R-Type Docker Compose Configuration
+# ============================================
+
+services:
+  # Serveur de jeu R-Type
+  server:
+    image: ghcr.io/epitechpge3-2025/g-cpp-500-cot-5-1-rtype-2/rtype-server:latest
+    container_name: rtype-server
+    restart: unless-stopped
+    
+    ports:
+      - "4242:4242"  # Port principal du serveur
+      - "8080:8080"  # Port lobby (optionnel)
+    
+    environment:
+      - RTYPE_PORT=4242
+      - RTYPE_MAX_PLAYERS=4
+      - RTYPE_LOG_LEVEL=info
+    
+    volumes:
+      - ./logs/server:/app/logs
+      - ./data/server:/app/data
+    
+    healthcheck:
+      test: ["CMD", "timeout", "2", "bash", "-c", "echo > /dev/tcp/localhost/4242"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    
+    networks:
+      - rtype-network
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Client R-Type (pour tests headless)
+  # Note: Ne peut pas afficher de GUI dans Docker sans X11 forwarding
+  client:
+    image: ghcr.io/epitechpge3-2025/g-cpp-500-cot-5-1-rtype-2/rtype-client:latest
+    container_name: rtype-client
+    restart: "no"
+    
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - RTYPE_SERVER_HOST=server
+      - RTYPE_SERVER_PORT=4242
+    
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./logs/client:/app/logs
+      - ./config/client:/app/config
+    
+    networks:
+      - rtype-network
+    
+    depends_on:
+      server:
+        condition: service_healthy
+    
+    # Le client a besoin de l'accès au display X11
+    # Sur l'hôte, exécutez: xhost +local:docker
+    stdin_open: true
+    tty: true
+
+networks:
+  rtype-network:
+    driver: bridge
+
+volumes:
+  server-logs:
+  server-data:
+  client-logs:
+  client-config:

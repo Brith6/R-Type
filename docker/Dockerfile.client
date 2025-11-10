@@ -1,0 +1,73 @@
+# ============================================
+# R-Type Client - Production Dockerfile
+# ============================================
+FROM ubuntu:22.04 AS base
+
+# Éviter les prompts interactifs
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Installer les dépendances runtime pour SFML et le client
+RUN apt-get update && apt-get install -y \
+    libboost-system1.74.0 \
+    libboost-thread1.74.0 \
+    libstdc++6 \
+    libsfml-graphics2.5 \
+    libsfml-window2.5 \
+    libsfml-system2.5 \
+    libgl1 \
+    libx11-6 \
+    libxrandr2 \
+    libxcursor1 \
+    libxi6 \
+    libudev1 \
+    libfreetype6 \
+    libopenal1 \
+    libflac8 \
+    libvorbis0a \
+    libvorbisenc2 \
+    libvorbisfile3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================
+# Stage final
+# ============================================
+FROM base AS runtime
+
+# Créer un utilisateur non-root
+RUN groupadd -r rtype && useradd -r -g rtype -G audio,video rtype
+
+# Créer les répertoires nécessaires
+WORKDIR /app
+RUN mkdir -p /app/logs /app/config && \
+    chown -R rtype:rtype /app
+
+# Copier les binaires depuis les artifacts
+ARG BINARY_PATH=./artifacts/r-type_client
+COPY ${BINARY_PATH} /app/r-type_client
+COPY ./artifacts/rtype_game /app/rtype_game
+RUN chmod +x /app/r-type_client /app/rtype_game && \
+    chown rtype:rtype /app/r-type_client /app/rtype_game
+
+# Copier les assets et ressources
+COPY --chown=rtype:rtype Assets /app/Assets
+
+# Copier les plugins système si présents
+COPY --chown=rtype:rtype ./artifacts/LibEngine /app/LibEngine
+
+# Passer à l'utilisateur non-root
+USER rtype
+
+# Variables d'environnement
+ENV DISPLAY=:0
+ENV RTYPE_SERVER_HOST=localhost
+ENV RTYPE_SERVER_PORT=4242
+
+# Labels
+LABEL org.opencontainers.image.title="R-Type Client"
+LABEL org.opencontainers.image.description="R-Type game client with graphical interface"
+LABEL org.opencontainers.image.vendor="Epitech"
+LABEL org.opencontainers.image.source="https://github.com/EpitechPGE3-2025/G-CPP-500-COT-5-1-rtype-2"
+
+# Note: Le client nécessite un display X11 pour fonctionner
+# Lancer avec: docker run -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix rtype-client
+CMD ["/app/r-type_client"]

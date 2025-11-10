@@ -1,0 +1,156 @@
+---
+name: R-Type CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, dev, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  BUILD_TYPE: Release
+  CONAN_VERSION: 2.0.17
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ make ninja-build \
+            libgl1-mesa-dev libx11-dev libxrandr-dev libxcursor-dev \
+            libxi-dev libudev-dev libfreetype6-dev libopenal-dev \
+            libflac-dev libvorbis-dev libboost-all-dev python3 python3-pip
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Conan
+        run: |
+          pip3 install conan==${{ env.CONAN_VERSION }}
+          conan --version
+          conan profile detect --force
+
+      - name: Configure Conan profile
+        run: |
+          sed -i 's/compiler.cppstd=.*/compiler.cppstd=17/' ~/.conan2/profiles/default
+
+      - name: Install Conan dependencies
+        run: |
+          mkdir -p build
+          cd build
+          conan install .. --output-folder=. --build=missing -s build_type=${{ env.BUILD_TYPE }}
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
+            -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake \
+            -DBUILD_PLUGINS=ON -DBUILD_TESTS=OFF -G Ninja
+
+      - name: Build project
+        run: cmake --build build --config ${{ env.BUILD_TYPE }} -j $(nproc)
+
+      - name: Verify binaries
+        run: |
+          ls -lh r-type_server r-type_client rtype_game || true
+          find LibEngine/Systems -name "*.so" -type f || true
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtype-binaries-${{ github.sha }}
+          path: |
+            r-type_server
+            r-type_client
+            rtype_game
+            LibEngine/Systems/*.so
+            Assets/
+          retention-days: 7
+
+  docker-build-push:
+    name: Build and Push Docker Images
+    needs: build-and-test
+    runs-on: ubuntu-22.04
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: rtype-binaries-${{ github.sha }}
+          path: ./artifacts
+
+      - name: Prepare artifacts
+        run: |
+          chmod +x artifacts/r-type_server artifacts/r-type_client artifacts/rtype_game
+          ls -lah artifacts/
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata for server
+        id: meta-server
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/rtype-server
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Extract metadata for client
+        id: meta-client
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/rtype-client
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Server Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./docker/Dockerfile.server
+          push: true
+          tags: ${{ steps.meta-server.outputs.tags }}
+          labels: ${{ steps.meta-server.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and Push Client Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./docker/Dockerfile.client
+          push: true
+          tags: ${{ steps.meta-client.outputs.tags }}
+          labels: ${{ steps.meta-client.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

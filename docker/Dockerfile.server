@@ -1,0 +1,63 @@
+# ============================================
+# R-Type Server - Production Dockerfile
+# ============================================
+FROM ubuntu:22.04 AS base
+
+# Éviter les prompts interactifs
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Installer les dépendances runtime
+RUN apt-get update && apt-get install -y \
+    libboost-system1.74.0 \
+    libboost-thread1.74.0 \
+    libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================
+# Stage final
+# ============================================
+FROM base AS runtime
+
+# Créer un utilisateur non-root
+RUN groupadd -r rtype && useradd -r -g rtype rtype
+
+# Créer les répertoires nécessaires
+WORKDIR /app
+RUN mkdir -p /app/logs /app/data && \
+    chown -R rtype:rtype /app
+
+# Copier le binaire du serveur depuis les artifacts
+ARG BINARY_PATH=./artifacts/r-type_server
+COPY ${BINARY_PATH} /app/r-type_server
+RUN chmod +x /app/r-type_server && \
+    chown rtype:rtype /app/r-type_server
+
+# Copier les assets si nécessaire
+COPY --chown=rtype:rtype Assets /app/Assets
+
+# Passer à l'utilisateur non-root
+USER rtype
+
+# Exposer les ports
+# Port par défaut du serveur de jeu
+EXPOSE 4242
+# Port lobby (si utilisé)
+EXPOSE 8080
+
+# Variables d'environnement
+ENV RTYPE_PORT=4242
+ENV RTYPE_MAX_PLAYERS=4
+ENV RTYPE_LOG_LEVEL=info
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD timeout 2 bash -c "echo > /dev/tcp/localhost/${RTYPE_PORT}" || exit 1
+
+# Labels
+LABEL org.opencontainers.image.title="R-Type Server"
+LABEL org.opencontainers.image.description="R-Type multiplayer game server"
+LABEL org.opencontainers.image.vendor="Epitech"
+LABEL org.opencontainers.image.source="https://github.com/EpitechPGE3-2025/G-CPP-500-COT-5-1-rtype-2"
+
+# Commande de démarrage
+CMD ["/app/r-type_server"]
