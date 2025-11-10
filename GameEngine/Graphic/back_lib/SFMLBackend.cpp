@@ -13,6 +13,8 @@ private:
     sf::RenderWindow* m_window;
     std::unordered_map<void*, sf::Texture*> m_textures;
     std::unordered_map<std::string, sf::Font*> m_fonts;
+    std::unordered_map<sf::Keyboard::Key, bool> m_keyStates;  // Local key states for this window
+    std::unordered_map<sf::Mouse::Button, bool> m_mouseButtonStates;  // Local mouse button states
     
     sf::Keyboard::Key mapToSFMLKey(int engineKey) const {
         switch(static_cast<input::Key>(engineKey)) {
@@ -119,11 +121,20 @@ public:
     // IInputBackend implementation
     bool isKeyPressed(int keyCode) const override {
         sf::Keyboard::Key sfmlKey = mapToSFMLKey(keyCode);
-        return sf::Keyboard::isKeyPressed(sfmlKey);
+        auto it = m_keyStates.find(sfmlKey);
+        if (it != m_keyStates.end()) {
+            return it->second;
+        }
+        return false;
     }
     
     bool isMouseButtonPressed(int buttonCode) const override {
-        return sf::Mouse::isButtonPressed(static_cast<sf::Mouse::Button>(buttonCode));
+        sf::Mouse::Button sfmlButton = mapToSFMLMouseButton(buttonCode);
+        auto it = m_mouseButtonStates.find(sfmlButton);
+        if (it != m_mouseButtonStates.end()) {
+            return it->second;
+        }
+        return false;
     }
     
     // Window management
@@ -143,8 +154,26 @@ public:
         
         sf::Event event;
         while (m_window->pollEvent(event)) {
-            if (event.type == sf::Event::Closed)
+            if (event.type == sf::Event::Closed) {
                 m_window->close();
+            }
+            else if (event.type == sf::Event::KeyPressed) {
+                m_keyStates[event.key.code] = true;
+            }
+            else if (event.type == sf::Event::KeyReleased) {
+                m_keyStates[event.key.code] = false;
+            }
+            else if (event.type == sf::Event::MouseButtonPressed) {
+                m_mouseButtonStates[event.mouseButton.button] = true;
+            }
+            else if (event.type == sf::Event::MouseButtonReleased) {
+                m_mouseButtonStates[event.mouseButton.button] = false;
+            }
+            else if (event.type == sf::Event::LostFocus) {
+                // Clear all key and mouse states when window loses focus
+                m_keyStates.clear();
+                m_mouseButtonStates.clear();
+            }
         }
     }
     

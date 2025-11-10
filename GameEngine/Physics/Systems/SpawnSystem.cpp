@@ -25,8 +25,8 @@ void SpawnSystem::update(float deltaTime) {
 size_t SpawnSystem::spawnEnemy(float x, float y) {
     size_t enemy = _registry.spawn_entity();
     float speed = -200.0f * _difficulty;
-    int hp = static_cast<int>(50 * _difficulty);
-    int dmg = static_cast<int>(10 * _difficulty);
+    int hp = 1;  // 1 HP par ennemi (tué en 1 balle)
+    int dmg = 1;  // Les ennemis font 1 dégât pour que le joueur survive 3 hits
     
     _registry.emplace_component<PositionComponent>(enemy, PositionComponent{x, y});
     _registry.emplace_component<VelocityComponent>(enemy, VelocityComponent{speed, 0.0f});

@@ -27,6 +27,8 @@ enum class PacketType : uint8_t {
     SPAWN_ENTITY = 0x12,    // Spawn d'une entité
     DESTROY_ENTITY = 0x13,  // Destruction d'une entité
     UPDATE_ENTITY = 0x14,   // Mise à jour d'une entité
+    START_GAME = 0x15,      // Signal pour démarrer le jeu (serveur -> tous les clients)
+    READY = 0x16,           // Signal qu'un joueur est prêt (client -> serveur)
     
     // Méta
     PING = 0x20,

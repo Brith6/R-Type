@@ -10,6 +10,7 @@
 #include <memory>
 #include <boost/asio.hpp>
 #include "ClientHub.hpp"
+#include "ClientRoom.hpp"
 #include "../../RType-Game/States/LobbyState.hpp"
 
 // Simple SFML Graphics Backend for testing
@@ -250,8 +251,10 @@ int main(int argc, char** argv) {
         if (lobbyState->shouldJoinRoom()) {
             auto [roomId, roomPort] = lobbyState->getRoomToJoin();
             std::cout << "[Client] Should join room " << roomId << " on port " << roomPort << std::endl;
-            // TODO: Transition to game
-            // For now, just continue in lobby
+            
+            // Break out of lobby to launch game
+            std::cout << "[Client] Exiting lobby to launch game on port " << roomPort << std::endl;
+            break;
         }
         
         // Render
@@ -259,6 +262,45 @@ int main(int argc, char** argv) {
         
         // Small sleep to avoid hogging CPU
         sf::sleep(sf::milliseconds(1));
+    }
+    
+    // If we broke out of lobby, start the game
+    if (lobbyState->shouldJoinRoom()) {
+        auto [roomId, roomPort] = lobbyState->getRoomToJoin();
+        std::cout << "[Client] Launching game on port " << roomPort << std::endl;
+        
+        // Disconnect from lobby hub
+        hub->disconnect();
+        
+        // Create NEW io_context for game (separate from lobby)
+        boost::asio::io_context game_io_context;
+        
+        // Create ClientRoom to connect to the game server
+        std::cout << "[Client] Creating ClientRoom..." << std::endl;
+        auto clientRoom = std::make_unique<ClientRoom>(game_io_context, "localhost", roomPort);
+        
+        std::cout << "[Client] Starting game loop..." << std::endl;
+        std::cout << "[Client] ***EXPECTED: [CLIENT ROOM] Sent initial INPUT packet***" << std::endl;
+        sf::Clock gameClock;
+        
+        // Simple game loop for now
+        while (window.isOpen()) {
+            sf::Event event;
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed) {
+                    window.close();
+                }
+            }
+            
+            // Update networking (this will poll UDP packets)
+            game_io_context.poll();
+            
+            // TODO: Add actual game rendering here
+            window.clear(sf::Color::Black);
+            window.display();
+            
+            sf::sleep(sf::milliseconds(16));  // ~60 FPS
+        }
     }
     
     // Cleanup

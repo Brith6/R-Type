@@ -20,6 +20,12 @@ struct HealthComponent {
     int hp;
 };
 
+// Cooldown pour éviter les collisions multiples (dégâts répétés chaque frame)
+struct CollisionCooldownComponent {
+    float timer;  // Temps restant avant de pouvoir recollisionner
+    float duration;  // Durée totale du cooldown (ex: 1.0 seconde)
+};
+
 class CollideSystem {
     public:
         CollideSystem() = default;

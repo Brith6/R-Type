@@ -9,6 +9,8 @@
 #include <chrono>
 #include "../../RType-Game/Packets/PongPacket.hpp"
 #include "../../RType-Game/Packets/PingPacket.hpp"
+#include "../../RType-Game/Packets/ReadyPacket.hpp"
+#include "../../RType-Game/Packets/StartGamePacket.hpp"
 
 ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port, std::size_t worker_threads) :
     Spawn(),
@@ -25,6 +27,10 @@ ServerRoom::ServerRoom(std::size_t idx, boost::asio::io_context &io, short port,
     std::cout << " -> [SERVER ROOM]["<< _roomIndex << "]: Creation (port = " << local_endpoint.port() << ")." << std::endl;
     _port = local_endpoint.port();
     _buffer.resize(65536); // Allocate 64KB buffer for UDP packets
+    
+    // *** RESERVE SPACE FOR MAX 4 CLIENTS ***
+    _clients.resize(4);  // Initialize with 4 empty slots (std::nullopt)
+    
     // Start game/server loop thread
     startLoop();
     return;
@@ -133,6 +139,15 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
     if (packet->getType() == PacketType::INPUT) {
         auto inputPkt = static_cast<InputPacket*>(packet.get());
         
+        // === DEBUG: Log INPUT packet reception ===
+        std::cout << "[SERVER_RX] Received INPUT packet from " << client_ep 
+                  << " seq=" << inputPkt->sequence
+                  << " up=" << inputPkt->moveUp
+                  << " down=" << inputPkt->moveDown
+                  << " left=" << inputPkt->moveLeft
+                  << " right=" << inputPkt->moveRight
+                  << " shoot=" << inputPkt->shoot << std::endl;
+        
         // Find or assign playerId by endpoint (server-authoritative mapping)
         std::optional<std::size_t> foundIdx;
         for (std::size_t i = 0; i < _clients.size(); ++i) {
@@ -215,6 +230,24 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
     if (packet->getType() == PacketType::PING) {
         try {
             auto pingPkt = static_cast<PingPacket*>(packet.get());
+            
+            // *** UPDATE HEARTBEAT FOR PING PACKETS ***
+            // Find the client's playerId by endpoint
+            std::optional<std::size_t> foundIdx;
+            for (std::size_t i = 0; i < _clients.size(); ++i) {
+                if (_clients[i].has_value() && _clients[i].value() == client_ep) {
+                    foundIdx = i;
+                    break;
+                }
+            }
+            
+            // Update lastHeartbeat to prevent timeout
+            if (foundIdx.has_value()) {
+                auto now = std::chrono::steady_clock::now();
+                auto& clientInfo = _clientsInfo[static_cast<uint8_t>(foundIdx.value())];
+                clientInfo.lastHeartbeat = now;
+            }
+            
             PongPacket pong;
             pong.pingId = pingPkt->pingId;
             pong.clientTimestamp = pingPkt->timestamp;
@@ -223,15 +256,22 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
 
             auto buf = _manager.buildPacket(pong);
             auto buf_ptr = std::make_shared<std::vector<uint8_t>>(std::move(buf));
-            std::cout << "[SERVER ROOM] Sending PONG to " << client_ep << " (size=" << buf_ptr->size() << ")" << std::endl;
+            
+            // Réduire les logs PONG (afficher seulement tous les 10 PINGs)
+            static std::unordered_map<std::string, uint32_t> pongCounter;
+            std::string epKey = client_ep.address().to_string() + ":" + std::to_string(client_ep.port());
+            if (++pongCounter[epKey] >= 10) {
+                pongCounter[epKey] = 0;
+                std::cout << "[SERVER] PONG #" << pingPkt->pingId << " to " << client_ep << std::endl;
+            }
+            
             _socket.async_send_to(
                 boost::asio::buffer(*buf_ptr), client_ep,
                 [buf_ptr, client_ep](const boost::system::error_code &err, std::size_t bytes_sent) {
                     if (err) {
                         std::cerr << "[SERVER ROOM] Failed to send PONG to " << client_ep << " : " << err.message() << std::endl;
-                    } else {
-                        std::cout << "[SERVER ROOM] PONG sent to " << client_ep << " (" << bytes_sent << " bytes)" << std::endl;
                     }
+                    // Pas de log de succès pour réduire le spam
                 }
             );
         } catch (...) {
@@ -239,6 +279,113 @@ void ServerRoom::process_packet(std::vector<u_int8_t> data, boost::asio::ip::udp
         }
         return;
     }
+    
+    // Handle READY packets - client signals they're ready to start
+    if (packet->getType() == PacketType::READY) {
+        try {
+            auto readyPkt = static_cast<ReadyPacket*>(packet.get());
+            
+            // Find player ID by endpoint, or register new client
+            std::optional<std::size_t> foundIdx;
+            for (std::size_t i = 0; i < _clients.size(); ++i) {
+                if (_clients[i].has_value() && _clients[i].value() == client_ep) {
+                    foundIdx = i;
+                    break;
+                }
+            }
+            
+            // *** If client not found, register them now ***
+            if (!foundIdx.has_value()) {
+                // Find first empty slot
+                for (std::size_t i = 0; i < _clients.size(); ++i) {
+                    if (!_clients[i].has_value()) {
+                        _clients[i] = client_ep;
+                        foundIdx = i;
+                        std::cout << "[SERVER] New client registered at slot " << i 
+                                  << " (" << client_ep << ")" << std::endl;
+                        break;
+                    }
+                }
+                
+                if (!foundIdx.has_value()) {
+                    std::cerr << "[SERVER] READY packet but room is full!" << std::endl;
+                    return;
+                }
+            }
+            
+            uint8_t playerId = static_cast<uint8_t>(foundIdx.value());
+            auto& clientInfo = _clientsInfo[playerId];
+            clientInfo.readyToStart = readyPkt->isReady;
+            clientInfo.lastHeartbeat = std::chrono::steady_clock::now(); // Update heartbeat
+            
+            // *** CREATE PLAYER ENTITY when they signal READY ***
+            if (readyPkt->isReady && !_game->hasPlayer(playerId)) {
+                std::cout << "[SERVER] Creating player entity for ID " << static_cast<int>(playerId) << std::endl;
+                auto entityId = _game->createPlayer(playerId);
+                std::cout << "[SERVER] Player " << static_cast<int>(playerId) 
+                          << " entity created: " << entityId << std::endl;
+            }
+            
+            std::cout << "[SERVER] Player " << static_cast<int>(playerId) 
+                      << " is " << (readyPkt->isReady ? "READY" : "NOT READY") << std::endl;
+            
+            // Check if ALL connected players are ready
+            size_t connectedPlayers = 0;
+            size_t readyPlayers = 0;
+            for (size_t i = 0; i < _clients.size(); ++i) {
+                if (_clients[i].has_value()) {
+                    connectedPlayers++;
+                    if (_clientsInfo[i].readyToStart) {
+                        readyPlayers++;
+                    }
+                }
+            }
+            
+            std::cout << "[SERVER] Ready status: " << readyPlayers << "/" << connectedPlayers 
+                      << " players ready" << std::endl;
+            
+            // If ALL players are ready and we have minimum players, START THE GAME!
+            if (connectedPlayers >= _minPlayers && readyPlayers == connectedPlayers) {
+                std::cout << "[SERVER] *** ALL PLAYERS READY - STARTING GAME FOR EVERYONE! ***" << std::endl;
+                
+                // Create START_GAME packet
+                StartGamePacket startPkt(static_cast<uint8_t>(connectedPlayers));
+                auto buf = _manager.buildPacket(startPkt);
+                auto buf_ptr = std::make_shared<std::vector<uint8_t>>(std::move(buf));
+                
+                // Send START_GAME to ALL connected clients
+                for (size_t i = 0; i < _clients.size(); ++i) {
+                    if (_clients[i].has_value()) {
+                        auto ep = _clients[i].value();
+                        _socket.async_send_to(
+                            boost::asio::buffer(*buf_ptr), ep,
+                            [buf_ptr, ep, i](const boost::system::error_code &err, std::size_t bytes_sent) {
+                                if (err) {
+                                    std::cerr << "[SERVER] Failed to send START_GAME to player " << i 
+                                              << " : " << err.message() << std::endl;
+                                } else {
+                                    std::cout << "[SERVER] START_GAME sent to player " << i 
+                                              << " (" << bytes_sent << " bytes)" << std::endl;
+                                }
+                            }
+                        );
+                    }
+                }
+                
+                // Mark game as started
+                _started = true;
+                
+                // Reset ready flags for next round (si besoin)
+                for (auto& pair : _clientsInfo) {
+                    pair.second.readyToStart = false;
+                }
+            }
+        } catch (...) {
+            std::cerr << "[SERVER] Error processing READY packet" << std::endl;
+        }
+        return;
+    }
+    
     return;
 }
 
@@ -281,9 +428,10 @@ void ServerRoom::Tx()
     state.gameOver = _game->isGameOver();
 
     auto &reg = _game->getRegistry();
-    auto &positions = reg.get_components<Position>();
-    auto &healths = reg.get_components<Health>();
+    auto &positions = reg.get_components<PositionComponent>();
+    auto &healths = reg.get_components<HealthComponent>();
     auto &controls = reg.get_components<Controllable>();
+    auto &damages = reg.get_components<DamageComponent>();
 
     // Snapshot entities that have a Position
     for (std::size_t i = 0; i < positions.size(); ++i) {
@@ -297,13 +445,44 @@ void ServerRoom::Tx()
         snap.y = pos->y;
         snap.rotation = 0.0f;
         auto hp = healths.get_ptr(i);
-        snap.health = hp ? hp->current : 0;
-        // Simple typing: player if has Controllable, otherwise enemy/other
-        snap.type = controls.get_ptr(i) ? 0 : 1;
+        snap.health = hp ? hp->hp : 0;
+        
+        // Determine entity type:
+        // 0 = Player (has Controllable)
+        // 1 = Enemy (has health > 0 and no Controllable)
+        // 2 = Projectile (has damage but no health component or health = 0)
+        auto ctrl = controls.get_ptr(i);
+        if (ctrl) {
+            snap.type = 0;  // Player
+            snap.playerId = ctrl->playerId;  // Send player ID for multiplayer rendering
+        } else {
+            auto dmg = damages.get_ptr(i);
+            if (dmg && snap.health == 0) {
+                snap.type = 2;  // Projectile (has damage and no HP)
+            } else {
+                snap.type = 1;  // Enemy
+        }
+        snap.playerId = 255;  // No player ID for non-player entities
+        }
+        
+        // Log réduit: afficher seulement toutes les 60 frames (~1 seconde)
+        // Pour éviter de spammer la console
+        // std::cout << "[SERVER_TX] Entity " << i << " type=" << (int)snap.type 
+        //           << " playerId=" << (int)snap.playerId
+        //           << " pos=(" << snap.x << "," << snap.y << ") hp=" << snap.health << std::endl;
+        
         state.entities.push_back(snap);
     }
-
-    // Serialize packet
+    
+    // Log périodique: afficher un résumé toutes les 60 frames (~1 seconde à 60Hz)
+    static uint32_t logCounter = 0;
+    if (++logCounter >= 60) {
+        logCounter = 0;
+        std::cout << "[SERVER] Broadcast frame " << _frame 
+                  << " - " << state.entities.size() << " entities sent to " 
+                  << std::count_if(_clients.begin(), _clients.end(), [](auto& c){ return c.has_value(); })
+                  << " clients" << std::endl;
+    }    // Serialize packet
     auto buffer = _manager.buildPacket(state);
 
     // Send to all known clients
@@ -338,6 +517,26 @@ void ServerRoom::run()
         // UPDATE GAME LOGIC (60 FPS) only when enough players are present
         if (_game && _started) {
             _game->update(dt);
+            
+            // CHECK GAME OVER - Si un joueur meurt, arrêter la partie et renvoyer au lobby
+            if (_game->isGameOver()) {
+                std::cout << "[SERVER_ROOM] ========================================" << std::endl;
+                std::cout << "[SERVER_ROOM] GAME OVER DETECTED - Stopping game..." << std::endl;
+                std::cout << "[SERVER_ROOM] Returning players to lobby..." << std::endl;
+                std::cout << "[SERVER_ROOM] ========================================" << std::endl;
+                
+                // TODO: Envoyer un paquet GAME_OVER aux clients pour les renvoyer au lobby
+                // Pour l'instant, on arrête juste le jeu
+                _started = false;
+                _game.reset();  // Détruit le serveur de jeu
+                
+                // Réinitialiser les flags "ready" des clients
+                for (auto& [playerId, info] : _clientsInfo) {
+                    info.readyToStart = false;
+                }
+                
+                std::cout << "[SERVER_ROOM] Game stopped. Clients must reconnect to play again." << std::endl;
+            }
         }
 
         // Check for client timeouts every 5 seconds

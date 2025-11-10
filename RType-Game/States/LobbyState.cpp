@@ -34,7 +34,7 @@ void LobbyState::enter() {
     _should_join_room = false;
     _ui_mode = UIMode::LOADING;
     _available_rooms.clear();
-    _next_state = GameState::PLAYING;
+    _next_state = GameState::LOBBY;  // Stay in LOBBY until we join a room
     
     requestRoomList();
 }
@@ -46,6 +46,9 @@ void LobbyState::exit() {
 void LobbyState::update(float deltaTime) {
     // ClientHub gère automatiquement les packets avec callbacks!
     _client_hub->update();
+    
+    // NOTE: Keyboard input handling moved to main loop
+    // The main application should call handleKeyPress() when keys are detected
     
     // Auto-refresh room list
     auto now = std::chrono::steady_clock::now();
@@ -114,7 +117,7 @@ void LobbyState::setupCallbacks() {
         _selected_room_id = roomId;
         _selected_room_port = port;
         _should_join_room = true;
-        _next_state = GameState::PLAYING;
+        // Don't change _next_state here - let main.cpp handle the transition
     });
     
     // Callback: Room joined
@@ -123,7 +126,7 @@ void LobbyState::setupCallbacks() {
         _selected_room_id = roomId;
         _selected_room_port = port;
         _should_join_room = true;
-        _next_state = GameState::PLAYING;
+        // Don't change _next_state here - let main.cpp handle the transition
     });
     
     // Callback: Error
@@ -150,17 +153,37 @@ void LobbyState::handleKeyPress(int key) {
     }
     
     if (_ui_mode == UIMode::ROOM_LIST) {
+        std::cout << "[LobbyState] handleKeyPress in ROOM_LIST mode, key=" << key 
+                  << " rooms=" << _available_rooms.size() 
+                  << " selectedIdx=" << _selected_index << std::endl;
+        
         if (key == 72 && _selected_index > 0) { // UP
             _selected_index--;
         } else if (key == 80 && _selected_index < static_cast<int>(_available_rooms.size()) - 1) { // DOWN
             _selected_index++;
         } else if (key == 13 && !_available_rooms.empty()) { // ENTER
+            std::cout << "[LobbyState] ENTER pressed with rooms available" << std::endl;
             const auto& room = _available_rooms[_selected_index];
-            if (!room.inGame && room.currentPlayers < room.maxPlayers) {
-                joinRoom(room.roomId);
-            } else {
-                _error_message = "Room is full or in game!";
+            std::cout << "[LobbyState] Selected room: inGame=" << room.inGame 
+                      << " currentPlayers=" << room.currentPlayers 
+                      << " maxPlayers=" << room.maxPlayers << std::endl;
+            
+            // Check if room is full
+            if (room.currentPlayers >= room.maxPlayers) {
+                std::cout << "[LobbyState] Room is full!" << std::endl;
+                _error_message = "Room is full!";
                 _ui_mode = UIMode::ERROR;
+            }
+            // Check if there are enough players (minimum 2 to start)
+            else if (room.currentPlayers < 2) {
+                std::cout << "[LobbyState] Not enough players! Need at least 2 players." << std::endl;
+                _error_message = "Waiting for players... (Need 2+ to start)";
+                _ui_mode = UIMode::ERROR;
+            }
+            // All conditions met, join the room
+            else {
+                std::cout << "[LobbyState] Joining room " << room.roomId << std::endl;
+                joinRoom(room.roomId);
             }
         } else if (key == 67 || key == 99) { // 'C' or 'c'
             _ui_mode = UIMode::CREATE_ROOM;

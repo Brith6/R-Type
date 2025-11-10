@@ -12,16 +12,18 @@ GameServer::GameServer()
     std::cout << "[GAME_SERVER] Initializing..." << std::endl;
     
     // Register components in registry
-    _registry.register_components<Position>();
-    _registry.register_components<Velocity>();
-    _registry.register_components<Health>();
+    _registry.register_components<PositionComponent>();
+    _registry.register_components<VelocityComponent>();
+    _registry.register_components<HealthComponent>();
+    _registry.register_components<DamageComponent>();
     _registry.register_components<Controllable>();
-    _registry.register_components<Damage>();
+    _registry.register_components<BulletOwner>();
+    _registry.register_components<CollisionCooldownComponent>();  // Pour éviter les dégâts multiples
     
     std::cout << "[GAME_SERVER] Components registered" << std::endl;
     
     // Create systems (NO SFML DEPENDENCY!)
-    _movement_system = std::make_unique<MovementSystem>(_registry);
+    _movement_system = std::make_unique<PhysicsSystem>();
     _collision_system = std::make_unique<CollisionSystem>(_registry);
     _shooter_system = std::make_unique<ShooterSystem>(_registry);
     _spawn_system = std::make_unique<SpawnSystem>(_registry);
@@ -38,16 +40,16 @@ size_t GameServer::createPlayer(uint8_t playerId) {
     size_t entity = _registry.spawn_entity();
     
     // Add components
-    _registry.emplace_component<Position>(entity, Position{100.0f, 300.0f});
-    _registry.emplace_component<Velocity>(entity, Velocity{0.0f, 0.0f});
-    _registry.emplace_component<Health>(entity, Health{100, 100});
+    _registry.emplace_component<PositionComponent>(entity, PositionComponent{100.0f, 300.0f});
+    _registry.emplace_component<VelocityComponent>(entity, VelocityComponent{0.0f, 0.0f});
+    _registry.emplace_component<HealthComponent>(entity, HealthComponent{3});  // 3 vies par joueur
     _registry.emplace_component<Controllable>(entity, Controllable{playerId});
     
     // Store mapping
     _player_entities[playerId] = entity;
     
     std::cout << "[GAME_SERVER] Player " << (int)playerId 
-              << " spawned at entity #" << entity << std::endl;
+              << " spawned at entity #" << entity << " with 3 lives" << std::endl;
     
     return entity;
 }
@@ -73,6 +75,9 @@ bool GameServer::hasPlayer(uint8_t playerId) const {
 }
 
 void GameServer::processPlayerInput(uint8_t playerId, uint8_t inputFlags) {
+    std::cerr << "[DEBUG] processPlayerInput ENTRY for player=" << (int)playerId << std::endl;
+    std::cerr.flush();
+    
     auto it = _player_entities.find(playerId);
     if (it == _player_entities.end()) {
         std::cerr << "[GAME_SERVER] WARNING: Player " << (int)playerId
@@ -81,16 +86,31 @@ void GameServer::processPlayerInput(uint8_t playerId, uint8_t inputFlags) {
     }
     size_t entity = it->second;
     
+    std::cerr << "[DEBUG] Found entity=" << entity << " for player=" << (int)playerId << std::endl;
+    std::cerr.flush();
+    
     // Get velocity component
-    auto vel = _registry.get_components<Velocity>().get_ptr(entity);
-    if (!vel) return;
+    try {
+        std::cerr << "[DEBUG] About to call get_components<VelocityComponent>()" << std::endl;
+        std::cerr.flush();
+        
+        auto vel = _registry.get_components<VelocityComponent>().get_ptr(entity);
+        
+        std::cerr << "[DEBUG] get_components returned, checking pointer..." << std::endl;
+        std::cerr.flush();
+        if (!vel) {
+            std::cout << "[DEBUG] VelocityComponent not found on entity " << entity << std::endl;
+            return;
+        }
+        
+        std::cout << "[DEBUG] VelocityComponent found, updating velocity" << std::endl;
     
-    // Movement speed (pixels per second)
-    const float SPEED = 300.0f;
-    
-    // Parse input flags (5 bits: UP DOWN LEFT RIGHT SHOOT)
-    vel->vx = 0.0f;
-    vel->vy = 0.0f;
+        // Movement speed (pixels per second)
+        const float SPEED = 300.0f;
+        
+        // Parse input flags (5 bits: UP DOWN LEFT RIGHT SHOOT)
+        vel->vx = 0.0f;
+        vel->vy = 0.0f;
     
     if (inputFlags & 0x01) {  // UP
         vel->vy = -SPEED;
@@ -105,9 +125,9 @@ void GameServer::processPlayerInput(uint8_t playerId, uint8_t inputFlags) {
         vel->vx = SPEED;
     }
     if (inputFlags & 0x10) {  // SHOOT
-        // Call shooter system
+        // Call shooter system with player ID
         if (_shooter_system) {
-            _shooter_system->shoot(entity);
+            _shooter_system->shoot(entity, playerId);
         }
     }
     
@@ -128,29 +148,53 @@ void GameServer::processPlayerInput(uint8_t playerId, uint8_t inputFlags) {
                   << " shoot=" << ((inputFlags & 0x10) ? "YES" : "NO") 
                   << std::endl;
     }
+    
+    } catch (const std::exception& e) {
+        std::cerr << "[GAME_SERVER] ERROR in processPlayerInput: " << e.what() << std::endl;
+        std::cerr << "[GAME_SERVER] Player: " << (int)playerId << " Entity: " << entity << std::endl;
+    }
 }
 
 void GameServer::update(float deltaTime) {
+    std::cerr << "[DEBUG] GameServer::update() ENTRY dt=" << deltaTime << std::endl;
+    std::cerr.flush();
+    
     if (_game_over) return;
     
     _elapsed_time += deltaTime;
     
-    // 1. MOVEMENT SYSTEM
+    // 1. MOVEMENT SYSTEM (physics)
+    std::cerr << "[DEBUG] About to call movement_system->update()" << std::endl;
+    std::cerr.flush();
     if (_movement_system) {
-        _movement_system->update(deltaTime);
+        _movement_system->update(_registry, deltaTime);
     }
+    std::cerr << "[DEBUG] movement_system->update() completed" << std::endl;
+    std::cerr.flush();
     
     // 2. COLLISION SYSTEM
+    std::cerr << "[DEBUG] About to call collision_system->update()" << std::endl;
+    std::cerr.flush();
     if (_collision_system) {
-        _collision_system->update(deltaTime);
+        _collision_system->update(deltaTime);  // Pass deltaTime pour le cooldown
         
-        // Check if collisions killed players
+        std::cerr << "[DEBUG] collision_system->update() completed" << std::endl;
+        std::cerr.flush();
+        
+        // Check if collisions killed players (Game Over if any player dies)
         for (auto& [playerId, entity] : _player_entities) {
-            auto health = _registry.get_components<Health>().get_ptr(entity);
-            if (health && health->current <= 0) {
-                std::cout << "[GAME_SERVER] Player " << (int)playerId 
-                          << " died!" << std::endl;
+            std::cerr << "[DEBUG] Checking health for player " << (int)playerId << " entity " << entity << std::endl;
+            std::cerr.flush();
+            auto health = _registry.get_components<HealthComponent>().get_ptr(entity);
+            if (health && health->hp <= 0) {
+                std::cout << "[GAME_SERVER] ========================================" << std::endl;
+                std::cout << "[GAME_SERVER] GAME OVER! Player " << (int)playerId 
+                          << " died (0 lives remaining)!" << std::endl;
+                std::cout << "[GAME_SERVER] ========================================" << std::endl;
                 _game_over = true;
+            } else if (health) {
+                std::cout << "[GAME_SERVER] Player " << (int)playerId 
+                          << " HP: " << health->hp << "/3" << std::endl;
             }
         }
     }
@@ -189,10 +233,10 @@ void GameServer::spawnEnemy() {
     // Random Y position (between 50 and 550)
     float y = 50.0f + (rand() % 500);
     
-    _registry.emplace_component<Position>(entity, Position{1920.0f, y});
-    _registry.emplace_component<Velocity>(entity, Velocity{-200.0f, 0.0f});
-    _registry.emplace_component<Health>(entity, Health{50, 50});
-    _registry.emplace_component<Damage>(entity, Damage{10});
+    _registry.emplace_component<PositionComponent>(entity, PositionComponent{1920.0f, y});
+    _registry.emplace_component<VelocityComponent>(entity, VelocityComponent{-200.0f, 0.0f});
+    _registry.emplace_component<HealthComponent>(entity, HealthComponent{1});  // 1 HP - tué en 1 balle
+    _registry.emplace_component<DamageComponent>(entity, DamageComponent{1});  // 1 dégât - joueur survit 3 hits
     
     std::cout << "[GAME_SERVER] Enemy spawned at y=" << y << std::endl;
     
@@ -203,8 +247,8 @@ void GameServer::checkGameOver() {
     // Check if all players are dead
     bool allDead = true;
     for (auto& [playerId, entity] : _player_entities) {
-    auto health = _registry.get_components<Health>().get_ptr(entity);
-        if (health && health->current > 0) {
+        auto health = _registry.get_components<HealthComponent>().get_ptr(entity);
+        if (health && health->hp > 0) {
             allDead = false;
             break;
         }

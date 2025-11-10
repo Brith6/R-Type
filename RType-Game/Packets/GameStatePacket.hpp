@@ -18,12 +18,13 @@
 struct EntitySnapshot {
     uint32_t entityId;
     uint8_t type;  // 0=Player, 1=Enemy, 2=Projectile, 3=PowerUp
+    uint8_t playerId;  // ID du joueur propriétaire (pour type=0, Player)
     float x, y;
     float rotation;
     int health;
 
     EntitySnapshot()
-        : entityId(0), type(0), x(0), y(0), rotation(0), health(0) {}
+        : entityId(0), type(0), playerId(255), x(0), y(0), rotation(0), health(0) {}
 };
 
 /**

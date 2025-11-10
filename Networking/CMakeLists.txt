@@ -35,12 +35,15 @@ target_include_directories(r-type_server PRIVATE
 target_link_libraries(r-type_server PRIVATE
     rtype_game_lib
     game_engine
+    collision_system
+    physics_system
     Boost::system
     Boost::thread
     lz4::lz4
     ZLIB::ZLIB
     sfml::sfml
     pthread
+    ${CMAKE_DL_LIBS}
 )
 
 # ============================================
@@ -65,6 +68,7 @@ target_link_libraries(r-type_client PRIVATE
     Boost::thread
     lz4::lz4
     ZLIB::ZLIB
+    sfml::sfml
     pthread
 )
 

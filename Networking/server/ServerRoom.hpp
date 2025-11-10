@@ -78,6 +78,7 @@ class ServerRoom : public std::enable_shared_from_this<ServerRoom>, Spawn {
             std::chrono::steady_clock::time_point lastHeartbeat;
             uint32_t duplicateCount{0};
             uint32_t outOfOrderCount{0};
+            bool readyToStart{false};  // AJOUT: flag pour savoir si le joueur est prêt
         };
         std::unordered_map<uint8_t, ClientInfo> _clientsInfo;
         

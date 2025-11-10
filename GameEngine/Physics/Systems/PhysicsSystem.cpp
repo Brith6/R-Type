@@ -11,13 +11,19 @@ void PhysicsSystem::update(registry &r, float deltaTime) {
 }
 
 void PhysicsSystem::applyGravity(registry &r, float deltaTime) {
-    view <VelocityComponent, GravityComponent> gravityView(r);
-    for (auto entity : gravityView) {
-        auto& vel = r.get_components<VelocityComponent>()[entity];
-        const auto& grav = r.get_components<GravityComponent>()[entity];
+    // Check if GravityComponent is registered before using it
+    try {
+        view <VelocityComponent, GravityComponent> gravityView(r);
+        for (auto entity : gravityView) {
+            auto& vel = r.get_components<VelocityComponent>()[entity];
+            const auto& grav = r.get_components<GravityComponent>()[entity];
 
-        vel.vx += grav.fx * deltaTime;
-        vel.vy += grav.fy * deltaTime;
+            vel.vx += grav.fx * deltaTime;
+            vel.vy += grav.fy * deltaTime;
+        }
+    } catch (const std::runtime_error&) {
+        // GravityComponent not registered - skip gravity (headless server mode)
+        return;
     }
 }
 
@@ -26,28 +32,41 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
     std::vector<registry::entity_t> entitiesToRemove;
 
     for (auto entity : movementView) {
-        // Ignorer les entités STATIC
-        if (r.get_components<RigidbodyComponent>().has(entity) && 
-            r.get_components<RigidbodyComponent>()[entity].type == PhysicsType::STATIC) {
-            continue;
+        // Check if RigidbodyComponent exists before using it
+        try {
+            // Ignorer les entités STATIC
+            if (r.get_components<RigidbodyComponent>().has(entity) && 
+                r.get_components<RigidbodyComponent>()[entity].type == PhysicsType::STATIC) {
+                continue;
+            }
+        } catch (const std::runtime_error&) {
+            // RigidbodyComponent not registered - skip check (headless mode)
         }
         
         auto& pos = r.get_components<PositionComponent>()[entity];
         auto& vel = r.get_components<VelocityComponent>()[entity];
 
         // Appliquer l'accélération si elle existe
-        if (r.get_components<AccelerationComponent>().has(entity)) {
-            auto& acc = r.get_components<AccelerationComponent>()[entity];
-            vel.vx += acc.ax * deltaTime;
-            vel.vy += acc.ay * deltaTime;
+        try {
+            if (r.get_components<AccelerationComponent>().has(entity)) {
+                auto& acc = r.get_components<AccelerationComponent>()[entity];
+                vel.vx += acc.ax * deltaTime;
+                vel.vy += acc.ay * deltaTime;
+            }
+        } catch (const std::runtime_error&) {
+            // AccelerationComponent not registered - skip (headless mode)
         }
 
         // Appliquer la friction UNIQUEMENT si l'entité a de la gravité
         // (c'est-à-dire qu'elle est affectée par les forces)
-        if (r.get_components<GravityComponent>().has(entity)) {
-            const float friction = 0.98f;
-            vel.vx *= friction;
-            vel.vy *= friction;
+        try {
+            if (r.get_components<GravityComponent>().has(entity)) {
+                const float friction = 0.98f;
+                vel.vx *= friction;
+                vel.vy *= friction;
+            }
+        } catch (const std::runtime_error&) {
+            // GravityComponent not registered - skip friction (headless mode)
         }
 
         // Mettre à jour la position
@@ -55,16 +74,20 @@ void PhysicsSystem::updateMovement(registry &r, float deltaTime) {
         pos.y += vel.vy * deltaTime;
 
         // Gérer les limites
-        if (r.get_components<BoundaryComponent>().has(entity)) {
-            auto& bound = r.get_components<BoundaryComponent>()[entity];
-            bool outOfBounds = (pos.x < bound.minX || pos.x > bound.maxX ||
-                pos.y < bound.minY || pos.y > bound.maxY);
-            
-            if (outOfBounds && bound.behavior == BoundaryBehavior::DIE) {
-                entitiesToRemove.push_back(entity);
-                continue;
+        try {
+            if (r.get_components<BoundaryComponent>().has(entity)) {
+                auto& bound = r.get_components<BoundaryComponent>()[entity];
+                bool outOfBounds = (pos.x < bound.minX || pos.x > bound.maxX ||
+                    pos.y < bound.minY || pos.y > bound.maxY);
+                
+                if (outOfBounds && bound.behavior == BoundaryBehavior::DIE) {
+                    entitiesToRemove.push_back(entity);
+                    continue;
+                }
+                handleBoundary(pos, vel, bound);
             }
-            handleBoundary(pos, vel, bound);
+        } catch (const std::runtime_error&) {
+            // BoundaryComponent not registered - skip boundaries (headless mode)
         }
     }
     

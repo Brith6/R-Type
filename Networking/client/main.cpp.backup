@@ -1,0 +1,524 @@
+/*
+** EPITECH PROJECT, 2025
+** Networking [WSL: Ubuntu]
+** File description:
+** R-Type Client with Menu, Lobby and Game
+*/
+
+#include <iostream>
+#include <boost/asio.hpp>
+#include <thread>
+#include <memory>
+#include <chrono>
+#include <dlfcn.h>
+
+// Networking
+#include "ClientHub.hpp"
+#include "ClientRoom.hpp"
+
+// Game States
+#include "../../RType-Game/States/GameStateManager.hpp"
+#include "../../RType-Game/States/MenuState.hpp"
+#include "../../RType-Game/States/LobbyState.hpp"
+#include "../../RType-Game/States/PlayingState.hpp"
+
+// Graphics and Input
+#include "../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp"
+#include "../../GameEngine/Graphic/Systems/InputManager.hpp"
+
+// Registry and Components
+#include "../../GameEngine/Registry/Registry.hpp"
+#include "../../GameEngine/Registry/SystemLoader.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Transform.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Drawable.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Text.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Camera.hpp"
+#include "../../GameEngine/Physics/Components/Movement.hpp"
+#include "../../GameEngine/Physics/Components/Physics.hpp"
+#include "../../GameEngine/Physics/Components/Collider.hpp"
+#include "../../RType-Game/Components/Player.hpp"
+#include "../../RType-Game/Components/Enemy.hpp"
+#include "../../RType-Game/Components/Projectile.hpp"
+#include "../../RType-Game/Components/Tag.hpp"
+
+typedef graphics::IGraphicsBackend* (*CreateBackendFunc)();
+typedef void (*DestroyBackendFunc)(graphics::IGraphicsBackend*);
+typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*);
+
+typedef graphics::IGraphicsBackend* (*CreateBackendFunc)();
+typedef void (*DestroyBackendFunc)(graphics::IGraphicsBackend*);
+typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*);
+
+int main(int ac, char** av) {
+    if (ac != 3) {
+        std::cerr << "Usage: ./r-type_client <ip> <port>" << std::endl;
+        return 84;
+    }
+
+    void* backendHandle = nullptr;
+    void* renderHandle = nullptr;
+    graphics::IGraphicsBackend* backend = nullptr;
+    
+    std::string serverHost = av[1];
+    unsigned short serverPort = static_cast<unsigned short>(std::atoi(av[2]));
+    
+    std::cout << "\n========================================" << std::endl;
+    std::cout << "    R-TYPE CLIENT - MULTIPLAYER" << std::endl;
+    std::cout << "========================================" << std::endl;
+    std::cout << "Server: " << serverHost << ":" << serverPort << std::endl;
+    std::cout << "========================================\n" << std::endl;
+
+    try {
+        SystemLoader loader;
+        registry reg;
+        
+        // Register all components
+        reg.register_components<component::transform>();
+        reg.register_components<component::Drawable>();
+        reg.register_components<component::Text>();
+        reg.register_components<component::Camera>();
+        reg.register_components<PositionComponent>();
+        reg.register_components<VelocityComponent>();
+        reg.register_components<AccelerationComponent>();
+        reg.register_components<GravityComponent>();
+        reg.register_components<RigidbodyComponent>();
+        reg.register_components<BoundaryComponent>();
+        reg.register_components<ColliderComponent>();
+        reg.register_components<HealthComponent>();
+        reg.register_components<DamageComponent>();
+        reg.register_components<game::PlayerComponent>();
+        reg.register_components<game::EnemyComponent>();
+        reg.register_components<game::MovementPatternComponent>();
+        reg.register_components<game::ProjectileComponent>();
+        reg.register_components<game::PlayerTag>();
+        reg.register_components<game::EnemyTag>();
+        reg.register_components<game::ProjectileTag>();
+        reg.register_components<game::PowerUpTag>();
+        reg.register_components<game::ObstacleTag>();
+        std::cout << "✓ Components registered" << std::endl;
+        
+        // Load graphics backend
+        backendHandle = dlopen("./LibEngine/Backends/sfml_backend.so", RTLD_NOW | RTLD_GLOBAL);
+        if (!backendHandle)
+            throw std::runtime_error(std::string("Backend load failed: ") + dlerror());
+        
+        auto create_backend = (CreateBackendFunc)dlsym(backendHandle, "create_backend");
+        if (!create_backend)
+            throw std::runtime_error("create_backend not found");
+        
+        backend = create_backend();
+        if (!backend)
+            throw std::runtime_error("Backend creation failed");
+        
+        backend->init(1200, 800, "R-Type - Multiplayer Client");
+        std::cout << "✓ Window created (1200x800)" << std::endl;
+        
+        // Setup input backend
+        auto get_input_backend = (GetInputBackendFunc)dlsym(backendHandle, "get_input_backend");
+        if (!get_input_backend)
+            throw std::runtime_error("get_input_backend not found");
+        
+        input::IInputBackend* inputBackend = get_input_backend(backend);
+        if (!inputBackend)
+            throw std::runtime_error("Input backend failed");
+        
+        input::InputManager& inputMgr = input::InputManager::getInstance();
+        inputMgr.setBackend(inputBackend);
+        
+        // Create input actions
+        inputMgr.createAction("MoveUp");
+        inputMgr.createAction("MoveDown");
+        inputMgr.createAction("MoveLeft");
+        inputMgr.createAction("MoveRight");
+        inputMgr.createAction("Shoot");
+        inputMgr.createAction("Pause");
+        
+        inputMgr.bindKey("MoveUp", input::Key::Z);
+        inputMgr.bindKey("MoveUp", input::Key::Up);
+        inputMgr.bindKey("MoveDown", input::Key::S);
+        inputMgr.bindKey("MoveDown", input::Key::Down);
+        inputMgr.bindKey("MoveLeft", input::Key::Q);
+        inputMgr.bindKey("MoveLeft", input::Key::Left);
+        inputMgr.bindKey("MoveRight", input::Key::D);
+        inputMgr.bindKey("MoveRight", input::Key::Right);
+        inputMgr.bindKey("Shoot", input::Key::Space);
+        inputMgr.bindKey("Pause", input::Key::Escape);
+        std::cout << "✓ Input configured" << std::endl;
+        
+        // Load render system
+        renderHandle = dlopen("./LibEngine/Systems/render_system.so", RTLD_NOW);
+        if (!renderHandle)
+            throw std::runtime_error(std::string("Render system load failed: ") + dlerror());
+        
+        auto set_backend = (void(*)(graphics::IGraphicsBackend*))dlsym(renderHandle, "set_graphics_backend");
+        if (!set_backend)
+            throw std::runtime_error("set_graphics_backend not found");
+        set_backend(backend);
+        
+        auto register_render = (void(*)(registry&))dlsym(renderHandle, "register_systems");
+        if (!register_render)
+            throw std::runtime_error("register_systems not found");
+        register_render(reg);
+        std::cout << "✓ Render system loaded" << std::endl;
+        
+        // Load input system
+        loader.loadPlugin("./LibEngine/Systems/input_system.so", reg);
+        std::cout << "✓ Input system loaded" << std::endl;
+        
+        // Create state manager and start with MENU
+        GameStateManager stateManager;
+        stateManager.pushState(std::make_unique<MenuState>(reg, backend));
+        
+        std::cout << "\n=== R-Type Client Ready ===" << std::endl;
+        std::cout << "Controls:" << std::endl;
+        std::cout << "  Menu: Z/S or ↑/↓ to navigate, Enter to select" << std::endl;
+        std::cout << "  Game: Z/Q/S/D or arrows to move, Space to shoot, Escape to menu" << std::endl;
+        std::cout << "========================================\n" << std::endl;
+        
+        using clock = std::chrono::high_resolution_clock;
+        auto lastTime = clock::now();
+        
+        static boost::asio::io_context hub_io;
+        LobbyState* currentLobby = nullptr;
+        
+        // Main game loop: MENU → LOBBY → GAME
+        while (backend->isOpen() && stateManager.isRunning()) {
+            auto currentTime = clock::now();
+            std::chrono::duration<float> elapsed = currentTime - lastTime;
+            float deltaTime = elapsed.count();
+            lastTime = currentTime;
+            
+            if (deltaTime > 0.1f) deltaTime = 0.1f;
+            
+            GameState previousState = stateManager.getCurrentState();
+            
+            // Update current state
+            stateManager.update(deltaTime);
+            
+            GameState newState = stateManager.getCurrentState();
+            
+            // Handle state transitions
+            if (newState != previousState && newState != GameState::QUIT) {
+                std::cout << "\n========================================" << std::endl;
+                std::cout << "[CLIENT] State transition: " << (int)previousState << " → " << (int)newState << std::endl;
+                std::cout << "========================================\n" << std::endl;
+                
+                // MENU → LOBBY transition
+                if (newState == GameState::PLAYING) {
+                    std::cout << "[CLIENT] >>> Transitioning to LOBBY <<<" << std::endl;
+                    
+                    auto hub = std::make_shared<ClientHub>(hub_io);
+                    
+                    std::cout << "[CLIENT] Connecting to " << serverHost << ":" << serverPort << "..." << std::endl;
+                    
+                    if (!hub->connect(serverHost, serverPort)) {
+                        std::cerr << "[CLIENT] Connection failed! Returning to menu..." << std::endl;
+                        stateManager.changeState(std::make_unique<MenuState>(reg, backend));
+                    } else {
+                        std::cout << "[CLIENT] Connected! Logging in..." << std::endl;
+                        
+                        hub->login("Player", "password");
+                        
+                        // Wait for login response
+                        for (int i = 0; i < 20; i++) {
+                            hub->update();
+                            hub_io.poll();
+                            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                        }
+                        
+                        std::cout << "[CLIENT] Launching LOBBY..." << std::endl;
+                        
+                        stateManager.setCurrentState(GameState::LOBBY);
+                        auto lobbyState = std::make_unique<LobbyState>(hub, backend);
+                        currentLobby = lobbyState.get();
+                        stateManager.changeState(std::move(lobbyState));
+                    }
+                }
+                
+                // LOBBY → GAME transition
+                if (newState == GameState::LOBBY && previousState == GameState::PLAYING) {
+                    std::cout << "[CLIENT] >>> LOBBY → GAME transition detected <<<" << std::endl;
+                    
+                    if (currentLobby && currentLobby->shouldJoinRoom()) {
+                        auto [roomId, gamePort] = currentLobby->getRoomToJoin();
+                        
+                        std::cout << "[CLIENT] Launching GAME on port " << gamePort << "..." << std::endl;
+                        
+                        // Close current window
+                        backend->close();
+                        
+                        // Launch game in new process
+                        boost::asio::io_context game_io;
+                        auto guard = boost::asio::make_work_guard(game_io);
+                        
+                        ClientRoom client_room(game_io, serverHost, gamePort);
+                        
+                        std::thread net_thread([&game_io]() {
+                            game_io.run();
+                        });
+                        
+                        client_room.run();
+                        
+                        game_io.stop();
+                        if (net_thread.joinable())
+                            net_thread.join();
+                        
+                        // Exit after game
+                        stateManager.stop();
+                    }
+                }
+            }
+            
+            // Poll hub network events when in lobby
+            if (stateManager.getCurrentState() == GameState::LOBBY) {
+                hub_io.poll();
+            }
+            
+            stateManager.render();
+            
+            std::this_thread::sleep_for(std::chrono::milliseconds(16));
+        }
+        
+        std::cout << "\n[CLIENT] Shutting down..." << std::endl;
+        
+        // Cleanup
+        if (renderHandle) {
+            auto destroy_render = (void(*)())dlsym(renderHandle, "cleanup_systems");
+            if (destroy_render) destroy_render();
+            dlclose(renderHandle);
+        }
+        
+        if (backendHandle) {
+            auto destroy_backend = (DestroyBackendFunc)dlsym(backendHandle, "destroy_backend");
+            if (destroy_backend && backend) destroy_backend(backend);
+            dlclose(backendHandle);
+        }
+        
+        std::cout << "[CLIENT] Goodbye!" << std::endl;
+        
+    } catch (std::exception& e) {
+        std::cerr << "Exception: " << e.what() << std::endl;
+        return 84;
+    }
+
+    return 0;
+}
+                _hub->requestRoomList();
+            } else {
+                std::cerr << "[LOBBY] ✗ Login failed: " << message << std::endl;
+            }
+        });
+
+        _hub.setRoomListCallback([this](const std::vector<RoomInfo>& rooms) {
+            if (_in_lobby) {
+                // Update player count from current room
+                for (const auto& room : rooms) {
+                    if (room.roomId == _room_id) {
+                        int old_count = _player_count;
+                        _player_count = room.currentPlayers;
+                        if (_player_count != old_count) {
+                            std::cout << "\n[LOBBY] Player count updated: " << _player_count << "/4" << std::endl;
+                            if (_player_count >= 2 && old_count < 2) {
+                                std::cout << "[LOBBY] ✓ Enough players! Type 'start' to begin." << std::endl;
+                            }
+                        }
+                        break;
+                    }
+                }
+            } else {
+                // Initial room list display
+                std::cout << "\n========================================" << std::endl;
+                std::cout << "           AVAILABLE ROOMS" << std::endl;
+                std::cout << "========================================" << std::endl;
+                if (rooms.empty()) {
+                    std::cout << "No rooms available. Creating one..." << std::endl;
+                    _hub.createRoom("Game Room");
+                } else {
+                    for (size_t i = 0; i < rooms.size(); ++i) {
+                        std::cout << "[" << i << "] Room ID: " << rooms[i].roomId 
+                                  << " | Players: " << rooms[i].currentPlayers << "/" << rooms[i].maxPlayers << std::endl;
+                    }
+                    std::cout << "\n[LOBBY] Joining first available room..." << std::endl;
+                    _room_id = rooms[0].roomId;
+                    _hub.joinRoom(_room_id);
+                }
+                std::cout << "========================================\n" << std::endl;
+            }
+        });
+
+        _hub.setRoomCreatedCallback([this](uint32_t roomId, uint16_t port) {
+            std::cout << "[LOBBY] ✓ Room created! ID: " << roomId << " Port: " << port << std::endl;
+            _room_id = roomId;
+            _game_port = port;
+            _in_lobby = true;
+            _player_count = 1; // We are the first player
+            enterLobbyWaitingRoom();
+        });
+
+        _hub.setRoomJoinedCallback([this](uint32_t roomId, uint16_t port) {
+            std::cout << "\n========================================" << std::endl;
+            std::cout << "[LOBBY] ✓ Successfully joined room " << roomId << "!" << std::endl;
+            std::cout << "[LOBBY] Game server port: " << port << std::endl;
+            std::cout << "========================================\n" << std::endl;
+            _game_port = port;
+            _room_id = roomId;
+            _in_lobby = true;
+            enterLobbyWaitingRoom();
+        });
+
+        _hub.setErrorCallback([](const std::string& error) {
+            std::cerr << "[LOBBY] ✗ Error: " << error << std::endl;
+        });
+
+        // Connect to hub
+        std::cout << "[LOBBY] Connecting to " << _host << ":" << _port << "..." << std::endl;
+        if (!_hub.connect(_host, _port)) {
+            std::cerr << "[LOBBY] Failed to connect to server!" << std::endl;
+            return false;
+        }
+        std::cout << "[LOBBY] ✓ Connected to hub!" << std::endl;
+
+        // Login
+        std::cout << "[LOBBY] Logging in..." << std::endl;
+        _hub.login("Player", "password");
+
+        return true;
+    }
+
+    void run() {
+        // Network loop - wait until game should start
+        while (!_should_start_game) {
+            _io_context.poll();
+            _hub.update();
+            
+            // If in lobby, check for input
+            if (_in_lobby) {
+                checkLobbyInput();
+            }
+            
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
+
+        // Launch game
+        if (_should_start_game && _game_port > 0) {
+            launchGame(_game_port);
+        }
+    }
+
+private:
+    void enterLobbyWaitingRoom() {
+        std::cout << "\n========================================" << std::endl;
+        std::cout << "          WAITING ROOM" << std::endl;
+        std::cout << "========================================" << std::endl;
+        std::cout << "Players in room: " << _player_count << "/4" << std::endl;
+        std::cout << "\nWaiting for more players..." << std::endl;
+        std::cout << "Type 'start' when ready (min 2 players)" << std::endl;
+        std::cout << "Type 'status' to see player count" << std::endl;
+        std::cout << "========================================\n" << std::endl;
+        
+        // Request room updates periodically
+        _hub.requestRoomList();
+    }
+    
+    void checkLobbyInput() {
+        // Check if there's input available (non-blocking)
+        fd_set readfds;
+        FD_ZERO(&readfds);
+        FD_SET(STDIN_FILENO, &readfds);
+        
+        struct timeval timeout;
+        timeout.tv_sec = 0;
+        timeout.tv_usec = 0;
+        
+        if (select(STDIN_FILENO + 1, &readfds, nullptr, nullptr, &timeout) > 0) {
+            std::string input;
+            std::getline(std::cin, input);
+            
+            if (input == "start") {
+                if (_player_count >= 2) {
+                    std::cout << "\n[LOBBY] Starting game with " << _player_count << " players!" << std::endl;
+                    _should_start_game = true;
+                } else {
+                    std::cout << "[LOBBY] Need at least 2 players to start (currently: " << _player_count << ")" << std::endl;
+                }
+            } else if (input == "status") {
+                std::cout << "[LOBBY] Current players: " << _player_count << "/4" << std::endl;
+                _hub.requestRoomList();
+            }
+        }
+        
+        // Periodically request room list to update player count
+        static auto last_update = std::chrono::steady_clock::now();
+        auto now = std::chrono::steady_clock::now();
+        if (std::chrono::duration_cast<std::chrono::seconds>(now - last_update).count() >= 2) {
+            _hub.requestRoomList();
+            last_update = now;
+        }
+    }
+
+    void launchGame(uint16_t port) {
+        std::cout << "\n========================================" << std::endl;
+        std::cout << "       LAUNCHING GAME SESSION" << std::endl;
+        std::cout << "========================================\n" << std::endl;
+
+        try {
+            boost::asio::io_context io_game;
+            auto guard = boost::asio::make_work_guard(io_game);
+
+            ClientRoom client_room(io_game, _host, port);
+
+            std::thread net_thread([&io_game]() {
+                io_game.run();
+            });
+
+            client_room.run();
+
+            std::cout << "\n========================================" << std::endl;
+            std::cout << "[GAME] Game session ended." << std::endl;
+            std::cout << "========================================\n" << std::endl;
+            
+            io_game.stop();
+            if (net_thread.joinable())
+                net_thread.join();
+        } catch (const std::exception& e) {
+            std::cerr << "[GAME] Exception: " << e.what() << std::endl;
+        }
+    }
+
+    boost::asio::io_context& _io_context;
+    ClientHub _hub;
+    std::string _host;
+    unsigned short _port;
+    bool _logged_in;
+    uint32_t _room_id;
+    uint16_t _game_port;
+    bool _should_start_game;
+    bool _in_lobby;
+    int _player_count;
+};
+
+int main(int ac, char** av) {
+    if (ac != 3) {
+        std::cerr << "Usage: ./r-type_client <ip> <port>" << std::endl;
+        return 84;
+    }
+
+    try {
+        boost::asio::io_context io_context;
+        unsigned short port = static_cast<unsigned short>(std::atoi(av[2]));
+        
+        LobbyClient client(io_context, av[1], port);
+        
+        if (!client.start()) {
+            return 84;
+        }
+        
+        client.run();
+        
+    } catch (std::exception& e) {
+        std::cerr << "Exception : " << e.what() << std::endl;
+        return 84;
+    }
+
+    return 0;
+}

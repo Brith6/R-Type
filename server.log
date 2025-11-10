@@ -1,0 +1,122 @@
+[SERVER HUB]: Creation (Port = 46593).
+ ----> [SERVER HUB PORT]: Use this command to connect:
+ ----> ./r-type_client 127.0.0.1 <PORT_FROM_ABOVE>
+[SERVER HUB]: Start accept.
+ ----> [SRVER HUB]: Server in progress.
+[SERVER HUB]: New connection accepted.
+[SERVER HUB]: Start accept.
+[SERVER HUB]: Read connection.
+[SERVER HUB]: Message received (43 bytes)
+[SERVER HUB]: login -> User: Player Password: password Game: rtype.
+[ROOM][0]: Creation (pid = 0).
+[GAME_SERVER] Initializing...
+[GAME_SERVER] Components registered
+[COLLISION_SYSTEM]: Initialized
+[SHOOTER_SYSTEM] Initialized (speed=800, damage=25, rate=5/s)
+[GAME_SERVER] Systems created
+[GAME_SERVER] Ready!
+[SERVER_ROOM] GameServer initialized
+ -> [SERVER ROOM][0]: Creation (port = 47658).
+ ----> [ROOM][0]: Game in progress.
+ ----> [ROOM][0]: Async operations started.
+=== [SERVER ROOM]: Track parent. ===
+[SERVER ROOM][0] : port = 47658
+[SERVER HUB]: Created room idx=0 on port=47658
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 60 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 120 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 180 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 240 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 300 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 360 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 420 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 480 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 540 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 600 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 660 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 720 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 780 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 840 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 900 - 0 entities sent to 0 clients
+[SERVER] Broadcast frame 960 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER HUB]: New connection accepted.
+[SERVER HUB]: Start accept.
+[SERVER HUB]: Read connection.
+[SERVER HUB]: Message received (43 bytes)
+[SERVER HUB]: login -> User: Player Password: password Game: rtype.
+[SERVER HUB]: Reusing room idx=0 on port=47658 (2/4)
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 1020 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 1080 - 0 entities sent to 0 clients
+[SERVER HUB]: Message received (23 bytes)
+[ServerHub] Client joins room: 1000
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER ROOM] Incoming packet from 127.0.0.1:48962 (raw_size=20)
+[SERVER ROOM] Known clients: [0]=<empty> [1]=<empty> [2]=<empty> [3]=<empty>
+[SERVER] New client registered at slot 0 (127.0.0.1:48962)
+[SERVER] Creating player entity for ID 0
+[GAME_SERVER] Creating player entity for ID 0
+[GAME_SERVER] Player 0 spawned at entity #0
+[SERVER] Player 0 entity created: 0
+[SERVER] Player 0 is READY
+[SERVER] Ready status: 1/1 players ready
+[SERVER] Broadcast frame 1140 - 1 entities sent to 1 clients
+[SERVER HUB]: Message received (19 bytes)
+[ServerHub] Client requests room list
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER] Broadcast frame 1200 - 1 entities sent to 1 clients
+[SERVER ROOM] Incoming packet from 127.0.0.1:48962 (raw_size=30)
+[SERVER ROOM] Known clients: [0]=127.0.0.1:48962 [1]=<empty> [2]=<empty> [3]=<empty>
+[SERVER] Broadcast frame 1260 - 1 entities sent to 1 clients
+[SERVER HUB]: Message received (23 bytes)
+[ServerHub] Client joins room: 1000
+[SERVER HUB]: Message sended.
+[SERVER HUB]: Read connection.
+[SERVER ROOM] Incoming packet from 127.0.0.1:33130 (raw_size=20)
+[SERVER ROOM] Known clients: [0]=127.0.0.1:48962 [1]=<empty> [2]=<empty> [3]=<empty>
+[SERVER] New client registered at slot 1 (127.0.0.1:33130)
+[SERVER] Creating player entity for ID 1
+[GAME_SERVER] Creating player entity for ID 1
+[GAME_SERVER] Player 1 spawned at entity #1
+[SERVER] Player 1 entity created: 1
+[SERVER] Player 1 is READY
+[SERVER] Ready status: 2/2 players ready
+[SERVER] *** ALL PLAYERS READY - STARTING GAME FOR EVERYONE! ***
+[SERVER] START_GAME sent to player 0 (23 bytes)
+[SERVER] START_GAME sent to player 1 (23 bytes)
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Component is not registered.
+[SERVER HUB]: Client disconnected properly.
+[SERVER HUB]: Client disconnected properly.

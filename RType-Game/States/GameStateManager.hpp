@@ -6,6 +6,7 @@
 
 enum class GameState {
     MENU,
+    LOBBY,
     PLAYING,
     PAUSED,
     GAME_OVER,

@@ -1,5 +1,6 @@
 // GameEngine/Physics/Systems/ShooterSystem.cpp
 #include "ShooterSystem.hpp"
+#include "../../../RType-Game/Components/BulletOwner.hpp"
 
 ShooterSystem::ShooterSystem(registry& registry)
     : _registry(registry)
@@ -12,7 +13,7 @@ ShooterSystem::ShooterSystem(registry& registry)
               << "/s)" << std::endl;
 }
 
-void ShooterSystem::shoot(size_t shooterEntity) {
+void ShooterSystem::shoot(size_t shooterEntity, uint8_t owner_id) {
     // Check cooldown
     if (!canShoot(shooterEntity)) {
         return;  // Too soon!
@@ -20,26 +21,30 @@ void ShooterSystem::shoot(size_t shooterEntity) {
     
     // Get shooter position
     auto &pos = _registry.get_components<PositionComponent>();
-    auto &shoot = _registry.get_components<ShooterSystem>();
     if (!pos.has(shooterEntity)) {
         std::cerr << "[SHOOTER_SYSTEM] ERROR: Entity " << shooterEntity 
                   << " has no Position!" << std::endl;
         return;
     }
+    
     size_t bullet = _registry.spawn_entity();
+    
     // Bullet spawns slightly ahead of shooter
     PositionComponent bulletPos = {pos[shooterEntity].x + 40.0f, pos[shooterEntity].y};
     VelocityComponent bulletVel = {_bullet_speed, 0.0f};
-    DamageComponent bulletDamagepower = {1};
+    DamageComponent bulletDamage = {_bullet_damage};
+    BulletOwner bulletOwner(owner_id);
+    
     this->_registry.emplace_component<PositionComponent>(bullet, bulletPos);
     this->_registry.emplace_component<VelocityComponent>(bullet, bulletVel);
-    this->_registry.emplace_component<DamageComponent>(bullet, bulletDamagepower);
+    this->_registry.emplace_component<DamageComponent>(bullet, bulletDamage);
+    this->_registry.emplace_component<BulletOwner>(bullet, bulletOwner);
+    
     // Update cooldown
     _last_shot[shooterEntity] = std::chrono::steady_clock::now();
     
-    std::cout << "[SHOOTER_SYSTEM] Bullet #" << bullet << " fired from entity " 
-              << shooterEntity << " at (" << bulletPos.x << ", " << bulletPos.y 
-              << ")" << std::endl;
+    std::cout << "[SHOOTER] Bullet fired from entity " << shooterEntity 
+              << " (owner=" << (int)owner_id << ")" << std::endl;
 }
 
 bool ShooterSystem::canShoot(size_t entity) {

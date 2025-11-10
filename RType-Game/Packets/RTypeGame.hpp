@@ -28,7 +28,9 @@ private:
     // Client-side copy of server state (network-driven)
     registry _client_registry;
     bool _network_mode;
+    bool _game_started;  // True when START_GAME packet received, false initially
     uint32_t _last_received_frame;
+    uint8_t _my_player_id;  // Store our own player ID from LoginResponse
     // Mapping serveur entityId -> client registry entity
     std::unordered_map<uint32_t, registry::entity_t> _entity_map;
     
@@ -38,6 +40,7 @@ private:
     std::mutex _outgoingMutex;
     
     // Optimization: track last input state to avoid sending duplicate idle INPUT packets
+    bool _first_input_sent{false};  // Ensure at least one INPUT packet is sent to register
     bool _last_moveUp{false};
     bool _last_moveDown{false};
     bool _last_moveLeft{false};
@@ -61,6 +64,7 @@ private:
     // Packet processing
     void processIncomingPackets();
     void generateGameStatePacket();
+    void createNetworkBackground();  // Create background in network mode
 
 public:
     // Le constructeur est simple : il prend un backend, qui peut être nullptr.
@@ -84,6 +88,8 @@ public:
     void applyGameState(const GameStatePacket& gameState);
 public:
     void enableNetworkMode(bool enable) { _network_mode = enable; }
+    void setGameStarted(bool started) { _game_started = started; }
+    bool isGameStarted() const { return _game_started; }
     registry& getClientRegistry() { return _client_registry; }
 };
 

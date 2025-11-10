@@ -216,7 +216,7 @@ void PlayingState::spawnProjectile() {
     // Drawable
     component::Drawable drawable;
     drawable.texturePath = "Assets/Textures/Bullet/bullet_1.png";
-    drawable.tint = {255, 255, 100, 255};
+    drawable.tint = {255, 255, 255, 255};
     drawable.visible = true;
     drawable.layer = 2;
     drawable.isAnimated = false;
@@ -227,9 +227,9 @@ void PlayingState::spawnProjectile() {
     drawable.flipVertical = false;
     _registry.emplace_component<component::Drawable>(projectile, drawable);
     
-    // Physique (PhysicsSystem déplace automatiquement)
+    // Physique (PhysicsSystem déplace automatiquement) - vitesse augmentée
     _registry.emplace_component<PositionComponent>(projectile, PositionComponent{projX, projY});
-    _registry.emplace_component<VelocityComponent>(projectile, VelocityComponent{400.f, 0.f});
+    _registry.emplace_component<VelocityComponent>(projectile, VelocityComponent{800.f, 0.f});
     
     // Collision
     _registry.emplace_component<ColliderComponent>(projectile, ColliderComponent{10.f, 5.f});
@@ -269,7 +269,9 @@ void PlayingState::updatePlayer(float deltaTime) {
     
     // Tir
     _shootTimer -= deltaTime;
-    if (inputMgr.isActionPressed("Shoot") && _shootTimer <= 0.f) {
+    bool shootPressed = inputMgr.isActionPressed("Shoot") || 
+                       inputMgr.isMouseButtonPressed(input::MouseButton::Left);
+    if (shootPressed && _shootTimer <= 0.f) {
         spawnProjectile();
         _shootTimer = _shootCooldown;
     }

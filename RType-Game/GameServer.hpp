@@ -1,14 +1,14 @@
 #pragma once
 
 #include "GameEngine/Registry/Registry.hpp"
-#include "RType-Game/Components/Position.hpp"
-#include "RType-Game/Components/Velocity.hpp"
-#include "RType-Game/Components/Health.hpp"
+#include "GameEngine/Physics/Components/Physics.hpp"
+#include "GameEngine/Physics/Components/Movement.hpp"
+#include "GameEngine/Physics/Components/Collider.hpp"
+#include "GameEngine/Physics/Systems/PhysicsSystem.hpp"
+#include "GameEngine/Physics/Systems/CollisionSystem.hpp"
+#include "GameEngine/Physics/Systems/ShooterSystem.hpp"
 #include "RType-Game/Components/Controllable.hpp"
-#include "RType-Game/Components/Damage.hpp"
-#include "RType-Game/Systems/MovementSystem.hpp"
-#include "RType-Game/Systems/CollisionSystem.hpp"
-#include "RType-Game/Systems/ShooterSystem.hpp"
+#include "RType-Game/Components/BulletOwner.hpp"
 #include "RType-Game/Systems/SpawnSystem.hpp"
 #include <memory>
 #include <chrono>
@@ -44,7 +44,7 @@ private:
     registry _registry;
     
     // Systems (MUST NOT use SFML)
-    std::unique_ptr<MovementSystem> _movement_system;
+    std::unique_ptr<PhysicsSystem> _movement_system;
     std::unique_ptr<CollisionSystem> _collision_system;
     std::unique_ptr<ShooterSystem> _shooter_system;
     std::unique_ptr<SpawnSystem> _spawn_system;

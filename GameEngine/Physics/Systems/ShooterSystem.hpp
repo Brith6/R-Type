@@ -2,12 +2,13 @@
 #include "../Components/Collider.hpp"
 #include <chrono>
 #include <iostream>
+#include <cstdint>
 
 class ShooterSystem {
 public:
     ShooterSystem(registry& registry);
     ~ShooterSystem() = default;
-    void shoot(size_t shooterEntity);
+    void shoot(size_t shooterEntity, uint8_t owner_id = 255);
 
     void setBulletSpeed(float speed) { _bullet_speed = speed; }
     void setBulletDamage(int damage) { _bullet_damage = damage; }

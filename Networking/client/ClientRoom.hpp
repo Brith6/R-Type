@@ -20,6 +20,8 @@
 #include "../../RType-Game/Packets/InputPacket.hpp"
 #include "../../RType-Game/Packets/PingPacket.hpp"
 #include "../../RType-Game/Packets/PongPacket.hpp"
+#include "../../RType-Game/Packets/StartGamePacket.hpp"
+#include "../../RType-Game/Packets/ReadyPacket.hpp"
 #include "../../RType-Game/Packets/RTypeGame.hpp"
 #include "../PacketsManager.hpp"
 #include "../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp"
@@ -32,6 +34,8 @@ public:
     // Lance la boucle de jeu principale (update + render).
     void run();
     
+    // Envoie un signal READY au serveur (quand le joueur appuie sur START dans le lobby)
+    void sendReady();
 
 private:
     // Démarre la boucle de réception en continu
@@ -42,6 +46,9 @@ private:
 
     // Envoie un PING au serveur toutes les 2 secondes
     void sendPing();
+    
+    // Envoie un INPUT initial pour que le serveur crée l'entité joueur
+    void sendInitialInput();
 
     // Traite les paquets reçus
     void process_packet(std::shared_ptr<IPacket> packet);

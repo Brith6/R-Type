@@ -9,7 +9,7 @@ class CollisionSystem
         CollisionSystem(registry &reg);
         ~CollisionSystem() = default;
         
-        void update();
+        void update(float deltaTime = 0.016f);  // deltaTime avec valeur par défaut
         void setPlayerRadius(float radius) { _player_radius = radius; }
         void setEnemyRadius(float radius) { _enemy_radius = radius; }
         void setBulletRadius(float radius) { _bullet_radius = radius; }
@@ -26,4 +26,5 @@ class CollisionSystem
         float getRadius(size_t entity) const;
         float distance(const PositionComponent& a, const PositionComponent& b) const;
         void handleCollision(size_t entity1, size_t entity2);
+        void handleCollisionDeferred(size_t entity1, size_t entity2, std::vector<size_t>& destroy_queue);
 };

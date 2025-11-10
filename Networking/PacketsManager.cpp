@@ -16,6 +16,8 @@
 #include "../RType-Game/Packets/SpawnPacket.hpp"
 #include "../RType-Game/Packets/DestroyPacket.hpp"
 #include "../RType-Game/Packets/LobbyPacket.hpp"
+#include "../RType-Game/Packets/StartGamePacket.hpp"
+#include "../RType-Game/Packets/ReadyPacket.hpp"
 #include <cstring>
 #include <iostream>
 #include <sstream>
@@ -38,6 +40,8 @@ PacketsManager::PacketsManager()
     _factory.registerPacket<SpawnPacket>();
     _factory.registerPacket<DestroyPacket>();
     _factory.registerPacket<LobbyPacket>();
+    _factory.registerPacket<StartGamePacket>();  // packet de synchronisation du démarrage
+    _factory.registerPacket<ReadyPacket>();      // packet pour signaler qu'un joueur est prêt
     
     _start_time = std::chrono::steady_clock::now();
 }

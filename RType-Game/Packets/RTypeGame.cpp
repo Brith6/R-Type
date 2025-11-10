@@ -8,7 +8,7 @@
 #include "RTypeGame.hpp"
 #include "../States/MenuState.hpp"
 #include "../States/PlayingState.hpp"
-#include "LoginPacket.hpp"
+#include "../../Networking/LoginPackets.hpp"
 #include "InputPacket.hpp"
 #include "GameStatePacket.hpp"
 #include "../../GameEngine/Registry/SystemLoader.hpp"
@@ -36,7 +36,7 @@ typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*
 RTypeGame::RTypeGame(graphics::IGraphicsBackend* backend)
         : _backend(backend), _isRunning(false), _shouldStop(false), 
             _backendHandle(nullptr), _renderHandle(nullptr),
-            _network_mode(false), _last_received_frame(0) {
+            _network_mode(false), _game_started(false), _last_received_frame(0), _my_player_id(255) {
 }
 
 RTypeGame::~RTypeGame() {
@@ -50,6 +50,7 @@ void RTypeGame::initializeEngine() {
     std::cout << "=== R-Type Game Initialization ===" << std::endl;
     
     try {
+        // Register components on main registry
         _registry.register_components<component::transform>();
         _registry.register_components<component::Drawable>();
         _registry.register_components<component::Text>();
@@ -72,6 +73,14 @@ void RTypeGame::initializeEngine() {
         _registry.register_components<game::ProjectileTag>();
         _registry.register_components<game::PowerUpTag>();
         _registry.register_components<game::ObstacleTag>();
+        
+        // Also register components on client registry for network mode
+        _client_registry.register_components<component::transform>();
+        _client_registry.register_components<component::Drawable>();
+        _client_registry.register_components<component::Text>();
+        _client_registry.register_components<component::Camera>();
+        _client_registry.register_components<HealthComponent>();
+        
         std::cout << "✓ Components registered" << std::endl;
 
         if (_backend) {
@@ -150,7 +159,10 @@ void RTypeGame::loadRenderSystem() {
     auto register_render = (void(*)(registry&))dlsym(_renderHandle, "register_systems");
     if (!register_render)
         throw std::runtime_error("register_systems not found");
+    
+    // Register render system on both registries
     register_render(_registry);
+    register_render(_client_registry);  // Also register on client registry for network mode
     
     std::cout << "✓ Render system loaded" << std::endl;
 }
@@ -175,8 +187,16 @@ void RTypeGame::start() {
     initializeEngine();
     
     if (_backend) {
-        if (_stateManager.isEmpty()) {
-            _stateManager.pushState(std::make_unique<MenuState>(_registry, _backend));
+        // In network mode, don't push any state - we'll render client_registry directly
+        if (_network_mode) {
+            std::cout << "[RTypeGame] Network mode - no state needed, will render server entities" << std::endl;
+            // Create background in network mode
+            createNetworkBackground();
+        } else {
+            // Non-network mode: use regular menu
+            if (_stateManager.isEmpty()) {
+                _stateManager.pushState(std::make_unique<MenuState>(_registry, _backend));
+            }
         }
     }
 }
@@ -193,8 +213,9 @@ void RTypeGame::run() {
     while (!_shouldStop) {
         if (_backend) {
             if (!_backend->isOpen()) {
+                std::cout << "[RTypeGame] Window closed, stopping game..." << std::endl;
                 stop();
-                continue;
+                break;  // Exit immediately instead of continue
             }
         }
 
@@ -204,10 +225,17 @@ void RTypeGame::run() {
         lastTime = currentTime;
         if (deltaTime > 0.1f) deltaTime = 0.1f;
 
-        update(deltaTime);
-        render();
+        try {
+            update(deltaTime);
+            render();
+        } catch (const std::exception& e) {
+            std::cerr << "[RTypeGame] Exception in game loop: " << e.what() << std::endl;
+            stop();
+            break;
+        }
     }
 
+    std::cout << "[RTypeGame] Game loop ended cleanly" << std::endl;
     _isRunning = false;
 }
 
@@ -222,6 +250,16 @@ void RTypeGame::update(float deltaTime) {
 
     processIncomingPackets();
     
+    // In network mode, we don't use the state manager - we just render server entities
+    if (_network_mode) {
+        // In network mode, client_registry contains server entities
+        // Just run render system to display them (no local game logic)
+        _client_registry.run_systems();
+        generateGameStatePacket();  // Send player inputs to server
+        return;
+    }
+    
+    // Non-network mode: use regular state manager
     if (_backend) {
         // ========== CORRECTION DE LA LOGIQUE DE TRANSITION D'ÉTAT ==========
         // On récupère l'état actuel AVANT la mise à jour
@@ -271,6 +309,14 @@ void RTypeGame::processIncomingPackets() {
         if (!packet) continue;
 
         switch (packet->getType()) {
+            case PacketType::LOGIN_RESPONSE: {
+                auto loginResp = std::dynamic_pointer_cast<LoginResponsePacket>(packet);
+                if (loginResp && loginResp->success) {
+                    _my_player_id = loginResp->playerID;
+                    std::cout << "[CLIENT] Received player ID: " << (int)_my_player_id << std::endl;
+                }
+                break;
+            }
             case PacketType::GAME_STATE: {
                 auto gameState = std::dynamic_pointer_cast<GameStatePacket>(packet);
                 if (gameState) {
@@ -308,7 +354,9 @@ void RTypeGame::applyGameState(const GameStatePacket& gameState) {
 
         registry::entity_t localEntity;
         auto it = _entity_map.find(snap.entityId);
-        if (it == _entity_map.end()) {
+        bool isNewEntity = (it == _entity_map.end());
+        
+        if (isNewEntity) {
             // créer une entité locale pour cette entité serveur
             localEntity = _client_registry.spawn_entity();
             _entity_map[snap.entityId] = localEntity;
@@ -321,6 +369,7 @@ void RTypeGame::applyGameState(const GameStatePacket& gameState) {
         try {
             _client_registry.register_components<component::transform>();
             _client_registry.register_components<HealthComponent>();
+            _client_registry.register_components<component::Drawable>();
         } catch (...) {
             // ignore si déjà enregistrés ou si tout n'est pas disponible
         }
@@ -330,7 +379,87 @@ void RTypeGame::applyGameState(const GameStatePacket& gameState) {
             component::transform(snap.x, snap.y, snap.rotation, 1.0f, 1.0f));
 
         _client_registry.emplace_component<HealthComponent>(localEntity, HealthComponent{snap.health});
-        std::cout << "[CLIENT] Updated entity " << localEntity << " (srvId=" << snap.entityId << ") pos=(" << snap.x << "," << snap.y << ") hp=" << snap.health << std::endl;
+        
+        // Si c'est une nouvelle entité non-joueur (ennemi), ajouter le sprite
+        if (isNewEntity && snap.type == 1) {  // type 1 = ennemi
+            component::Drawable drawable;
+            drawable.texturePath = "Assets/Textures/Enemy/enemy_1.png";  // Default enemy sprite
+            drawable.tint = {255, 255, 255, 255};
+            drawable.visible = true;
+            drawable.layer = 2;
+            drawable.hasTextureRect = true;
+            drawable.textureRect.x = 0;
+            drawable.textureRect.y = 0;
+            drawable.textureRect.width = 32;
+            drawable.textureRect.height = 32;
+            drawable.isAnimated = false;
+            drawable.originX = 0.f;
+            drawable.originY = 0.f;
+            drawable.flipHorizontal = false;
+            drawable.flipVertical = false;
+            _client_registry.emplace_component<component::Drawable>(localEntity, drawable);
+            std::cout << "[CLIENT] Added enemy sprite to entity " << localEntity << std::endl;
+        }
+        
+        // Si c'est une nouvelle entité projectile, ajouter le sprite de bullet
+        if (isNewEntity && snap.type == 2) {  // type 2 = projectile
+            component::Drawable drawable;
+            drawable.texturePath = "Assets/Textures/Bullet/bullet_1.png";
+            drawable.tint = {255, 255, 255, 255};
+            drawable.visible = true;
+            drawable.layer = 2;
+            drawable.isAnimated = false;
+            drawable.hasTextureRect = false;
+            drawable.originX = 0.f;
+            drawable.originY = 0.f;
+            drawable.flipHorizontal = false;
+            drawable.flipVertical = false;
+            _client_registry.emplace_component<component::Drawable>(localEntity, drawable);
+            std::cout << "[CLIENT] Added projectile sprite to entity " << localEntity << std::endl;
+        }
+        
+        // Si c'est une nouvelle entité joueur, ajouter le sprite du joueur
+        if (isNewEntity && snap.type == 0) {
+            component::Drawable drawable;
+            drawable.texturePath = "Assets/Textures/Ship/ship_1.png";
+            
+            // Differentiate our player (bright) vs other players (dimmed)
+            if (snap.playerId == _my_player_id) {
+                // Our player: full brightness
+                drawable.tint = {255, 255, 255, 255};
+                std::cout << "[CLIENT] Added MY player sprite (ID " << (int)snap.playerId << ") to entity " << localEntity << std::endl;
+            } else {
+                // Other player: dimmed (semi-transparent or tinted)
+                drawable.tint = {150, 150, 200, 200};  // Slightly blue and transparent
+                std::cout << "[CLIENT] Added OTHER player sprite (ID " << (int)snap.playerId << ") to entity " << localEntity << std::endl;
+            }
+            
+            drawable.visible = true;
+            drawable.layer = 3;
+            drawable.hasTextureRect = true;
+            drawable.textureRect.x = 0;
+            drawable.textureRect.y = 0;
+            drawable.textureRect.width = 32;
+            drawable.textureRect.height = 32;
+            drawable.isAnimated = false;
+            drawable.originX = 0.f;
+            drawable.originY = 0.f;
+            drawable.flipHorizontal = false;
+            drawable.flipVertical = false;
+            _client_registry.emplace_component<component::Drawable>(localEntity, drawable);
+        }
+        
+        // Log réduit: ne pas afficher chaque entité à chaque frame
+        // std::cout << "[CLIENT] Updated entity " << localEntity << " (srvId=" << snap.entityId 
+        //           << ") pos=(" << snap.x << "," << snap.y << ") hp=" << snap.health << std::endl;
+    }
+    
+    // Log périodique: afficher un résumé toutes les 60 frames
+    static uint32_t clientLogCounter = 0;
+    if (++clientLogCounter >= 60) {
+        clientLogCounter = 0;
+        std::cout << "[CLIENT] Received GAME_STATE - " << gameState.entities.size() 
+                  << " entities updated" << std::endl;
     }
 
     // Supprimer les entités locales qui ne sont plus présentes côté serveur
@@ -347,7 +476,14 @@ void RTypeGame::applyGameState(const GameStatePacket& gameState) {
 }
 
 void RTypeGame::generateGameStatePacket() {
-    if (_stateManager.getCurrentState() != GameState::PLAYING) {
+    // *** Don't send inputs until game has started (START_GAME received) ***
+    if (!_game_started) {
+        return;
+    }
+    
+    // *** In network mode, we don't use states - skip state check ***
+    if (!_network_mode && _stateManager.getCurrentState() != GameState::PLAYING) {
+        _first_input_sent = false;  // Reset for next game session
         return;
     }
     
@@ -362,18 +498,24 @@ void RTypeGame::generateGameStatePacket() {
     bool moveRight = inputMgr.isActionPressed("MoveRight");
     bool shoot = inputMgr.isActionPressed("Shoot");
     
-    // === OPTIMIZATION: Only send INPUT packet if state changed ===
-    // Avoid flooding network with idle INPUT packets
+    // === OPTIMIZATION: Send INPUT if changed OR if any button pressed ===
+    // Send continuously while moving to maintain server-side movement
     bool inputChanged = (moveUp != _last_moveUp) || 
                        (moveDown != _last_moveDown) || 
                        (moveLeft != _last_moveLeft) || 
                        (moveRight != _last_moveRight) || 
                        (shoot != _last_shoot);
     
-    if (!inputChanged) {
-        // No input change - don't send packet (performance optimization)
+    bool anyInputPressed = moveUp || moveDown || moveLeft || moveRight || shoot;
+    
+    // IMPORTANT: Always send first INPUT packet to register with server
+    // Also send if input changed OR if any button is currently pressed
+    if (!inputChanged && !anyInputPressed && _first_input_sent) {
+        // No input and no button pressed - don't send packet (save bandwidth)
         return;
     }
+    
+    _first_input_sent = true;  // Mark that we've sent at least one packet
     
     // Update tracking state
     _last_moveUp = moveUp;
@@ -463,3 +605,28 @@ void RTypeGame::setData(std::vector<IPacket*> listData) {
         delete packet;
     }
 }
+
+void RTypeGame::createNetworkBackground() {
+    // Create background entity in client registry
+    auto bgEntity = _client_registry.spawn_entity();
+    
+    // Transform at origin - same scale as PlayingState
+    _client_registry.emplace_component<component::transform>(bgEntity, 0.f, 0.f, 0.f, 1.f, 1.f);
+    
+    // Background drawable - same texture as PlayingState
+    component::Drawable bg;
+    bg.texturePath = "Assets/Textures/Background/bg-stars.png";
+    bg.tint = {255, 255, 255, 255};
+    bg.visible = true;
+    bg.layer = 0;  // Background layer (drawn first)
+    bg.isAnimated = false;
+    bg.hasTextureRect = false;
+    bg.originX = 0.f;
+    bg.originY = 0.f;
+    bg.flipHorizontal = false;
+    bg.flipVertical = false;
+    _client_registry.emplace_component<component::Drawable>(bgEntity, bg);
+    
+    std::cout << "[RTypeGame] Network background created" << std::endl;
+}
+

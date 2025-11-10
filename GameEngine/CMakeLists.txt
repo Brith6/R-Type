@@ -11,10 +11,17 @@ set(INPUT_MANAGER_SOURCES
     Graphic/Systems/InputManager.cpp
 )
 
+# Physics Systems sources (needed by server)
+set(PHYSICS_SYSTEMS_SOURCES
+    Physics/Systems/ShooterSystem.cpp
+    Physics/Systems/CollisionSystem.cpp
+)
+
 # Créer une bibliothèque statique pour le moteur
 add_library(game_engine STATIC
     ${REGISTRY_SOURCES}
     ${INPUT_MANAGER_SOURCES}
+    ${PHYSICS_SYSTEMS_SOURCES}
 )
 
 target_include_directories(game_engine PUBLIC

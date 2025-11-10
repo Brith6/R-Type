@@ -49,12 +49,26 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
         std::cerr << "[CLIENT ROOM] Failed to get local endpoint: " << e.what() << std::endl;
     }
 
-    // Create and start the game
+    // Create the game instance but DON'T call start() yet
+    // start() will be called in run() method
     _instance_game = std::make_unique<RTypeGame>(_backend);
-    _instance_game->start();
+    
+    // *** Enable network mode BEFORE calling start() ***
+    // This ensures the game won't create menu state
+    // Game will activate (process inputs) only when START_GAME is received
+    RTypeGame* game = dynamic_cast<RTypeGame*>(_instance_game.get());
+    if (game) {
+        game->enableNetworkMode(true);
+        std::cout << "[CLIENT ROOM] Network mode enabled, waiting for START_GAME packet..." << std::endl;
+    }
+    
     // Démarrer les deux boucles (réception et envoi) de manière indépendante
     start_receive();
     start_send();
+    
+    // *** DON'T send INPUT yet! ***
+    // We'll send READY packet instead, from main_game.cpp
+    // Server will create player entity when it receives READY
 }
 
 ClientRoom::~ClientRoom()
@@ -148,8 +162,15 @@ void ClientRoom::run()
     if (!game)
         return;
 
+    // Initialize the game (sets up states, enters PLAYING state directly)
+    std::cout << "[CLIENT ROOM] Starting game..." << std::endl;
+    game->start();
+    
     // Déléguer à RTypeGame::run() qui contient la boucle principale.
+    std::cout << "[CLIENT ROOM] Entering game loop..." << std::endl;
     game->run();
+    
+    std::cout << "[CLIENT ROOM] Game loop ended, cleaning up..." << std::endl;
 }
 
 void ClientRoom::sendPing()
@@ -178,7 +199,10 @@ void ClientRoom::sendPing()
         
         _last_ping_time = now;
         
-        std::cout << "[CLIENT] Sent PING #" << ping->pingId << std::endl;
+        // Réduire les logs PING (afficher seulement tous les 5 PINGs)
+        if (ping->pingId % 5 == 0) {
+            std::cout << "[CLIENT] Sent PING #" << ping->pingId << std::endl;
+        }
     }
 }
 
@@ -197,12 +221,33 @@ void ClientRoom::process_packet(std::shared_ptr<IPacket> packet)
                 
                 _current_rtt = rtt / 1000.0f;  // Convertir en ms
                 
-                std::cout << "[CLIENT] PONG received #" << pong->pingId 
-                          << " - RTT: " << _current_rtt << " ms" << std::endl;
+                // Réduire les logs PONG (afficher seulement tous les 5)
+                if (pong->pingId % 5 == 0) {
+                    std::cout << "[CLIENT] PONG received #" << pong->pingId 
+                              << " - RTT: " << _current_rtt << " ms" << std::endl;
+                }
                 
                 _pending_pings.erase(it);
                     // Mark last pong time for connectivity monitoring
                     _last_pong_time = std::chrono::steady_clock::now();
+            }
+        }
+    } else if (packet->getType() == PacketType::START_GAME) {
+        // LE SERVEUR A ENVOYÉ LE SIGNAL DE DÉMARRAGE !
+        auto startPkt = std::dynamic_pointer_cast<StartGamePacket>(packet);
+        if (startPkt) {
+            std::cout << "[CLIENT] *** RECEIVED START_GAME from server - Game starting with " 
+                      << static_cast<int>(startPkt->playerCount) << " players! ***" << std::endl;
+            
+            // Activer l'envoi des inputs dans RTypeGame
+            RTypeGame* game = nullptr;
+            if (_instance_game) {
+                game = dynamic_cast<RTypeGame*>(_instance_game.get());
+            }
+            if (game) {
+                // *** Activer l'envoi des inputs (game_started = true) ***
+                game->setGameStarted(true);
+                std::cout << "[CLIENT] Game is now ACTIVE - sending inputs enabled" << std::endl;
             }
         }
     } else if (packet->getType() == PacketType::GAME_STATE) {
@@ -223,5 +268,38 @@ void ClientRoom::process_packet(std::shared_ptr<IPacket> packet)
             auto game_state_copy = new GameStatePacket(*gameStatePtr);
             _instance_game->setData({game_state_copy});
         }
+    }
+}
+
+void ClientRoom::sendInitialInput()
+{
+    // Send an initial INPUT packet (with all flags=false) so the server 
+    // knows we exist and creates our player entity
+    InputPacket inputPkt;  // Default constructor: all inputs = false
+    auto data = _manager.buildPacket(inputPkt);  // Use PacketsManager to build the packet properly
+    
+    boost::system::error_code ec;
+    _socket.send_to(boost::asio::buffer(data), _server_endpoint, 0, ec);
+    
+    if (ec) {
+        std::cerr << "[CLIENT ROOM] Failed to send initial INPUT: " << ec.message() << std::endl;
+    } else {
+        std::cout << "[CLIENT ROOM] Sent initial INPUT packet to announce presence" << std::endl;
+    }
+}
+
+void ClientRoom::sendReady()
+{
+    // Envoie un packet READY au serveur pour signaler qu'on est prêt à démarrer
+    ReadyPacket readyPkt(0, true);  // playerId sera ignoré côté serveur (détecté par endpoint)
+    auto data = _manager.buildPacket(readyPkt);
+    
+    boost::system::error_code ec;
+    _socket.send_to(boost::asio::buffer(data), _server_endpoint, 0, ec);
+    
+    if (ec) {
+        std::cerr << "[CLIENT ROOM] Failed to send READY: " << ec.message() << std::endl;
+    } else {
+        std::cout << "[CLIENT] *** Sent READY packet to server - waiting for other players... ***" << std::endl;
     }
 }

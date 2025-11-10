@@ -17,20 +17,35 @@
 #include "../RType-Game/States/GameStateManager.hpp"
 #include "../RType-Game/States/MenuState.hpp"
 #include "../RType-Game/States/PlayingState.hpp"
+// Networking lobby integration
+#include "../RType-Game/States/LobbyState.hpp"
+#include "../Networking/client/ClientHub.hpp"
+#include "../Networking/client/ClientRoom.hpp"
+#include <boost/asio.hpp>
 
 #include <dlfcn.h>
 #include <iostream>
 #include <chrono>
 #include <memory>
+#include <thread>
 
 typedef graphics::IGraphicsBackend* (*CreateBackendFunc)();
 typedef void (*DestroyBackendFunc)(graphics::IGraphicsBackend*);
 typedef input::IInputBackend* (*GetInputBackendFunc)(graphics::IGraphicsBackend*);
 
-int main() {
+int main(int argc, char** argv) {
     void* backendHandle = nullptr;
     void* renderHandle = nullptr;
     graphics::IGraphicsBackend* backend = nullptr;
+    
+    // Parse command line arguments for server connection
+    std::string serverHost = "127.0.0.1";
+    short serverPort = 4242;
+    if (argc >= 3) {
+        serverHost = argv[1];
+        serverPort = static_cast<short>(std::stoi(argv[2]));
+    }
+    std::cout << "Server configured: " << serverHost << ":" << serverPort << std::endl;
     
     try {
         SystemLoader loader;
@@ -138,13 +153,17 @@ int main() {
         stateManager.pushState(std::make_unique<MenuState>(reg, backend));
         std::cout << "\n=== Game Loop Starting ===" << std::endl;
         std::cout << "Controls:" << std::endl;
-        std::cout << "  Menu: Z/S or ↑/↓ to navigate, Space to select" << std::endl;
-        std::cout << "  Game: Z/Q/S/D or arrows to move, Space to shoot, Escape to menu" << std::endl;
+        std::cout << "  Menu: Z/S or ↑/↓ to navigate, Enter to select" << std::endl;
+        std::cout << "  Game: Z/Q/S/D or arrows to move, Space or Left Click to shoot, Escape to menu" << std::endl;
         std::cout << std::endl;
         
         
         using clock = std::chrono::high_resolution_clock;
         auto lastTime = clock::now();
+        
+        // Store reference to lobby when created
+        LobbyState* currentLobby = nullptr;
+        static boost::asio::io_context hub_io; // static for lobby lifecycle
         
         while (backend->isOpen() && stateManager.isRunning()) {
             auto currentTime = clock::now();
@@ -172,12 +191,92 @@ int main() {
                 
                 
                 if (newState == GameState::PLAYING) {
-                    std::cout << "[MAIN] >>> Creating PlayingState <<<" << std::endl;
-                    stateManager.changeState(std::make_unique<PlayingState>(reg, backend));
+                    std::cout << "[MAIN] >>> Requested PLAYING state from Menu <<<" << std::endl;
+                    
+                    // Create ClientHub (reuse static hub_io)
+                    auto hub = std::make_shared<ClientHub>(hub_io);
+                    
+                    std::cout << "[MAIN] Connecting to hub " << serverHost << ":" << serverPort << "..." << std::endl;
+                    
+                    if (!hub->connect(serverHost, serverPort)) {
+                        std::cerr << "[MAIN] Failed to connect to hub, falling back to local PlayingState" << std::endl;
+                        stateManager.changeState(std::make_unique<PlayingState>(reg, backend));
+                    } else {
+                        std::cout << "[MAIN] Connected to hub, logging in..." << std::endl;
+                        
+                        // Login to server
+                        hub->login("Player", "password");
+                        
+                        // Process login response (wait a bit)
+                        for (int i = 0; i < 20; i++) {
+                            hub->update();
+                            hub_io.poll();
+                            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                        }
+                        
+                        std::cout << "[MAIN] Launching LobbyState..." << std::endl;
+                        
+                        // Change to LOBBY state
+                        stateManager.setCurrentState(GameState::LOBBY);
+                        auto lobbyState = std::make_unique<LobbyState>(hub, backend);
+                        currentLobby = lobbyState.get(); // Store pointer before moving
+                        stateManager.changeState(std::move(lobbyState));
+                    }
                 }
                 else if (newState == GameState::MENU) {
                     std::cout << "[MAIN] >>> Creating MenuState <<<" << std::endl;
+                    currentLobby = nullptr; // Clear lobby reference
                     stateManager.changeState(std::make_unique<MenuState>(reg, backend));
+                }
+                else if (newState == GameState::LOBBY) {
+                    std::cout << "[MAIN] >>> In LOBBY state <<<" << std::endl;
+                    // LobbyState is already active, just stay in it
+                }
+            }
+            
+            // Check if LobbyState wants to transition to game
+            if (currentLobby && stateManager.getCurrentState() == GameState::LOBBY) {
+                if (currentLobby->shouldJoinRoom()) {
+                    std::cout << "[MAIN] >>> LobbyState requests game start <<<" << std::endl;
+                    auto [roomId, roomPort] = currentLobby->getRoomToJoin();
+                    std::cout << "[MAIN] Joining room " << roomId << " on port " << roomPort << std::endl;
+                    
+                    // Cleanup lobby state
+                    currentLobby = nullptr;
+                    stateManager.setCurrentState(GameState::PLAYING);
+                    
+                    // Close the window as ClientRoom will create its own
+                    std::cout << "[MAIN] Exiting state manager loop to launch ClientRoom..." << std::endl;
+                    backend->shutdown();
+                    
+                    // Now launch ClientRoom in the same way as r-type_client does
+                    std::cout << "[MAIN] Creating ClientRoom on port " << roomPort << "..." << std::endl;
+                    
+                    try {
+                        // Create separate io_context for the game
+                        boost::asio::io_context game_io;
+                        
+                        // Create ClientRoom (this will create its own window)
+                        ClientRoom clientRoom(game_io, serverHost, roomPort);
+                        
+                        // *** MODIFICATION: Envoyer READY au serveur ***
+                        std::cout << "[MAIN] Sending READY to server - waiting for all players..." << std::endl;
+                        clientRoom.sendReady();
+                        
+                        // Le client attend maintenant le packet START_GAME du serveur
+                        // qui sera reçu dans ClientRoom::process_packet()
+                        // Une fois START_GAME reçu, le jeu sera activé
+                        
+                        // Launch game loop (blocks here)
+                        clientRoom.run();
+                        
+                        std::cout << "[MAIN] Game ended, exiting..." << std::endl;
+                    } catch (const std::exception& e) {
+                        std::cerr << "[MAIN] Error running game: " << e.what() << std::endl;
+                    }
+                    
+                    // Exit main loop after game ends
+                    return 0;
                 }
             }
             

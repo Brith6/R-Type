@@ -236,16 +236,16 @@ void MenuState::update(float deltaTime) {
     
     static bool wasUpPressed = false;
     static bool wasDownPressed = false;
-    static bool wasShootPressed = false;
+    static bool wasEnterPressed = false;
     
     bool isUpPressed = inputMgr.isActionPressed("MoveUp");
     bool isDownPressed = inputMgr.isActionPressed("MoveDown");
-    bool isShootPressed = inputMgr.isActionPressed("Shoot");
+    bool isEnterPressed = inputMgr.isKeyPressed(input::Key::Enter);
     
     
     bool upJustPressed = isUpPressed && !wasUpPressed;
     bool downJustPressed = isDownPressed && !wasDownPressed;
-    bool shootJustPressed = isShootPressed && !wasShootPressed;
+    bool enterJustPressed = isEnterPressed && !wasEnterPressed;
     
     if (upJustPressed) {
         std::cout << "[MenuState] MoveUp detected!" << std::endl;
@@ -264,9 +264,9 @@ void MenuState::update(float deltaTime) {
         std::cout << "[MenuState] Selected: " << _menuOptions[_selectedButton] << std::endl;
     }
     
-    if (shootJustPressed) {
+    if (enterJustPressed) {
         std::cout << "\n========================================" << std::endl;
-        std::cout << "[MenuState] SHOOT detected!" << std::endl;
+        std::cout << "[MenuState] ENTER detected!" << std::endl;
         std::cout << "[MenuState] BUTTON PRESSED: " << _menuOptions[_selectedButton] << std::endl;
         std::cout << "========================================\n" << std::endl;
         
@@ -289,10 +289,67 @@ void MenuState::update(float deltaTime) {
     
     wasUpPressed = isUpPressed;
     wasDownPressed = isDownPressed;
-    wasShootPressed = isShootPressed;
+    wasEnterPressed = isEnterPressed;
 }
 
 void MenuState::render() {
+    // Clear screen
+    _backend->clear(20, 20, 40);
+    
+    // Render background
+    auto& transforms = _registry.get_components<component::transform>();
+    auto& drawables = _registry.get_components<component::Drawable>();
+    
+    if (_backgroundEntity != 0) {
+        auto* transform = transforms.get_ptr(_backgroundEntity);
+        auto* drawable = drawables.get_ptr(_backgroundEntity);
+        if (transform && drawable && drawable->visible) {
+            _backend->drawSprite(
+                _backend->loadTexture(drawable->texturePath),
+                transform->_x, transform->_y,
+                transform->_rotation,
+                transform->_scale_x, transform->_scale_y,
+                drawable->tint,
+                nullptr
+            );
+        }
+    }
+    
+    // Render buttons
+    for (auto entity : _buttonEntities) {
+        auto* transform = transforms.get_ptr(entity);
+        auto* drawable = drawables.get_ptr(entity);
+        if (transform && drawable && drawable->visible) {
+            _backend->drawSprite(
+                _backend->loadTexture(drawable->texturePath),
+                transform->_x, transform->_y,
+                transform->_rotation,
+                transform->_scale_x, transform->_scale_y,
+                drawable->tint,
+                nullptr
+            );
+        }
+    }
+    
+    // Render text
+    auto& texts = _registry.get_components<component::Text>();
+    for (auto entity : _textEntities) {
+        auto* transform = transforms.get_ptr(entity);
+        auto* text = texts.get_ptr(entity);
+        if (transform && text) {
+            _backend->drawText(
+                _backend->loadFont(text->fontPath, 24),
+                text->content,
+                transform->_x, transform->_y,
+                text->color,
+                transform->_rotation,
+                transform->_scale_x,
+                transform->_scale_y
+            );
+        }
+    }
+    
+    _backend->display();
 }
 
 GameState MenuState::getNextState() const {

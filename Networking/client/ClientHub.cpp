@@ -1,5 +1,6 @@
 #include "ClientHub.hpp"
 #include "../LoginPackets.hpp"
+#include "../RoomPackets.hpp"
 #include "../../RType-Game/Packets/LobbyPacket.hpp"
 #include <iostream>
 #include <chrono>
@@ -23,15 +24,17 @@ ClientHub::~ClientHub() {
 bool ClientHub::connect(const std::string& host, short port) {
     try {
         // Create endpoint directly from IP and port
+        // Use static_cast to ensure unsigned short is properly converted
         boost::asio::ip::tcp::endpoint endpoint(
             boost::asio::ip::address::from_string(host), 
-            port
+            static_cast<unsigned short>(port)
         );
         
         _socket.connect(endpoint);
         _connected = true;
         
-        std::cout << "[ClientHub] Connected to " << host << ":" << port << std::endl;
+        std::cout << "[ClientHub] Connected to " << host << ":" 
+                  << static_cast<unsigned short>(port) << std::endl;
         
         // Start async read loop
         startAsyncRead();
@@ -228,6 +231,18 @@ void ClientHub::processPacket(std::unique_ptr<IPacket> packet) {
                     
                 default:
                     break;
+            }
+            break;
+        }
+        
+        case PacketType::ROOMCONNECTION: {
+            auto roomPacket = dynamic_cast<RoomPacket*>(packet.get());
+            if (roomPacket) {
+                // The server created a room and sent us the port
+                if (_room_created_callback) {
+                    _room_created_callback(0, roomPacket->port);
+                }
+                std::cout << "[ClientHub] Room connection port received: " << roomPacket->port << std::endl;
             }
             break;
         }
