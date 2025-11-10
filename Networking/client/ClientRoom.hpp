@@ -28,7 +28,7 @@
 
 class ClientRoom {
 public:
-    ClientRoom(boost::asio::io_context& io_context, const std::string& host, short port);
+    ClientRoom(boost::asio::io_context& io_context, const std::string& host, int port);
     ~ClientRoom();
 
     // Lance la boucle de jeu principale (update + render).

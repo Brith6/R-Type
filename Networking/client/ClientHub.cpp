@@ -4,6 +4,7 @@
 #include "../../RType-Game/Packets/LobbyPacket.hpp"
 #include <iostream>
 #include <chrono>
+#include <thread>
 
 ClientHub::ClientHub(boost::asio::io_context& io_context)
     : _io_context(io_context)
@@ -22,25 +23,42 @@ ClientHub::~ClientHub() {
 }
 
 bool ClientHub::connect(const std::string& host, unsigned short port) {
+    std::cout << "[ClientHub] connect() called with host=" << host << " port=" << port << std::endl;
+    
     try {
+        std::cout << "[ClientHub] Creating endpoint..." << std::endl;
         // Create endpoint directly from IP and port
         boost::asio::ip::tcp::endpoint endpoint(
             boost::asio::ip::address::from_string(host), 
             port
         );
         
-        _socket.connect(endpoint);
+        std::cout << "[ClientHub] Endpoint created: " << endpoint << std::endl;
+        std::cout << "[ClientHub] Attempting synchronous TCP connect..." << std::endl;
+        
+        // Simple synchronous connect
+        boost::system::error_code ec;
+        _socket.connect(endpoint, ec);
+        
+        if (ec) {
+            std::cerr << "[ClientHub] Connection failed: " << ec.message() << std::endl;
+            _connected = false;
+            return false;
+        }
+        
+        std::cout << "[ClientHub] TCP connect succeeded!" << std::endl;
         _connected = true;
         
-        std::cout << "[ClientHub] Connected to " << host << ":" 
-                  << port << std::endl;
+        std::cout << "[ClientHub] Connected to " << host << ":" << port << std::endl;
         
+        std::cout << "[ClientHub] Starting async read loop..." << std::endl;
         // Start async read loop
         startAsyncRead();
         
+        std::cout << "[ClientHub] Connect completed successfully" << std::endl;
         return true;
     } catch (std::exception& e) {
-        std::cerr << "[ClientHub] Connection failed: " << e.what() << std::endl;
+        std::cerr << "[ClientHub] Connection exception: " << e.what() << std::endl;
         _connected = false;
         return false;
     }

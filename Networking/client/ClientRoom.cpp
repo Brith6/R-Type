@@ -10,35 +10,47 @@
 #include <chrono>
 #include <memory>
 
-ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &host, short port) :
+ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &host, int port) :
     _socket(io_context, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0)),
-    _server_endpoint(boost::asio::ip::make_address(host), port),
+    _server_endpoint(boost::asio::ip::make_address(host), static_cast<unsigned short>(port)),
     _send_timer(io_context)
     {
     _next_ping_id = 1;
     _current_rtt = 0.0f;
     _last_ping_time = std::chrono::steady_clock::now();
     _last_pong_time = std::chrono::steady_clock::now();
+    
+    std::cout << "[ClientRoom] Constructor started..." << std::endl;
+    
     // Load SFML backend
+    std::cout << "[ClientRoom] Loading SFML backend..." << std::endl;
     void* backendHandle = dlopen("./LibEngine/Backends/sfml_backend.so", RTLD_NOW | RTLD_GLOBAL);
     if (!backendHandle) {
+        std::cerr << "[ClientRoom] Backend load FAILED: " << dlerror() << std::endl;
         throw std::runtime_error(std::string("Backend load failed: ") + dlerror());
     }
+    std::cout << "[ClientRoom] Backend loaded successfully" << std::endl;
 
     // Get create_backend function
+    std::cout << "[ClientRoom] Looking for create_backend symbol..." << std::endl;
     typedef graphics::IGraphicsBackend* (*CreateBackendFunc)();
     auto create_backend = (CreateBackendFunc)dlsym(backendHandle, "create_backend");
     if (!create_backend) {
+        std::cerr << "[ClientRoom] create_backend symbol NOT FOUND" << std::endl;
         dlclose(backendHandle);
         throw std::runtime_error("create_backend function not found");
     }
+    std::cout << "[ClientRoom] create_backend symbol found" << std::endl;
 
     // Create backend instance
+    std::cout << "[ClientRoom] Creating backend instance..." << std::endl;
     _backend = create_backend();
     if (!_backend) {
+        std::cerr << "[ClientRoom] Backend creation FAILED (returned nullptr)" << std::endl;
         dlclose(backendHandle);
         throw std::runtime_error("Failed to create graphics backend");
     }
+    std::cout << "[ClientRoom] Backend instance created: " << _backend << std::endl;
 
     // Diagnostic: print local socket endpoint so we can see the ephemeral port used
     try {
@@ -51,20 +63,30 @@ ClientRoom::ClientRoom(boost::asio::io_context &io_context, const std::string &h
 
     // Create the game instance but DON'T call start() yet
     // start() will be called in run() method
+    std::cout << "[ClientRoom] Creating RTypeGame instance..." << std::endl;
     _instance_game = std::make_unique<RTypeGame>(_backend);
+    std::cout << "[ClientRoom] RTypeGame created" << std::endl;
     
     // *** Enable network mode BEFORE calling start() ***
     // This ensures the game won't create menu state
     // Game will activate (process inputs) only when START_GAME is received
+    std::cout << "[ClientRoom] Enabling network mode..." << std::endl;
     RTypeGame* game = dynamic_cast<RTypeGame*>(_instance_game.get());
     if (game) {
         game->enableNetworkMode(true);
-        std::cout << "[CLIENT ROOM] Network mode enabled, waiting for START_GAME packet..." << std::endl;
+        std::cout << "[ClientRoom] Network mode enabled" << std::endl;
+    } else {
+        std::cerr << "[ClientRoom] WARNING: Failed to cast to RTypeGame" << std::endl;
     }
     
+    std::cout << "[CLIENT ROOM] Network mode enabled, waiting for START_GAME packet..." << std::endl;
+    
     // Démarrer les deux boucles (réception et envoi) de manière indépendante
+    std::cout << "[ClientRoom] Starting receive/send loops..." << std::endl;
     start_receive();
     start_send();
+    
+    std::cout << "[ClientRoom] Constructor completed successfully!" << std::endl;
     
     // *** DON'T send INPUT yet! ***
     // We'll send READY packet instead, from main_game.cpp

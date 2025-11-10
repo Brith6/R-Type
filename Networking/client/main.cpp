@@ -1,26 +1,26 @@
-#include "../GameEngine/Registry/Registry.hpp"
-#include "../GameEngine/Registry/SystemLoader.hpp"
-#include "../GameEngine/Graphic/Components/hpp/Transform.hpp"
-#include "../GameEngine/Graphic/Components/hpp/Drawable.hpp"
-#include "../GameEngine/Graphic/Components/hpp/Text.hpp"
-#include "../GameEngine/Graphic/Components/hpp/Camera.hpp"
-#include "../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp"
-#include "../GameEngine/Graphic/Systems/InputEnums.hpp"
-#include "../GameEngine/Graphic/Systems/InputManager.hpp"
-#include "../GameEngine/Physics/Components/Movement.hpp"
-#include "../GameEngine/Physics/Components/Physics.hpp"
-#include "../GameEngine/Physics/Components/Collider.hpp"
-#include "../RType-Game/Components/Player.hpp"
-#include "../RType-Game/Components/Enemy.hpp"
-#include "../RType-Game/Components/Projectile.hpp"
-#include "../RType-Game/Components/Tag.hpp"
-#include "../RType-Game/States/GameStateManager.hpp"
-#include "../RType-Game/States/MenuState.hpp"
-#include "../RType-Game/States/PlayingState.hpp"
+#include "../../GameEngine/Registry/Registry.hpp"
+#include "../../GameEngine/Registry/SystemLoader.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Transform.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Drawable.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Text.hpp"
+#include "../../GameEngine/Graphic/Components/hpp/Camera.hpp"
+#include "../../GameEngine/Graphic/back_lib/IGraphicsBackend.hpp"
+#include "../../GameEngine/Graphic/Systems/InputEnums.hpp"
+#include "../../GameEngine/Graphic/Systems/InputManager.hpp"
+#include "../../GameEngine/Physics/Components/Movement.hpp"
+#include "../../GameEngine/Physics/Components/Physics.hpp"
+#include "../../GameEngine/Physics/Components/Collider.hpp"
+#include "../../RType-Game/Components/Player.hpp"
+#include "../../RType-Game/Components/Enemy.hpp"
+#include "../../RType-Game/Components/Projectile.hpp"
+#include "../../RType-Game/Components/Tag.hpp"
+#include "../../RType-Game/States/GameStateManager.hpp"
+#include "../../RType-Game/States/MenuState.hpp"
+#include "../../RType-Game/States/PlayingState.hpp"
 // Networking lobby integration
-#include "../RType-Game/States/LobbyState.hpp"
-#include "../Networking/client/ClientHub.hpp"
-#include "../Networking/client/ClientRoom.hpp"
+#include "../../RType-Game/States/LobbyState.hpp"
+#include "ClientHub.hpp"
+#include "ClientRoom.hpp"
 #include <boost/asio.hpp>
 
 #include <dlfcn.h>
@@ -40,10 +40,14 @@ int main(int argc, char** argv) {
     
     // Parse command line arguments for server connection
     std::string serverHost = "127.0.0.1";
-    short serverPort = 4242;
+    int serverPort = 4242;
     if (argc >= 3) {
         serverHost = argv[1];
-        serverPort = static_cast<short>(std::stoi(argv[2]));
+        serverPort = std::stoi(argv[2]);
+        if (serverPort < 0 || serverPort > 65535) {
+            std::cerr << "Error: Invalid port " << serverPort << " (must be 0-65535)" << std::endl;
+            return 1;
+        }
     }
     std::cout << "Server configured: " << serverHost << ":" << serverPort << std::endl;
     
@@ -204,14 +208,18 @@ int main(int argc, char** argv) {
                     
                     try {
                         // Create separate io_context for the game
+                        std::cout << "[MAIN] Step 1: Creating io_context..." << std::endl;
                         boost::asio::io_context game_io;
                         auto guard = boost::asio::make_work_guard(game_io);
                         
+                        std::cout << "[MAIN] Step 2: Creating ClientRoom (host=" << serverHost << ", port=" << roomPort << ")..." << std::endl;
                         // Create ClientRoom (this will create its own window)
                         ClientRoom clientRoom(game_io, serverHost, roomPort);
                         
+                        std::cout << "[MAIN] Step 3: ClientRoom created successfully!" << std::endl;
+                        
                         // *** SEND READY PACKET to server ***
-                        std::cout << "[MAIN] Sending READY to server - waiting for all players..." << std::endl;
+                        std::cout << "[MAIN] Step 4: Sending READY to server - waiting for all players..." << std::endl;
                         clientRoom.sendReady();
                         
                         // Network thread
@@ -248,16 +256,18 @@ int main(int argc, char** argv) {
                 if (newState == GameState::PLAYING && previousState == GameState::MENU) {
                     std::cout << "[MAIN] >>> MENU → LOBBY TRANSITION <<<" << std::endl;
                     
+                    std::cout << "[MAIN] Step A: Creating ClientHub..." << std::endl;
                     // Create ClientHub (reuse static hub_io)
                     auto hub = std::make_shared<ClientHub>(hub_io);
+                    std::cout << "[MAIN] Step B: ClientHub created" << std::endl;
                     
-                    std::cout << "[MAIN] Connecting to hub " << serverHost << ":" << serverPort << "..." << std::endl;
+                    std::cout << "[MAIN] Step C: Connecting to hub " << serverHost << ":" << serverPort << "..." << std::endl;
                     
                     if (!hub->connect(serverHost, serverPort)) {
                         std::cerr << "[MAIN] Failed to connect to hub, returning to menu" << std::endl;
                         stateManager.changeState(std::make_unique<MenuState>(reg, backend));
                     } else {
-                        std::cout << "[MAIN] Connected to hub, logging in..." << std::endl;
+                        std::cout << "[MAIN] Step D: Connected to hub, logging in..." << std::endl;
                         
                         // Login to server
                         hub->login("Player", "password");
